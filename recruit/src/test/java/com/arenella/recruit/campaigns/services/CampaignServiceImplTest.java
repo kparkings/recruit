@@ -149,7 +149,7 @@ class CampaignServiceImplTest {
 			this.service.fetchCampaignById(campaignId, currentUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -531,7 +531,7 @@ class CampaignServiceImplTest {
 			this.service.deleteParticipation(participationId, loggedInUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -784,7 +784,7 @@ class CampaignServiceImplTest {
 			this.service.addNoteToCampaign(campaignId, null, "title", "text", loggedInUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -1224,7 +1224,7 @@ class CampaignServiceImplTest {
 			this.service.updateNote(noteId, title, body, currentUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -1247,7 +1247,7 @@ class CampaignServiceImplTest {
 			this.service.deleteNote(noteId, currentUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 
@@ -1991,7 +1991,7 @@ class CampaignServiceImplTest {
 			this.service.deleteAppointment(appointmentId, currentUserId)
 		);
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -2265,7 +2265,7 @@ class CampaignServiceImplTest {
 			this.service.addAppointment(campaignId, roleId, name, description, phoneNumber, videoLink, when, currentUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -2553,7 +2553,7 @@ class CampaignServiceImplTest {
 			this.service.addDocument(campaignId, roleId, title, type, bytes, currentUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -2848,7 +2848,7 @@ class CampaignServiceImplTest {
 			this.service.deleteDocument(documentId, currentUserId)
 		);
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 		verify(this.mockDocumentDao, never()).deleteById(any());
 		
@@ -3099,7 +3099,7 @@ class CampaignServiceImplTest {
 			this.service.addRole(campaignId, "title", "text", loggedInUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -3275,7 +3275,7 @@ class CampaignServiceImplTest {
 			this.service.deleteCampaign(campaignId, loggedInUserId)
 		);
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 	}
 	
 	/**
@@ -3380,7 +3380,7 @@ class CampaignServiceImplTest {
 			this.service.addCandidateToCampaign(campaignId, roleId, candidateId, loggedInUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -3639,7 +3639,7 @@ class CampaignServiceImplTest {
 			this.service.deleteCandidateFromCampaign(campaignId, roleId, candidateId, loggedInUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 		verify(this.mockCandidateGroupDao, never()).deleteById(any());
 		
@@ -4201,7 +4201,7 @@ class CampaignServiceImplTest {
 			this.service.addExternalCandidateToCampaiginOrRole(campaignId, roleId, candidate, loggedInUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 		verify(this.mockCandidateGroupDao, never()).saveGrouping(any());
 		
@@ -4399,7 +4399,7 @@ class CampaignServiceImplTest {
 			this.service.messageExternalCampaignCandidates(campaignId, null, Set.of(), "", loggedInUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -4795,7 +4795,7 @@ class CampaignServiceImplTest {
 			this.service.associateListingWithCampaign(listingId, campaignId, null, loggedInUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	
@@ -5171,7 +5171,7 @@ class CampaignServiceImplTest {
 			this.service.disassociateListingWithCampaign(id, campaignId, null, loggedInUserId);
 		});
 		
-		assertEquals(CampaignServiceImpl.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
+		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
 		
 	}
 	

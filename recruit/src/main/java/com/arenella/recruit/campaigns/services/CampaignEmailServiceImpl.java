@@ -43,13 +43,13 @@ public class CampaignEmailServiceImpl implements CampaignEmailService{
 	* Refer to the CampaignEmailService interface for details 
 	*/
 	@Override
-	public Set<CampaignEmail> fetchEmailsForCampaign(UUID campaignId, String loggedInUserId) {
+	public Set<CampaignEmail> fetchEmailsForCampaign(UUID campaignId, UUID roleId, String loggedInUserId) {
 		
 		this.authUtility.fetchAndValidateContactForCurrentUser(loggedInUserId);
 		
 		Campaign campaign = this.campaignDao.fetchCampaign(campaignId).orElseThrow(() -> new IllegalArgumentException(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN));
 		
-		this.authUtility.checkLoggedInUserIsParticipantForCampaignOrRole(campaign, null, loggedInUserId);
+		this.authUtility.checkLoggedInUserIsParticipantForCampaignOrRole(campaign, roleId, loggedInUserId);
 		
 		return this.campaignEmailDao.fetchEmailsForCampaign(campaignId);
 	}

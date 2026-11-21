@@ -144,6 +144,7 @@ public class RoleAPIOutbound {
 		private Set<NoteAPIOutbound> 			notes			= new LinkedHashSet<>();
 		private Set<AppointmentAPIOutbound> 	appointments	= new LinkedHashSet<>();
 		private Set<DocumentAPIOutbound> 		documents		= new LinkedHashSet<>();
+		private Set<CampaignEmailAPIOutbound> 	emails			= new LinkedHashSet<>();
 		private boolean hasUnreadNotifications;
 
 		/**
@@ -152,7 +153,7 @@ public class RoleAPIOutbound {
 		* @param contacts - Collection of all Contacts referenced in the Campaigns Participations
 		* @return Builder
 		*/
-		public RoleAPIOutboundBuilder from(Role role, Set<Contact> contacts, Set<IMNotification> imNotifications, Set<CandidateGroup> candidateGroups) {
+		public RoleAPIOutboundBuilder from(Role role, Set<Contact> contacts, Set<IMNotification> imNotifications, Set<CandidateGroup> candidateGroups, Set<CampaignEmailAPIOutbound> campaignEmails) {
 			
 			this.id 			= role.getId();
 			this.name 			= role.getName();
@@ -168,6 +169,7 @@ public class RoleAPIOutbound {
 			this.notes.addAll(role.getNotes().stream().map(n -> NoteAPIOutbound.builder().from(n).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.appointments.addAll(role.getAppointments().stream().map(a -> AppointmentAPIOutbound.builder().from(a).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.documents.addAll(role.getDocuments().stream().map(d -> new DocumentAPIOutbound(d.getDocumentId(), d.getTitle(), d.getType(), d.getCreated())).collect(Collectors.toCollection(LinkedHashSet::new)));
+			this.emails.addAll(campaignEmails.stream().filter(e -> e.getRoleId().isPresent() && e.getRoleId().get().equals(this.id)).collect(Collectors.toSet()));
 			
 			return this;
 		}

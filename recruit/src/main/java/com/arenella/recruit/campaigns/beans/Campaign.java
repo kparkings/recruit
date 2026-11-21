@@ -26,6 +26,7 @@ public class Campaign {
 	private Set<Note> 			notes			= new LinkedHashSet<>();
 	private Set<Appointment> 	appointments	= new LinkedHashSet<>();
 	private Set<Document> 		documents		= new LinkedHashSet<>();
+	private Set<CampaignEmail>	emails			= new LinkedHashSet<>();
 	
 	/**
 	* Constructor based upon a Builder
@@ -45,6 +46,7 @@ public class Campaign {
 		this.notes.clear();
 		this.appointments.clear();
 		this.documents.clear();
+		this.emails.clear();
 
 		this.roles.addAll(builder.roles);
 		this.candidates.addAll(builder.candidates);
@@ -52,6 +54,7 @@ public class Campaign {
 		this.notes.addAll(builder.notes);
 		this.appointments.addAll(builder.appointments);
 		this.documents.addAll(builder.documents);
+		this.emails.addAll(builder.emails);
 	
 	}
 
@@ -147,6 +150,14 @@ public class Campaign {
 	}
 	
 	/**
+	* Returns the Email's related to the Campaign
+	* @return Email's
+	*/
+	public Set<CampaignEmail> getEmails() {
+		return this.emails;
+	}
+	
+	/**
 	* Return a Builder for the class
 	* @return Builder
 	*/
@@ -170,7 +181,8 @@ public class Campaign {
 		private Set<Note> 			notes			= new LinkedHashSet<>();
 		private Set<Appointment> 	appointments	= new LinkedHashSet<>();
 		private Set<Document> 		documents		= new LinkedHashSet<>();
-
+		private Set<CampaignEmail>	emails			= new LinkedHashSet<>();
+		
 		/**
 		* Populates the Builder with the values from an existing Campaign
 		* @param campaign - Contains initialization values
@@ -196,6 +208,7 @@ public class Campaign {
 			this.notes.addAll(campaign.notes);
 			this.appointments.addAll(campaign.appointments);
 			this.documents.addAll(campaign.documents);
+			this.emails.addAll(campaign.emails);
 			
 			return this;
 		}
@@ -375,6 +388,27 @@ public class Campaign {
 		*/
 		public CampaignBuilder document(Document document) {
 			this.documents.add(document);
+			return this;
+		}
+		
+		/**
+		* Sets any Email's associated with the Campaign
+		* @param emails - Campaign Email's
+		* @return Builder
+		*/
+		public CampaignBuilder emails(Set<CampaignEmail> emails) {
+			this.emails.clear();
+			this.emails.addAll(emails);
+			return this;
+		}
+		
+		/**
+		* Adds an additional Email to the existing Email's
+		* @param email - Additional Email
+		* @return Builder
+		*/
+		public CampaignBuilder email(CampaignEmail email) {
+			this.emails.add(email);
 			return this;
 		}
 		

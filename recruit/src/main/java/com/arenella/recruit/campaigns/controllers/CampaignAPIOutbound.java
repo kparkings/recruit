@@ -171,7 +171,7 @@ public class CampaignAPIOutbound {
 		private Set<NoteAPIOutbound> 			notes					= new LinkedHashSet<>();
 		private Set<AppointmentAPIOutbound> 	appointments			= new LinkedHashSet<>();
 		private Set<DocumentAPIOutbound> 		documents				= new LinkedHashSet<>();
-		//private Set<CandidateEmailAPIOutbound> 	emails					= new LinkedHashSet<>();
+		private Set<CampaignEmailAPIOutbound> 	emails					= new LinkedHashSet<>();
 		private boolean							hasUnreadNotifications; 
 
 		/**
@@ -196,12 +196,12 @@ public class CampaignAPIOutbound {
 			
 			
 			
-			this.roles.addAll(campaign.getRoles().stream().map(r -> RoleAPIOutbound.builder().from(r, contacts, imNotifications, candidateGroups).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
+			this.roles.addAll(campaign.getRoles().stream().map(r -> RoleAPIOutbound.builder().from(r, contacts, imNotifications, candidateGroups, emails).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.candidates.addAll(campaign.getCandidates().stream().map(c -> CandidateAPIOutbound.builder().from(c, imNotifications, false, candidateGroups).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.notes.addAll(campaign.getNotes().stream().map(n -> NoteAPIOutbound.builder().from(n).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.appointments.addAll(campaign.getAppointments().stream().map(a -> AppointmentAPIOutbound.builder().from(a).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.documents.addAll(campaign.getDocuments().stream().map(d -> new DocumentAPIOutbound(d.getDocumentId(), d.getTitle(), d.getType(), d.getCreated())).collect(Collectors.toCollection(LinkedHashSet::new)));
-			
+			this.emails.addAll(campaign.getEmails().stream().map(e -> CampaignEmailAPIOutbound.builder().from(e).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			return this;
 		}
 		

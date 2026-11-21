@@ -14,9 +14,10 @@ public interface CampaignEmailService {
 	* Retrieves Email's relating to A given Campaign. This will also include
 	* the email's for the child roles within the Campaign
 	* @param campaiginId 	- Id of the Campaign
+	* @param roeId 			- Id of the Role if at Role level
 	* @param loggedInUserId - Id of currently authenticated User
 	* @return Email's for Campaign and its child Roles
 	*/
-	Set<CampaignEmail> fetchEmailsForCampaign(UUID campaiginId, String loggedInUserId);
+	Set<CampaignEmail> fetchEmailsForCampaign(UUID campaiginId, UUID roleId, String loggedInUserId);
 	
 }

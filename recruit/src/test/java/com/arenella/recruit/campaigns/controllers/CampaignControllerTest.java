@@ -37,6 +37,7 @@ import com.arenella.recruit.campaigns.beans.Document;
 import com.arenella.recruit.campaigns.beans.Document.DocumentType;
 import com.arenella.recruit.campaigns.beans.Participation.ParticipantType;
 import com.arenella.recruit.campaigns.services.CampaignContactService;
+import com.arenella.recruit.campaigns.services.CampaignEmailService;
 import com.arenella.recruit.campaigns.services.CampaignService;
 import com.arenella.recruit.campaigns.services.CandidateGroupService;
 
@@ -60,6 +61,9 @@ class CampaignControllerTest {
 	
 	@Mock
 	private CandidateGroupService		mockCandidateGroupService;
+	
+	@Mock
+	private CampaignEmailService		mockCampaignEmailService;
 	
 	@InjectMocks
 	private CampaignController 			controller;

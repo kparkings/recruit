@@ -83,6 +83,8 @@ public class CampaignController {
 
 	}
 	
+	
+	//TOOD: [KP] Security issue. At present we are decorating all the Roles in the Campaign even if the User only has rights on a single Role.
 	/**
 	* Returns the Campaign requested Campaign
 	* @param campaiginId - Unique Id of the Campaign to return
@@ -98,7 +100,7 @@ public class CampaignController {
 		
 		Set<IMNotification> imNotifications = this.campaignService.fetchRecruitersIMNotificationsForCampaign(currentUser, campaignId);
 		Set<CandidateGroup> candidateGroups = this.candidateGroupService.fetchCandidateGroupsForCampaign(campaignId);
-		Set<CampaignEmail> campaignEmails 	= this.campaignEmailService.fetchEmailsForCampaign(campaignId, currentUser.getName());
+		Set<CampaignEmail>  campaignEmails 	= this.campaignEmailService.fetchEmailsForCampaign(campaignId, null, currentUser.getName());
 				
 		return new ResponseEntity<>(CampaignAPIOutbound.builder().from(campaign, contacts, imNotifications, candidateGroups, campaignEmails).build(), HttpStatus.OK);
 	}

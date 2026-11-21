@@ -301,11 +301,13 @@ public class SupplyAndDemandServiceImpl implements SupplyAndDemandService{
 		
 		credits.stream().filter(rc -> rc.getCredits() != RecruiterCredit.DISABLED_CREDITS).forEach(credit -> {
 				
-			credit.setCredits(RecruiterCredit.DEFAULT_CREDITS);
+			try {
+				
+				credit.setCredits(RecruiterCredit.DEFAULT_CREDITS);
 			
-			Map<String,Object> modelExt = Map.of("CREDITS_CURRICULUM",8,"CREDITS_LISTINGS",2,"CREDITS_MARKETPLACE",2);
+				Map<String,Object> modelExt = Map.of("CREDITS_CURRICULUM",8,"CREDITS_LISTINGS",2,"CREDITS_MARKETPLACE",2);
 			
-			RequestSendEmailCommand emailCommand = 
+				RequestSendEmailCommand emailCommand = 
 					RequestSendEmailCommand
 					.builder()
 						.emailType(EmailType.EXTERN)
@@ -318,6 +320,10 @@ public class SupplyAndDemandServiceImpl implements SupplyAndDemandService{
 					.build();
 			
 				this.eventPublisher.publishSendEmailCommand(emailCommand);
+			
+			} catch(Exception e) {
+				//Ignore. If there is an issue we just want to carry on to the next Recruiter
+			}
 				
 		});
 		

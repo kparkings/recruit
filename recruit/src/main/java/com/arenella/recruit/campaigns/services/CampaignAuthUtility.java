@@ -88,16 +88,16 @@ public class CampaignAuthUtility {
 	*/
 	public void checkLoggedInUserIsParticipantForCampaignOrRole(Campaign campaign, UUID roleId, String currentUserId) {
 		
-		AtomicBoolean adminAtCampaignLevel 	= new AtomicBoolean(campaign.getParticipations().stream().anyMatch(p -> p.getContactId().equals(currentUserId) && (p.getType() == ParticipantType.ADMIN || p.getType() == ParticipantType.EDIT || p.getType() == ParticipantType.VIEW)));
-		AtomicBoolean adminAtRoleLevel 		= new AtomicBoolean(false);
+		AtomicBoolean participantAtCampaignLevel 	= new AtomicBoolean(campaign.getParticipations().stream().anyMatch(p -> p.getContactId().equals(currentUserId) && (p.getType() == ParticipantType.ADMIN || p.getType() == ParticipantType.EDIT || p.getType() == ParticipantType.VIEW)));
+		AtomicBoolean participantAtRoleLevel 		= new AtomicBoolean(false);
 	
 		Optional.ofNullable(roleId).ifPresent(rId -> 
 			campaign.getRoles().stream().filter(r -> r.getId() == rId).findAny().ifPresent(matchingRole ->
-				adminAtRoleLevel.set(matchingRole.getParticipations().stream().anyMatch(p -> p.getContactId().equals(currentUserId) && (p.getType() == ParticipantType.ADMIN || p.getType() == ParticipantType.EDIT|| p.getType() == ParticipantType.VIEW)))
+				participantAtRoleLevel.set(matchingRole.getParticipations().stream().anyMatch(p -> p.getContactId().equals(currentUserId) && (p.getType() == ParticipantType.ADMIN || p.getType() == ParticipantType.EDIT|| p.getType() == ParticipantType.VIEW)))
 			)
 		);
 	
-		if (!adminAtCampaignLevel.get() && !adminAtRoleLevel.get()) {
+		if (!participantAtCampaignLevel.get() && !participantAtRoleLevel.get()) {
 			throw new IllegalArgumentException(ERR_MSG_NO_ADMIN_RIGHTS);
 		}
 		
