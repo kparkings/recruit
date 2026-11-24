@@ -209,6 +209,14 @@ public class EmailDispatcherService {
 				
 				if (email.getEmailType().equals(EmailType.INTERN)) {
 					
+					//TODO: 1. Set senderCanidateId when logged in
+					//TODO: 2. Add created timestamp
+					//TODO: 3. change DB script so two tasks are combined
+					//TODO: 4. If not logged in split name id two. use "" if only one token after split
+					//TODO: 5. ?? Also include message body
+					//TODO: 6. Do we really need senderId. This is only to show the contact email for a listing. I think we can remove that logic. Then merge firstName and surname into just name.
+					//TODO: 7. Add in logic to ensure only listing owner can add the campaignAssociation
+					
 					String senderFirstName 	= (String)finalizedModel.getOrDefault("senderFirstName", ""+command.getSender().getContactId());
 					String senderSurname 	= (String)finalizedModel.getOrDefault("senderSurname", "");
 					String senderEmail 		= (String)finalizedModel.getOrDefault("senderEmail", "");
