@@ -15,11 +15,11 @@ import jakarta.persistence.Table;
 * Listing with a Campaign is the owner of that Listing. 
 */
 @Entity
-@Table(schema="emails", name="listing_registrations")
+@Table(schema="campaigns", name="listing_registrations")
 public class CampaignListingRegistrationEntity {
 
 	@Id
-	@Column(name="listing_id")
+	@Column(name="id")
 	private UUID listingId;
 	
 	@Column(name="listing_owner_id")

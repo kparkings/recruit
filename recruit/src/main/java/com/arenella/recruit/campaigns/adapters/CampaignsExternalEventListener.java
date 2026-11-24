@@ -5,6 +5,9 @@ import com.arenella.recruit.adapters.events.CandidateUpdateEvent;
 import com.arenella.recruit.adapters.events.CandidateUpdatedEvent;
 import com.arenella.recruit.adapters.events.IMMessageCreatedEvent;
 import com.arenella.recruit.adapters.events.IMMessageReadEvent;
+import com.arenella.recruit.adapters.events.InternalEmailSentEvent;
+import com.arenella.recruit.adapters.events.ListingAddedEvent;
+import com.arenella.recruit.adapters.events.ListingDeletedEvent;
 import com.arenella.recruit.adapters.events.RecruiterCreatedEvent;
 import com.arenella.recruit.adapters.events.RecruiterDeletedEvent;
 import com.arenella.recruit.adapters.events.RecruiterNoOpenSubscriptionEvent;
@@ -89,5 +92,23 @@ public interface CampaignsExternalEventListener {
 	* @param imMessageReadEvent - Details of the IM
 	*/
 	public void listenFor(IMMessageReadEvent imMessageReadEvent);
+	
+	/**
+	* Listens for an Event indicating that an internal email was sent
+	* @param event - Details of the sent internal email
+	*/
+	public void listenFor(InternalEmailSentEvent event);
+	
+	/**
+	* Listens for an Event indicating that a Listing was created
+	* @param event - Details of created Listing
+	*/
+	public void listenFor(ListingAddedEvent event);
+
+	/**
+	* Listens for an Event indicating that a Listing was deleted
+	* @param event - Details of the deleted Listing
+	*/
+	public void listenFor(ListingDeletedEvent event);
 	
 }

@@ -5,9 +5,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import com.arenella.recruit.adapters.events.ListingAddedEvent;
+import com.arenella.recruit.adapters.events.ListingDeletedEvent;
+import com.arenella.recruit.campaigns.adapters.CampaignsExternalEventListener;
 import com.arenella.recruit.emailservice.adapters.MessagingEmailServiceExternalEventListener;
 import com.arenella.recruit.emailservice.adapters.RequestSendEmailCommand;
 import com.arenella.recruit.emailservice.adapters.RequestSendEmailCommand.Attachment;
@@ -19,7 +21,7 @@ import com.arenella.recruit.emailservice.beans.Email.EmailRecipient.ContactType;
 import com.arenella.recruit.emailservice.beans.Email.Sender.SenderType;
 
 /**
-* An implementation of ExternalEventPublisher optimised to work when the 
+* An implementation of ExternalEventPublisher optimized to work when the 
 * external services are physically located in the same Monolith.
 * 
 * Here we are calling we are connecting to the other services directly. If the 
@@ -33,8 +35,19 @@ import com.arenella.recruit.emailservice.beans.Email.Sender.SenderType;
 @Component
 public class MonolithListingExternalEventPublisher implements ExternalEventPublisher{
 
-	@Autowired
-	private MessagingEmailServiceExternalEventListener 	emailServiceListener;
+	
+	private final CampaignsExternalEventListener 				campaignEventListener; 
+	private final MessagingEmailServiceExternalEventListener 	emailServiceListener;
+	
+	/**
+	* Constructor
+	* @param campaignEventListener - Event Listener for Campaign service
+	* @param emailServiceListener  - Event listener for Email service
+	*/
+	public MonolithListingExternalEventPublisher(CampaignsExternalEventListener campaignEventListener, MessagingEmailServiceExternalEventListener emailServiceListener) {
+		this.campaignEventListener 	= campaignEventListener;
+		this.emailServiceListener 	= emailServiceListener;
+	}
 	
 	/**
 	* Refer to ExternalEventPublisher for details 
@@ -116,6 +129,7 @@ public class MonolithListingExternalEventPublisher implements ExternalEventPubli
 						.title("Reaction To Job Posting " + command.getListingName())
 						.topic(EmailTopic.LISTING_RECRUITER_CONTACT_REQUEST)
 						.attachments(this.buildAttachment(command.getFileType(), command.getFile()))
+						.externalReference(command.getListingId().toString())
 					.build();
 		
 		this.emailServiceListener.listenForSendEmailCommand(cInt);
@@ -142,6 +156,22 @@ public class MonolithListingExternalEventPublisher implements ExternalEventPubli
 	@Override
 	public void RequestSendListingAlertHitEmailCommand(RequestSendEmailCommand command) {
 		this.emailServiceListener.listenForSendEmailCommand(command);
+	}
+	
+	/**
+	* Refer to ExternalEventPublisher for details 
+	*/
+	@Override
+	public void publishListingAddedEvent(ListingAddedEvent event) {
+		this.campaignEventListener.listenFor(event);
+	}
+
+	/**
+	* Refer to ExternalEventPublisher for details 
+	*/
+	@Override
+	public void publishListingDeletedEvent(ListingDeletedEvent event) {
+		this.campaignEventListener.listenFor(event);
 	}
 	
 	/**

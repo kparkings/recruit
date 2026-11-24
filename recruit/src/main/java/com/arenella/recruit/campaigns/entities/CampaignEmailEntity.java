@@ -49,6 +49,9 @@ public class CampaignEmailEntity {
 	@Column(name="surname")
 	private String surname;
 
+	@Column(name="email")
+	private String email;
+
 	@Column(name="subject")
 	private String subject;
 	
@@ -76,6 +79,7 @@ public class CampaignEmailEntity {
 		this.sendingCandidateId	= builder.sendingCandidateId;
 		this.firstName 			= builder.firstName;
 		this.surname 			= builder.surname;
+		this.email				= builder.email;
 		this.subject 			= builder.subject;
 		
 		this.attachments.clear();
@@ -151,6 +155,13 @@ public class CampaignEmailEntity {
 	}
 	
 	/**
+	* Returns the Senders Email address
+	* @return email address
+	*/
+	public String getEmail() {
+		return this.email;
+	}
+	/**
 	* Returns the email subject
 	* @return email subject
 	*/
@@ -187,6 +198,7 @@ public class CampaignEmailEntity {
 		private String 								sendingCandidateId;
 		private String 								firstName;
 		private String 								surname;
+		private String 								email;
 		private String 								subject;
 		private Set<CampaignEmailAttachmentEntity> 	attachments					= new LinkedHashSet<>(); 
 		
@@ -276,6 +288,16 @@ public class CampaignEmailEntity {
 		}
 		
 		/**
+		* Sets the email address of the person who sent the email
+		* @param email - Email address of the sender
+		* @return Builder 
+		*/
+		public CampaignEmailEntityBuilder email(String email) {
+			this.email = email;
+			return this;
+		}
+		
+		/**
 		* 
 		* @param subject
 		* @return
@@ -323,6 +345,7 @@ public class CampaignEmailEntity {
 					.sendingCandidateId(email.getSendingCandidateId().orElse(null))
 					.subject(email.getSubject())
 					.surname(email.getSurname())
+					.email(email.getEmail())
 				.build();
 	}
 	
@@ -344,6 +367,7 @@ public class CampaignEmailEntity {
 					.sendingCandidateId(entity.getSendingCandidateId().orElse(null))
 					.subject(entity.getSubject())
 					.surname(entity.getSurname())
+					.email(entity.getEmail())
 				.build();
 	}
 	

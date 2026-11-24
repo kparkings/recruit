@@ -21,6 +21,7 @@ class CampaignEmailTest {
 	private static final String 							SENDING_CANDIDATE_ID 	= "123";
 	private static final String 							FIRST_NAME				= "jimmy";
 	private static final String 							SURNAME					= "boo";
+	 static final String 									EMAIL					= "a@b.cd";
 	private static final String 							SUBJECT 				= "a Subject";
 	private static final Set<CampaignEmailAttachment> 		ATTACHMENTS				= Set.of(new CampaignEmailAttachment());
 	
@@ -40,6 +41,7 @@ class CampaignEmailTest {
 					.sendingCandidateId(SENDING_CANDIDATE_ID)
 					.firstName(FIRST_NAME)
 					.surname(SURNAME)
+					.email(EMAIL)
 					.subject(SUBJECT)
 					.attachments(ATTACHMENTS)
 				.build();
@@ -52,6 +54,7 @@ class CampaignEmailTest {
 		assertEquals(SENDING_CANDIDATE_ID, 	email.getSendingCandidateId().orElse(null));
 		assertEquals(FIRST_NAME, 			email.getFirstName());
 		assertEquals(SURNAME, 				email.getSurname());
+		assertEquals(EMAIL, 				email.getEmail());
 		assertEquals(SUBJECT, 				email.getSubject());
 		assertEquals(1, 					email.getAttachments().size());
 		

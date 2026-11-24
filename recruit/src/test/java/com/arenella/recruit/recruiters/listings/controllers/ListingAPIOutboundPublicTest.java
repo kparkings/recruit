@@ -78,7 +78,6 @@ class ListingAPIOutboundPublicTest {
 														.location(location)
 														.ownerName(ownerName)
 														.ownerCompany(ownerCompany)
-														.ownerEmail(ownerEmail)
 														.rate(rate)
 														.title(title)
 														.type(type)
@@ -99,7 +98,6 @@ class ListingAPIOutboundPublicTest {
 		assertEquals(yearsExperience, 	listing.getYearsExperience());
 		assertEquals(ownerName, 		listing.getOwnerName());
 		assertEquals(ownerCompany, 		listing.getOwnerCompany());
-		assertEquals(ownerEmail, 		listing.getOwnerEmail());
 		assertEquals(ownerId, 			listing.getOwnerId());
 		assertEquals(1, 				listing.getViews());
 		
@@ -173,7 +171,6 @@ class ListingAPIOutboundPublicTest {
 		assertEquals(yearsExperience, 	outbound.getYearsExperience());
 		assertEquals(ownerName, 		outbound.getOwnerName());
 		assertEquals(ownerCompany, 		outbound.getOwnerCompany());
-		assertEquals(ownerEmail, 		outbound.getOwnerEmail());
 		assertEquals(ownerId, 			outbound.getOwnerId());
 		assertEquals(1, 				outbound.getViews());
 		

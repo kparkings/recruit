@@ -14,7 +14,7 @@ import com.arenella.recruit.campaigns.beans.CampaignEmailAttachment;
 /**
 * Unit tests for the CampaignEmailAPIOutbound class
 */
-public class CampaignEmailAPIOutboundTest {
+class CampaignEmailAPIOutboundTest {
 
 	private static final UUID 								ID						= UUID.randomUUID();
 	private static final UUID 								EXTERNAL_EMAIL_ID		= UUID.randomUUID();
@@ -25,6 +25,7 @@ public class CampaignEmailAPIOutboundTest {
 	private static final String 							FIRST_NAME				= "jimmy";
 	private static final String 							SURNAME					= "boo";
 	private static final String 							SUBJECT 				= "a Subject";
+	private static final String 							EMAIL 					= "a.b@cd";
 	private static final Set<CampaignEmailAttachment> 		ATTACHMENTS				= Set.of(new CampaignEmailAttachment());
 	
 	/**
@@ -44,19 +45,19 @@ public class CampaignEmailAPIOutboundTest {
 					.firstName(FIRST_NAME)
 					.surname(SURNAME)
 					.subject(SUBJECT)
+					.email(EMAIL)
 					.attachments(ATTACHMENTS)
 				.build();
 		
 		CampaignEmailAPIOutbound apiOutbound = CampaignEmailAPIOutbound.builder().from(email).build();
 		
 		assertEquals(ID, 					apiOutbound.getId());
-		assertEquals(EXTERNAL_EMAIL_ID, 	apiOutbound.getExternalEmailId());
 		assertEquals(CAMPAIGN_ID, 			apiOutbound.getCampaignId());
 		assertEquals(ROLE_ID, 				apiOutbound.getRoleId().orElseThrow());
 		assertEquals(OWNING_RECRUITER_ID, 	apiOutbound.getOwningRecruiterId());
-		assertEquals(SENDING_CANDIDATE_ID, 	apiOutbound.getSendingCandidateId().orElse(null));
 		assertEquals(FIRST_NAME, 			apiOutbound.getFirstName());
 		assertEquals(SURNAME, 				apiOutbound.getSurname());
+		assertEquals(EMAIL, 				apiOutbound.getEmail());
 		assertEquals(SUBJECT, 				apiOutbound.getSubject());
 		assertEquals(1, 					apiOutbound.getAttachments().size());
 		
@@ -72,7 +73,6 @@ public class CampaignEmailAPIOutboundTest {
 				.builder()
 				.build();
 		
-		assertTrue(entity.getSendingCandidateId().isEmpty());
 		assertTrue(entity.getAttachments().isEmpty());
 		assertTrue(entity.getRoleId().isEmpty());
 		

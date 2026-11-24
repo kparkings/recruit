@@ -1,5 +1,7 @@
 package com.arenella.recruit.listings.adapters;
 
+import java.util.UUID;
+
 /**
 * Command to send a request for an email to be sent
 * to the owner of a Listing
@@ -8,6 +10,7 @@ package com.arenella.recruit.listings.adapters;
 public class RequestListingContactEmailCommand {
 
 	private String		recruiterId;
+	private UUID 		listingId;
 	private String		listingName;
 	private String		senderName;
 	private String		senderEmail;
@@ -22,6 +25,7 @@ public class RequestListingContactEmailCommand {
 	public RequestListingContactEmailCommand(RequestListingContactEmailCommandBuilder builder) {
 		
 		this.recruiterId 	=	builder.recruiterId; 
+		this.listingId 		= 	builder.listingId;
 		this.listingName 	=	builder.listingName;
 		this.senderName 	=	builder.senderName;
 		this.senderEmail 	=	builder.senderEmail;
@@ -38,6 +42,14 @@ public class RequestListingContactEmailCommand {
 	*/
 	public String getRecruiterId(){
 		return this.recruiterId;
+	}
+
+	/**
+	* Returns Id of the Listing
+	* @return - id of the listing
+	*/
+	public UUID getListingId(){
+		return this.listingId;
 	}
 	
 	/**
@@ -106,6 +118,7 @@ public class RequestListingContactEmailCommand {
 	public static class RequestListingContactEmailCommandBuilder {
 	
 		private String		recruiterId;
+		private UUID		listingId;
 		private String		listingName;
 		private String		senderName;
 		private String		senderEmail;
@@ -120,6 +133,16 @@ public class RequestListingContactEmailCommand {
 		*/
 		public RequestListingContactEmailCommandBuilder recruiterId(String recruiterId) {
 			this.recruiterId = recruiterId;
+			return this;
+		}
+		
+		/**
+		* Sets the Id of the Listing
+		* @param listingId - Unique Id of the Listing
+		* @return Builder
+		*/
+		public RequestListingContactEmailCommandBuilder listingId(UUID listingId) {
+			this.listingId = listingId;
 			return this;
 		}
 		

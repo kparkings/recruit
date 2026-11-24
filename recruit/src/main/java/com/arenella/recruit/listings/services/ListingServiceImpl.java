@@ -16,6 +16,8 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.arenella.recruit.adapters.actions.GrantCreditCommand;
+import com.arenella.recruit.adapters.events.ListingAddedEvent;
+import com.arenella.recruit.adapters.events.ListingDeletedEvent;
 import com.arenella.recruit.listings.utils.ListingGeoZoneSearchUtil.GEO_ZONE;
 
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
@@ -120,6 +122,7 @@ public class ListingServiceImpl implements ListingService{
 		this.performValidation(listing);
 		
 		this.listingRepository.saveListings(Set.of(listing));
+		this.externalEventPublisher.publishListingAddedEvent(new ListingAddedEvent(listing.getListingId(), listing.getOwnerId()));
 		
 		if (postToSocialMedia) {
 			//TODO: Post on LinkedIN 
@@ -170,6 +173,7 @@ public class ListingServiceImpl implements ListingService{
 		}
 		
 		this.listingRepository.deleteById(listingId);
+		this.externalEventPublisher.publishListingDeletedEvent(new ListingDeletedEvent(listing.getListingId()));
 	
 	}
 
@@ -265,6 +269,7 @@ public class ListingServiceImpl implements ListingService{
 			
 			builder
 				.listingName(listing.getTitle())
+				.listingId(listing.getListingId())
 				.message(contactRequest.getMessage())
 				.recruiterId(listing.getOwnerId())
 				.senderEmail(contactRequest.getSenderEmail())
@@ -351,6 +356,7 @@ public class ListingServiceImpl implements ListingService{
 				.listingId(listing.getListingId())
 				.message(contactRequest.getMessage())
 				.recruiterId(listing.getOwnerId())
+				
 				.candidateId(contactRequest.getCandidateId());
 			
 			if (contactRequest.getAttachment().isPresent()) {
@@ -492,7 +498,10 @@ public class ListingServiceImpl implements ListingService{
 		
 		ListingFilter filters = ListingFilter.builder().ownerId(recruiterId).build();
 		
-		this.listingRepository.findAllListings(filters, this.esClient).forEach(listing -> this.listingRepository.deleteById(listing.getListingId()));
+		this.listingRepository.findAllListings(filters, this.esClient).forEach(listing -> {
+			this.listingRepository.deleteById(listing.getListingId());
+			this.externalEventPublisher.publishListingDeletedEvent(new ListingDeletedEvent(listing.getListingId()));
+		});
 		
 	}
 	

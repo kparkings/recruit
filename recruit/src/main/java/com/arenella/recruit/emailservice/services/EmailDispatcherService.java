@@ -16,11 +16,12 @@ import jakarta.annotation.PostConstruct;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Component;
 
+import com.arenella.recruit.adapters.events.InternalEmailSentEvent;
+import com.arenella.recruit.emailservice.adapters.EmailExternalEventPublisher;
 import com.arenella.recruit.emailservice.adapters.RequestSendEmailCommand;
 import com.arenella.recruit.emailservice.beans.Contact;
 import com.arenella.recruit.emailservice.beans.Email;
@@ -41,20 +42,34 @@ import com.arenella.recruit.emailservice.dao.EmailServiceDao;
 */
 @Component
 public class EmailDispatcherService {
+
+	private final ScheduledExecutorService 	scheduler = Executors.newScheduledThreadPool(5);
 	
-	@Autowired
-	private JavaMailSender 					sender;
+	private final EmailExternalEventPublisher 	emailExternalEventPublisher;
+	private final JavaMailSender 				sender;
+	private final EmailServiceDao 				emailDao;
+	private final ContactDao					contactDao;
+	private final EmailTemplateFactory 			templateFacotry;
 	
-	@Autowired
-	private EmailServiceDao 				emailDao;
-	
-	@Autowired
-	private ContactDao						contactDao;
-	
-	@Autowired
-	private EmailTemplateFactory 			templateFacotry;
-	
-	private final ScheduledExecutorService 	scheduler 			= Executors.newScheduledThreadPool(5);
+	/**
+	* Constructir
+	* @param emailExternalEventPublisher - Event Publisher
+	* @param sender						 - Utility for sending actual email's
+	* @param emailDao					 - Repository for interacting with Email's
+	* @param contactDao					 - Repository for contacts
+	* @param templateFacotry			 - Factory for interacting with email templates
+	*/
+	public EmailDispatcherService(EmailExternalEventPublisher emailExternalEventPublisher,
+								  JavaMailSender 				sender, 
+								  EmailServiceDao 				emailDao,
+								  ContactDao					contactDao,
+								  EmailTemplateFactory 			templateFacotry) {
+		this.emailExternalEventPublisher 	= emailExternalEventPublisher;
+		this.sender 						= sender;
+		this.emailDao 						= emailDao;
+		this.contactDao 					= contactDao;
+		this.templateFacotry 				= templateFacotry;
+	}
 	
 	/**
 	* Loads any pending emails. Required for application restarts to no email's
@@ -181,6 +196,7 @@ public class EmailDispatcherService {
 							.title(command.getTitle())
 							.persistable(command.isPersistable())
 							.attachments(convertAttachments(command, emailId))
+							.externalReference(command.getExternalReference().orElse(null))
 						.build();
 				
 				if (email.isPersistable()) {
@@ -191,7 +207,18 @@ public class EmailDispatcherService {
 					dispatchEmail(email, this.emailDao);
 				}
 				
+				if (email.getEmailType().equals(EmailType.INTERN)) {
+					
+					String senderFirstName 	= (String)finalizedModel.getOrDefault("senderFirstName", ""+command.getSender().getContactId());
+					String senderSurname 	= (String)finalizedModel.getOrDefault("senderSurname", "");
+					String senderEmail 		= (String)finalizedModel.getOrDefault("senderEmail", "");
+					
+					this.emailExternalEventPublisher.publish(InternalEmailSentEvent.builder().from(email,senderFirstName, senderSurname, senderEmail, command.getTopic()).build());
+				}
+				
 			});
+			
+			
 		
 		}catch(Exception e) {
 			e.printStackTrace();

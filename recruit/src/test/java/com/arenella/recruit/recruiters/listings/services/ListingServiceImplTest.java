@@ -138,6 +138,7 @@ class ListingServiceImplTest {
 		}
 		
 		verify(mockListingRepository).saveListings(anySet());
+		verify(this.mockExternalEventPublisher).publishListingAddedEvent(any());
 		
 	}
 	
@@ -165,6 +166,8 @@ class ListingServiceImplTest {
 		});
 		
 		verify(mockListingRepository, never()).saveListings(anySet());
+		verify(this.mockExternalEventPublisher, never()).publishListingAddedEvent(any());
+		
 		
 	}
 	
@@ -237,6 +240,8 @@ class ListingServiceImplTest {
 		Assertions.assertThrows(IllegalArgumentException.class, () -> {
 			this.service.deleteListing(listingId);
 		});
+		
+		verify(this.mockExternalEventPublisher, never()).publishListingDeletedEvent(any());
 		 
 	}
 
@@ -257,6 +262,8 @@ class ListingServiceImplTest {
 		Assertions.assertThrows(AccessDeniedException.class, () -> {
 			this.service.deleteListing(listingId);
 		});
+		
+		verify(this.mockExternalEventPublisher, never()).publishListingDeletedEvent(any());
 		 
 	}
 	
@@ -297,6 +304,8 @@ class ListingServiceImplTest {
 		this.service.deleteListing(listingId);
 		
 		verify(this.mockListingRepository).deleteById(listingId);
+		
+		verify(this.mockExternalEventPublisher).publishListingDeletedEvent(any());
 		
 	}
 	
@@ -828,6 +837,7 @@ class ListingServiceImplTest {
 		this.service.deleteRecruiterListings(recruiterId);
 		
 		verify(this.mockListingRepository, times(2)).deleteById(any());
+		verify(this.mockExternalEventPublisher, times(2)).publishListingDeletedEvent(any());
 		
 	}
 	

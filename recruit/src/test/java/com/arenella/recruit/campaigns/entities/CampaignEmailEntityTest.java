@@ -24,6 +24,7 @@ class CampaignEmailEntityTest {
 	private static final String 							SENDING_CANDIDATE_ID 	= "123";
 	private static final String 							FIRST_NAME				= "jimmy";
 	private static final String 							SURNAME					= "boo";
+	private static final String 							EMAIL					= "a@b.cd";
 	private static final String 							SUBJECT 				= "a Subject";
 	private static final Set<CampaignEmailAttachmentEntity> ATTACHMENTS				= Set.of(new CampaignEmailAttachmentEntity());
 	
@@ -43,6 +44,7 @@ class CampaignEmailEntityTest {
 					.sendingCandidateId(SENDING_CANDIDATE_ID)
 					.firstName(FIRST_NAME)
 					.surname(SURNAME)
+					.email(EMAIL)
 					.subject(SUBJECT)
 					.attachments(ATTACHMENTS)
 				.build();
@@ -55,6 +57,7 @@ class CampaignEmailEntityTest {
 		assertEquals(SENDING_CANDIDATE_ID, 	entity.getSendingCandidateId().orElse(null));
 		assertEquals(FIRST_NAME, 			entity.getFirstName());
 		assertEquals(SURNAME, 				entity.getSurname());
+		assertEquals(EMAIL, 				entity.getEmail());
 		assertEquals(SUBJECT, 				entity.getSubject());
 		assertEquals(1, 					entity.getAttachments().size());
 		
@@ -91,6 +94,7 @@ class CampaignEmailEntityTest {
 					.sendingCandidateId(SENDING_CANDIDATE_ID)
 					.firstName(FIRST_NAME)
 					.surname(SURNAME)
+					.email(EMAIL)
 					.subject(SUBJECT)
 					.attachments(ATTACHMENTS)
 				.build();
@@ -103,6 +107,7 @@ class CampaignEmailEntityTest {
 		assertEquals(SENDING_CANDIDATE_ID, 	entity.getSendingCandidateId().orElse(null));
 		assertEquals(FIRST_NAME, 			entity.getFirstName());
 		assertEquals(SURNAME, 				entity.getSurname());
+		assertEquals(EMAIL, 				entity.getEmail());
 		assertEquals(SUBJECT, 				entity.getSubject());
 		assertEquals(1, 					entity.getAttachments().size());
 		
@@ -116,6 +121,7 @@ class CampaignEmailEntityTest {
 		assertEquals(SENDING_CANDIDATE_ID, 	email.getSendingCandidateId().orElse(null));
 		assertEquals(FIRST_NAME, 			email.getFirstName());
 		assertEquals(SURNAME, 				email.getSurname());
+		assertEquals(EMAIL, 				email.getEmail());
 		assertEquals(SUBJECT, 				email.getSubject());
 		assertEquals(1, 					email.getAttachments().size());
 		
@@ -137,6 +143,7 @@ class CampaignEmailEntityTest {
 					.sendingCandidateId(SENDING_CANDIDATE_ID)
 					.firstName(FIRST_NAME)
 					.surname(SURNAME)
+					.email(EMAIL)
 					.subject(SUBJECT)
 					.attachments(Set.of(CampaignEmailAttachment.builder().build()))
 				.build();
@@ -149,6 +156,7 @@ class CampaignEmailEntityTest {
 		assertEquals(SENDING_CANDIDATE_ID, 	email.getSendingCandidateId().orElse(null));
 		assertEquals(FIRST_NAME, 			email.getFirstName());
 		assertEquals(SURNAME, 				email.getSurname());
+		assertEquals(EMAIL, 				email.getEmail());
 		assertEquals(SUBJECT, 				email.getSubject());
 		assertEquals(1, 					email.getAttachments().size());
 		
@@ -162,6 +170,7 @@ class CampaignEmailEntityTest {
 		assertEquals(SENDING_CANDIDATE_ID, 	entity.getSendingCandidateId().orElse(null));
 		assertEquals(FIRST_NAME, 			entity.getFirstName());
 		assertEquals(SURNAME, 				entity.getSurname());
+		assertEquals(EMAIL, 				entity.getEmail());
 		assertEquals(SUBJECT, 				entity.getSubject());
 		assertEquals(1, 					entity.getAttachments().size());
 		

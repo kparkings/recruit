@@ -1,5 +1,7 @@
 package com.arenella.recruit.listings.adapters;
 
+import com.arenella.recruit.adapters.events.ListingAddedEvent;
+import com.arenella.recruit.adapters.events.ListingDeletedEvent;
 import com.arenella.recruit.emailservice.adapters.RequestSendEmailCommand;
 
 /**
@@ -27,4 +29,16 @@ public interface ExternalEventPublisher {
 	*/
 	public void RequestSendListingAlertHitEmailCommand(RequestSendEmailCommand command);
 
+	/**
+	* Publishes an event informing of the creation of a new Listing
+	* @param event - Details of created Listing
+	*/
+	public void publishListingAddedEvent(ListingAddedEvent event);
+
+	/**
+	* Published an Event informing of the deletion of a Listing
+	* @param event - Details of the deleted Listing
+	*/
+	public void publishListingDeletedEvent(ListingDeletedEvent event);
+	
 }

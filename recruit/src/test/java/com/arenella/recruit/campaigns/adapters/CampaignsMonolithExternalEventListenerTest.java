@@ -17,6 +17,8 @@ import com.arenella.recruit.adapters.events.CandidateUpdateEvent;
 import com.arenella.recruit.adapters.events.CandidateUpdatedEvent;
 import com.arenella.recruit.adapters.events.IMMessageCreatedEvent;
 import com.arenella.recruit.adapters.events.IMMessageReadEvent;
+import com.arenella.recruit.adapters.events.ListingAddedEvent;
+import com.arenella.recruit.adapters.events.ListingDeletedEvent;
 import com.arenella.recruit.adapters.events.RecruiterCreatedEvent;
 import com.arenella.recruit.adapters.events.RecruiterDeletedEvent;
 import com.arenella.recruit.adapters.events.RecruiterNoOpenSubscriptionEvent;
@@ -24,6 +26,7 @@ import com.arenella.recruit.adapters.events.RecruiterUpdatedEvent;
 import com.arenella.recruit.adapters.events.SubscriptionAddedEvent;
 import com.arenella.recruit.campaign.dao.CampaignDao;
 import com.arenella.recruit.campaign.dao.CampaignIMNotificationDao;
+import com.arenella.recruit.campaign.dao.CampaignListingRegistrationDao;
 import com.arenella.recruit.campaign.dao.CandidateEntityDao;
 import com.arenella.recruit.campaign.dao.ContactEntityDao;
 import com.arenella.recruit.campaign.dao.RoleDao;
@@ -62,6 +65,9 @@ class CampaignsMonolithExternalEventListenerTest {
 	
 	@Mock
 	private  CampaignIMNotificationDao 				mockImNotificationDao;
+	
+	@Mock
+	private CampaignListingRegistrationDao			mockListingRegistrationDao;
 	
 	@InjectMocks
 	private CampaignsMonolithExternalEventListener 	listener;
@@ -629,6 +635,26 @@ class CampaignsMonolithExternalEventListenerTest {
 		
 		verify(this.mockImNotificationDao, never()).deleteById(any());
 		
+	}
+	
+	/**
+	* Tests handling of ListingAddedEvent
+	*/
+	@Test
+	void testListingAddedEvent() {
+		
+		this.listener.listenFor(new ListingAddedEvent(UUID.randomUUID(), "rec1"));
+		verify(this.mockListingRegistrationDao).saveCampaignListingRegistration(any());
+	}
+	
+	/**
+	* Tests handling of ListingDeletedEvent
+	*/
+	@Test
+	void testListingDeletedEvent() {
+		
+		this.listener.listenFor(new ListingDeletedEvent(UUID.randomUUID()));
+		verify(this.mockListingRegistrationDao).deleteById(any());
 	}
 	
 }

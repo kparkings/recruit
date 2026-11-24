@@ -24,7 +24,6 @@ public class ListingAPIOutboundPublic {
 	private String				ownerId;
 	private String				ownerName;
 	private String 				ownerCompany;
-	private String				ownerEmail;
 	private LocalDateTime		created;
 	private String 				title;
 	private String 				description;
@@ -48,7 +47,6 @@ public class ListingAPIOutboundPublic {
 		this.ownerId			= builder.ownerId;
 		this.ownerName			= builder.ownerName;
 		this.ownerCompany		= builder.ownerCompany;
-		this.ownerEmail			= builder.ownerEmail;
 		this.created 			= builder.created;
 		this.title 				= builder.title;
 		this.description 		= builder.description;
@@ -88,15 +86,6 @@ public class ListingAPIOutboundPublic {
 	*/
 	public String getOwnerCompany() {
 		return this.ownerCompany;
-	}
-	
-	/**
-	* Returns the Email address to contact he Owner 
-	* about the Listing on
-	* @return Email address to contact the Owner of the Listing
-	*/
-	public String getOwnerEmail() {
-		return this.ownerEmail;
 	}
 	
 	/**
@@ -225,7 +214,6 @@ public class ListingAPIOutboundPublic {
 		private String				ownerId;
 		private String				ownerName;
 		private String 				ownerCompany;
-		private String				ownerEmail;
 		private LocalDateTime		created;
 		private String 				title;
 		private String 				description;
@@ -269,18 +257,6 @@ public class ListingAPIOutboundPublic {
 			this.ownerCompany = ownerCompany;
 			return this;
 		}
-		
-		/**
-		* Sets the email address to use to contact the Owner of the 
-		* Listing
-		* @param ownerEmail - Email address to contact the Owner
-		* @return Builder
-		*/
-		public ListingAPIOutboundBuilder ownerEmail(String ownerEmail) {
-			this.ownerEmail = ownerEmail;
-			return this;
-		}
-		
 		
 		/**
 		* Sets the Date the Listing was created
@@ -449,7 +425,6 @@ public class ListingAPIOutboundPublic {
 									.country(listing.getCountry())
 									.ownerName(listing.getOwnerName())
 									.ownerCompany(listing.getOwnerCompany())
-									.ownerEmail(listing.getOwnerEmail())
 									.ownerId(listing.getOwnerId())
 									.views(listing.getViews().size())
 								.build();

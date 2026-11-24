@@ -1,6 +1,8 @@
 package com.arenella.recruit.campaigns.adapters;
 
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
@@ -9,19 +11,29 @@ import com.arenella.recruit.adapters.events.CandidateUpdateEvent;
 import com.arenella.recruit.adapters.events.CandidateUpdatedEvent;
 import com.arenella.recruit.adapters.events.IMMessageCreatedEvent;
 import com.arenella.recruit.adapters.events.IMMessageReadEvent;
+import com.arenella.recruit.adapters.events.InternalEmailSentEvent;
+import com.arenella.recruit.adapters.events.ListingAddedEvent;
+import com.arenella.recruit.adapters.events.ListingDeletedEvent;
 import com.arenella.recruit.adapters.events.RecruiterCreatedEvent;
 import com.arenella.recruit.adapters.events.RecruiterDeletedEvent;
 import com.arenella.recruit.adapters.events.RecruiterNoOpenSubscriptionEvent;
 import com.arenella.recruit.adapters.events.RecruiterUpdatedEvent;
 import com.arenella.recruit.adapters.events.SubscriptionAddedEvent;
 import com.arenella.recruit.campaign.dao.CampaignDao;
+import com.arenella.recruit.campaign.dao.CampaignEmailEntityDao;
 import com.arenella.recruit.campaign.dao.CampaignIMNotificationDao;
+import com.arenella.recruit.campaign.dao.CampaignListingDao;
+import com.arenella.recruit.campaign.dao.CampaignListingRegistrationDao;
 import com.arenella.recruit.campaign.dao.CandidateEntityDao;
 import com.arenella.recruit.campaign.dao.ContactEntityDao;
 import com.arenella.recruit.campaign.dao.RoleDao;
 import com.arenella.recruit.campaigns.beans.Contact.SubscriptionType;
 import com.arenella.recruit.campaigns.beans.IMNotification;
 import com.arenella.recruit.candidates.adapters.CandidateCreatedEvent;
+import com.arenella.recruit.emailservice.beans.Email.EmailTopic;
+import com.arenella.recruit.campaigns.beans.CampaignEmail;
+import com.arenella.recruit.campaigns.beans.CampaignEmailAttachment;
+import com.arenella.recruit.campaigns.beans.CampaignListingRegistration;
 import com.arenella.recruit.campaigns.beans.Candidate;
 import com.arenella.recruit.campaigns.beans.Candidate.Type;
 import com.arenella.recruit.campaigns.beans.Contact;
@@ -32,31 +44,41 @@ import com.arenella.recruit.campaigns.beans.Contact;
 @Service
 public class CampaignsMonolithExternalEventListener implements CampaignsExternalEventListener{
 
-	private final ContactEntityDao 				contactDao;
-	private final CandidateEntityDao 			candidateDao;
-	private final CampaignDao					campaignDao;
-	private final RoleDao						roleDao;
-	private final CampaignIMNotificationDao 	imNotificationDao;
+	private final ContactEntityDao 					contactDao;
+	private final CandidateEntityDao 				candidateDao;
+	private final CampaignDao						campaignDao;
+	private final RoleDao							roleDao;
+	private final CampaignIMNotificationDao 		imNotificationDao;
+	private final CampaignEmailEntityDao			campaignEmailDao;
+	private final CampaignListingDao				campaignListingDao;
+	private final CampaignListingRegistrationDao	listingRegistrationDao;
 	
 	/**
 	* Constructor
-	* @param contactDao 		- Repository for interacting with Contacts
-	* @param candidateDao 		- Repository for interacting with Candidates
-	* @param campaignDao		- Repository for interacting with Campaigns
-	* @param roleDao			- Repository for interacting with Roles
-	* @param imNotificationDao	- Repository for interaction with IM Notifications
+	* @param contactDao 			- Repository for interacting with Contacts
+	* @param candidateDao 			- Repository for interacting with Candidates
+	* @param campaignDao			- Repository for interacting with Campaigns
+	* @param roleDao				- Repository for interacting with Roles
+	* @param imNotificationDao		- Repository for interaction with IM Notifications
+	* @param listingRegistrationDao - Repository for interactions with Listing registration
 	*/
 	public CampaignsMonolithExternalEventListener(
-			ContactEntityDao 			contactDao, 
-			CandidateEntityDao 			candidateDao, 
-			CampaignDao 				campaignDao,
-			RoleDao						roleDao,
-			CampaignIMNotificationDao imNotificationDao) {
-		this.contactDao 		= contactDao;
-		this.candidateDao 		= candidateDao;
-		this.campaignDao 		= campaignDao;
-		this.roleDao			= roleDao;
-		this.imNotificationDao 	= imNotificationDao;
+			ContactEntityDao 				contactDao, 
+			CandidateEntityDao 				candidateDao, 
+			CampaignDao 					campaignDao,
+			RoleDao							roleDao,
+			CampaignIMNotificationDao 		imNotificationDao,
+			CampaignEmailEntityDao			campaignEmailDao,
+			CampaignListingDao				campaignListingDao,
+			CampaignListingRegistrationDao	listingRegistrationDao) {
+		this.contactDao 				= contactDao;
+		this.candidateDao 				= candidateDao;
+		this.campaignDao 				= campaignDao;
+		this.roleDao					= roleDao;
+		this.imNotificationDao 			= imNotificationDao;
+		this.campaignEmailDao 			= campaignEmailDao;
+		this.campaignListingDao 		= campaignListingDao;
+		this.listingRegistrationDao 	= listingRegistrationDao;
 		
 	}
 	
@@ -256,6 +278,76 @@ public class CampaignsMonolithExternalEventListener implements CampaignsExternal
 			this.imNotificationDao.deleteById(n.getNotificationId())
 		);
 		
+	}
+
+	/**
+	* Refer to the interface CampaignsExternalEventListener for details 
+	*/
+	@Override
+	public void listenFor(InternalEmailSentEvent event) {
+
+		if (!event.getEmailTopic().equals(EmailTopic.LISTING_RECRUITER_CONTACT_REQUEST)) {
+			return;
+		}
+		
+		if (event.getExternalReference().isEmpty()) {
+			return;
+		}
+		
+		event.getExternalReference().ifPresent(externalId -> {
+			
+			UUID listingId = UUID.fromString(externalId);
+				
+			this.campaignListingDao.getAssociationForListing(listingId).stream().forEach(association -> {
+				
+				UUID emailId = UUID.randomUUID();
+				
+				Set<CampaignEmailAttachment> attachments = event.getAttachments().stream().map(a -> CampaignEmailAttachment
+						.builder()
+						.attachmentId(UUID.randomUUID())
+						.emailId(emailId)
+						.name(a.name())
+						.fileType(CampaignEmailAttachment.FileType.valueOf(a.fileType().toString()))
+						.fileBytes(a.fileBytes())
+						.build()).collect(Collectors.toSet());
+				
+				
+				this.campaignEmailDao.saveEmail(CampaignEmail
+						.builder()
+							.id(emailId)
+							.campaignId(association.getCampaignId())
+							.roleId(association.getRoleId().orElse(null))
+							.externalEmailId(event.getId())
+							.firstName(event.getSenderFirstName())
+							.surname(event.getSenderSurname())
+							.email(event.getSenderEmail())
+							//.sendingCandidateId()
+							.owningRecruiterId(event.getRecipientContactId())
+							.sendingCandidateId(null)
+							.subject(event.getTitle())
+							.attachments(attachments)
+						.build());
+				
+			});
+			
+		});
+			
+	}
+
+	/**
+	* Refer to the interface CampaignsExternalEventListener for details 
+	*/
+	@Override
+	public void listenFor(ListingAddedEvent event) {
+		this.listingRegistrationDao.saveCampaignListingRegistration(new CampaignListingRegistration(event.listingId(), event.listingOwnerId()));
+	}
+
+	/**
+	* Refer to the interface CampaignsExternalEventListener for details 
+	*/
+	@Override
+	public void listenFor(ListingDeletedEvent event) {
+		this.listingRegistrationDao.deleteById(event.listingId());
 	}
 
 }

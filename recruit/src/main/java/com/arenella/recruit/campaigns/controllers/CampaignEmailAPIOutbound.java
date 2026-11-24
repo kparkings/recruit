@@ -14,13 +14,12 @@ import com.arenella.recruit.campaigns.beans.CampaignEmail;
 public class CampaignEmailAPIOutbound {
 
 	private UUID 										id;
-	private UUID 										externalEmailId;
 	private UUID 										campaignId;
 	private UUID 										roleId;
 	private String 										owningRecruiterId;
-	private String 										sendingCandidateId;
 	private String 										firstName;
 	private String 										surname;
+	private String										email;
 	private String 										subject;
 	private Set<CampaignEmailAttachmentAPIOutbound> 	attachments	= new LinkedHashSet<>(); 
 	
@@ -38,13 +37,12 @@ public class CampaignEmailAPIOutbound {
 	public CampaignEmailAPIOutbound(CampaignEmailAPIOutboundBuilder builder) {
 		
 		this.id 				= builder.id;
-		this.externalEmailId	= builder.externalEmailId;
 		this.campaignId			= builder.campaignId;
 		this.roleId				= builder.roleId;
 		this.owningRecruiterId 	= builder.owningRecruiterId;
-		this.sendingCandidateId	= builder.sendingCandidateId;
 		this.firstName 			= builder.firstName;
 		this.surname 			= builder.surname;
+		this.email				= builder.email;
 		this.subject 			= builder.subject;
 		
 		this.attachments.clear();
@@ -57,14 +55,6 @@ public class CampaignEmailAPIOutbound {
 	*/
 	public UUID getId() {
 		return this.id;
-	}
-	
-	/**
-	* Returns the Id of the Email in the external service
-	* @return - Id of the email in the external service
-	*/
-	public UUID getExternalEmailId() {
-		return this.externalEmailId;
 	}
 	
 	/**
@@ -95,16 +85,6 @@ public class CampaignEmailAPIOutbound {
 	}
 	
 	/**
-	* If the person who sent the email was logged in then this is their candidateId. This will not 
-	* be present if the the email was sent by an external candidate or the candidate was not 
-	* logged in when sending the email
-	* @return Id of the candidate sending the email
-	*/
-	public Optional<String> getSendingCandidateId() {
-		return Optional.ofNullable(this.sendingCandidateId);
-	}
-	
-	/**
 	* Returns the email senders first name
 	* @return first name of sender
 	*/
@@ -118,6 +98,14 @@ public class CampaignEmailAPIOutbound {
 	*/
 	public String getSurname() {
 		return this.surname;
+	}
+	
+	/**
+	* Returns the email senders email address
+	* @return email of sender
+	*/
+	public String getEmail() {
+		return this.email;
 	}
 	
 	/**
@@ -150,13 +138,12 @@ public class CampaignEmailAPIOutbound {
 	public static class CampaignEmailAPIOutboundBuilder {
 		
 		private UUID 										id;
-		private UUID 										externalEmailId;
 		private UUID 										campaignId;
 		private UUID 										roleId;
 		private String 										owningRecruiterId;
-		private String 										sendingCandidateId;
 		private String 										firstName;
 		private String 										surname;
+		private String										email;
 		private String 										subject;
 		private Set<CampaignEmailAttachmentAPIOutbound> 	attachments	= new LinkedHashSet<>(); 
 		
@@ -167,13 +154,12 @@ public class CampaignEmailAPIOutbound {
 		*/
 		public CampaignEmailAPIOutboundBuilder from(CampaignEmail email) {
 			this.id 				= email.getId();
-			this.externalEmailId 	= email.getExternalEmailId();
 			this.campaignId 		= email.getCampaignId();
 			this.roleId				= email.getRoleId().orElse(null);
 			this.owningRecruiterId	= email.getOwningRecruiterId();
-			this.sendingCandidateId = email.getSendingCandidateId().orElse(null);
 			this.firstName			= email.getFirstName();
 			this.surname			= email.getSurname();
+			this.email				= email.getEmail();
 			this.subject			= email.getSubject();
 			this.attachments.clear();
 

@@ -812,3 +812,50 @@ export class ExternalCandidateMessage{
 	}
 
 }
+
+/**
+* Class represents an Email realated to a Campaign or Role 
+*/
+export class CampaignEmail {
+	
+	/**
+	* Constructor 
+	* @param id 				- Id of email
+	* @param campaignId 		- Id of Campaign email belongs to
+	* @param roleId 			- If Role level Id of Role email belongs to
+	* @param owningRecruiterId 	- Id of the recruiter who owns the Email
+	* @param firstName 			- First name of the sender
+	* @param surname 			- Surname of the sender
+	* @param email 				- email address of the sender
+	* @param subject 			- Subject of the email
+	* @param attachments 		- Email attachemnts for the email
+	*/
+	constructor(public id:string,
+			public campaignId:string,
+			public roleId:string | undefined,
+			public owningRecruiterId:string,
+			public firstName:string,
+			public surname:string,
+			public email:string,
+			public subject:string,
+			public attachments:Array<CampaignEmailAttachment> 
+	) {}
+	
+ }
+ 
+ /**
+ * Class represents an Email attechment 
+ */
+ export class CampaignEmailAttachment{
+	
+	/**
+	* Constructor 
+	* @param attachmentId:string 	- Id of the attachment
+	* @param emailId 				- Id of the email the attachment is associated with
+	* @param name 					- Name of the attachment
+	*/
+	constructor(public attachmentId:string,
+		public emailId:string,
+		public name:string) {}
+	
+ }

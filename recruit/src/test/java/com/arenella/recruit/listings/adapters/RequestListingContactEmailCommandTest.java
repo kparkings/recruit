@@ -2,6 +2,8 @@ package com.arenella.recruit.listings.adapters;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.UUID;
+
 import org.junit.jupiter.api.Test;
 
 /**
@@ -11,6 +13,7 @@ import org.junit.jupiter.api.Test;
 class RequestListingContactEmailCommandTest {
 
 	private static final String	RECRUITER_ID	= "acb124";
+	private static final UUID	LISTING_ID		= UUID.randomUUID();
 	private static final String	LISTING_NAME	= "Java Developer";
 	private static final String	SENDER_NAME		= "kevin";
 	private static final String	SENDER_EMAIL	= "kparkings@boop.com";
@@ -30,6 +33,7 @@ class RequestListingContactEmailCommandTest {
 					.builder()
 						.file(FILE)
 						.fileType(FILE_TYPE)
+						.listingId(LISTING_ID)
 						.listingName(LISTING_NAME)
 						.message(MESSAGE)
 						.recruiterId(RECRUITER_ID)
@@ -38,6 +42,7 @@ class RequestListingContactEmailCommandTest {
 					.build();
 		
 		assertEquals(RECRUITER_ID, 	command.getRecruiterId());
+		assertEquals(LISTING_ID, 	command.getListingId());
 		assertEquals(LISTING_NAME, 	command.getListingName());
 		assertEquals(SENDER_NAME, 	command.getSenderName());
 		assertEquals(SENDER_EMAIL, 	command.getSenderEmail());

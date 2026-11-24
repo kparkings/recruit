@@ -19,11 +19,11 @@ public interface CampaignListingRegistrationDao extends ListCrudRepository<Campa
 	* Persists a Registration
 	* @param registration - New Listing to be registered
 	*/
-	default void saveCampaignListingRegistration(CampaignListingRegistrationEntity registration) {
+	default void saveCampaignListingRegistration(CampaignListingRegistration registration) {
 		this.save(CampaignListingRegistrationEntity
 				.builder()
-					.listingId(registration.getListingId())
-					.listingOwnerId(registration.getListingOwnerId())
+					.listingId(registration.listingId())
+					.listingOwnerId(registration.listingOwnerId())
 				.build());
 	}
 	
@@ -31,7 +31,7 @@ public interface CampaignListingRegistrationDao extends ListCrudRepository<Campa
 	* If found returns the Listing associated with the given Id
 	*/
 	default Optional<CampaignListingRegistration>findRegistrationById(UUID listingId) {
-		return this.findById(listingId).stream().map(entity -> CampaignListingRegistrationEntity.fromEntity(entity)).findAny();
+		return this.findById(listingId).stream().map(CampaignListingRegistrationEntity::fromEntity).findAny();
 	}
 	
 }

@@ -23,6 +23,7 @@ public class CampaignEmail {
 	private String 							sendingCandidateId;
 	private String 							firstName;
 	private String 							surname;
+	private String							email;
 	private String 							subject;
 	private Set<CampaignEmailAttachment> 	attachments	= new LinkedHashSet<>(); 
 	
@@ -47,6 +48,7 @@ public class CampaignEmail {
 		this.sendingCandidateId	= builder.sendingCandidateId;
 		this.firstName 			= builder.firstName;
 		this.surname 			= builder.surname;
+		this.email				= builder.email;
 		this.subject 			= builder.subject;
 		
 		this.attachments.clear();
@@ -123,6 +125,14 @@ public class CampaignEmail {
 	}
 	
 	/**
+	* Returns the email senders email address
+	* @return email of sender
+	*/
+	public String getEmail() {
+		return this.email;
+	}
+	
+	/**
 	* Returns the email subject
 	* @return email subject
 	*/
@@ -159,6 +169,7 @@ public class CampaignEmail {
 		private String 								sendingCandidateId;
 		private String 								firstName;
 		private String 								surname;
+		private String							email;
 		private String 								subject;
 		private Set<CampaignEmailAttachment> 		attachments					= new LinkedHashSet<>(); 
 		
@@ -239,6 +250,16 @@ public class CampaignEmail {
 		*/
 		public CampaignEmailBuilder surname(String surname) {
 			this.surname = surname;
+			return this;
+		}
+		
+		/**
+		* Sets the Email address of the person who sent the email
+		* @param email - email of the sender
+		* @return Builder 
+		*/
+		public CampaignEmailBuilder email(String email) {
+			this.email = email;
 			return this;
 		}
 		

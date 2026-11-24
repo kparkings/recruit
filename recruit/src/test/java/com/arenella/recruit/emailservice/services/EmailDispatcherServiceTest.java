@@ -1,6 +1,10 @@
 package com.arenella.recruit.emailservice.services;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 import java.util.Optional;
 import java.util.Set;
@@ -19,6 +23,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import com.arenella.recruit.emailservice.adapters.EmailExternalEventPublisher;
 import com.arenella.recruit.emailservice.adapters.RequestSendEmailCommand;
 import com.arenella.recruit.emailservice.beans.Contact;
 import com.arenella.recruit.emailservice.beans.Email;
@@ -40,25 +45,28 @@ import com.arenella.recruit.emailservice.dao.EmailServiceDao;
 class EmailDispatcherServiceTest {
 
 	@InjectMocks
-	private EmailDispatcherService 		service 			= new EmailDispatcherService();
+	private EmailDispatcherService 			service;
 	
 	@Mock
-	private JavaMailSender 				senderMock;
+	private JavaMailSender 					senderMock;
 	
 	@Mock
-	private EmailServiceDao 			emailDaoMock;
+	private EmailServiceDao 				emailDaoMock;
 	
 	@Mock
-	private ScheduledExecutorService 	schedulerMock;
+	private ScheduledExecutorService 		schedulerMock;
 	
 	@Mock
-	private ContactDao					mockContactDao;
+	private ContactDao						mockContactDao;
 	
 	@Mock
-	private Sender<?>					mockSender;
+	private Sender<?>						mockSender;
+	
+	@Mock
+	private EmailExternalEventPublisher 	mockEmailExternalEventPublisher;
 	
 	@Spy
-	private EmailTemplateFactory 		templateFacotry 	= new EmailTemplateFactory();
+	private EmailTemplateFactory 			templateFacotry 	= new EmailTemplateFactory();
 	
 	/**
 	* Sets up test environment
@@ -89,6 +97,8 @@ class EmailDispatcherServiceTest {
 	
 		Mockito.verify(schedulerMock, Mockito.times(emails.size())).schedule(Mockito.any(Runnable.class), Mockito.anyLong(), Mockito.any());
 		
+		verify(this.mockEmailExternalEventPublisher, never()).publish(any());
+		
 	}
 	
 	/**
@@ -107,6 +117,8 @@ class EmailDispatcherServiceTest {
 		this.service.handleSendEmailCommand(RequestSendEmailCommand.builder().sender(mockSender).emailType(EmailType.SYSTEM_EXTERN).recipients(Set.of(recipient1, recipient2)).topic(EmailTopic.ACCOUNT_CREATED).persistable(true).build());
 		
 		Mockito.verify(this.emailDaoMock, Mockito.times(2)).saveEmail(Mockito.any(Email.class));
+		
+		verify(this.mockEmailExternalEventPublisher, never()).publish(any());
 		
 	}
 	
@@ -134,6 +146,8 @@ class EmailDispatcherServiceTest {
 		
 		assertEquals(email, emailRecipient.getEmailAddress());
 		
+		verify(this.mockEmailExternalEventPublisher, never()).publish(any());
+		
 	}
 	
 	/**
@@ -152,6 +166,8 @@ class EmailDispatcherServiceTest {
 		this.service.handleSendEmailCommand(RequestSendEmailCommand.builder().sender(mockSender).emailType(EmailType.SYSTEM_INTERN).recipients(Set.of(recipient1, recipient2)).topic(EmailTopic.ACCOUNT_CREATED).persistable(true).build());
 		
 		Mockito.verify(this.emailDaoMock, Mockito.times(2)).saveEmail(Mockito.any(Email.class));
+		
+		verify(this.mockEmailExternalEventPublisher, never()).publish(any());
 		
 	}
 	
@@ -173,6 +189,8 @@ class EmailDispatcherServiceTest {
 		
 		Mockito.verify(this.emailDaoMock, Mockito.times(2)).saveEmail(Mockito.any(Email.class));
 		
+		verify(this.mockEmailExternalEventPublisher, never()).publish(any());
+		
 	}
 	
 	/**
@@ -192,6 +210,8 @@ class EmailDispatcherServiceTest {
 		
 		Mockito.verify(this.emailDaoMock, Mockito.times(0)).saveEmail(Mockito.any(Email.class));
 		
+		verify(this.mockEmailExternalEventPublisher, never()).publish(any());
+		
 	}
 	
 	/**
@@ -210,6 +230,8 @@ class EmailDispatcherServiceTest {
 		this.service.handleSendEmailCommand(RequestSendEmailCommand.builder().sender(mockSender).emailType(EmailType.INTERN).recipients(Set.of(recipient1, recipient2)).topic(EmailTopic.ACCOUNT_CREATED).persistable(true).build());
 		
 		Mockito.verify(this.emailDaoMock, Mockito.times(2)).saveEmail(Mockito.any(Email.class));
+		
+		verify(this.mockEmailExternalEventPublisher, times(2)).publish(any());
 		
 	}
 	
@@ -232,6 +254,8 @@ class EmailDispatcherServiceTest {
 		
 		assertEquals(Status.TO_OUTBOX, emailAc.getValue().getStatus());
 		
+		verify(this.mockEmailExternalEventPublisher, never()).publish(any());
+		
 	}
 	
 	/**
@@ -252,6 +276,8 @@ class EmailDispatcherServiceTest {
 		this.service.handleSendEmailCommand(RequestSendEmailCommand.builder().sender(mockSender).emailType(EmailType.EXTERN).recipients(Set.of(recipient1)).topic(EmailTopic.ACCOUNT_CREATED).persistable(true).build());
 		
 		assertEquals(Status.TO_OUTBOX, emailAc.getValue().getStatus());
+		
+		verify(this.mockEmailExternalEventPublisher, never()).publish(any());
 		
 	}
 	
@@ -274,6 +300,8 @@ class EmailDispatcherServiceTest {
 		
 		assertEquals(Status.SENT_INTERN, emailAc.getValue().getStatus());
 		
+		verify(this.mockEmailExternalEventPublisher, never()).publish(any());
+		
 	}
 	
 	/**
@@ -294,6 +322,8 @@ class EmailDispatcherServiceTest {
 		this.service.handleSendEmailCommand(RequestSendEmailCommand.builder().sender(mockSender).emailType(EmailType.INTERN).recipients(Set.of(recipient1)).topic(EmailTopic.ACCOUNT_CREATED).persistable(true).build());
 		
 		assertEquals(Status.SENT_INTERN, emailAc.getValue().getStatus());
+		
+		verify(this.mockEmailExternalEventPublisher).publish(any());
 		
 	}
 	
@@ -322,6 +352,8 @@ class EmailDispatcherServiceTest {
 		this.service.handleSendEmailCommand(RequestSendEmailCommand.builder().sender(mockSender).emailType(EmailType.INTERN).recipients(Set.of(recipient1)).topic(EmailTopic.ACCOUNT_CREATED).persistable(true).build());
 		
 		assertEquals(Status.SENT_INTERN, emailAc.getValue().getStatus());
+		
+		verify(this.mockEmailExternalEventPublisher).publish(any());
 		
 	}
 	
