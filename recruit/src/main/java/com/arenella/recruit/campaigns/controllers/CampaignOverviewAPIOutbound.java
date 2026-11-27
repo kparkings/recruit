@@ -3,8 +3,10 @@ package com.arenella.recruit.campaigns.controllers;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import com.arenella.recruit.campaigns.beans.Campaign;
+import com.arenella.recruit.campaigns.beans.CampaignEmail;
 import com.arenella.recruit.campaigns.beans.CampaignLogo;
 
 /**
@@ -95,12 +97,12 @@ public class CampaignOverviewAPIOutbound {
 		* @param campaign - Existing Campaign
 		* @return Builder
 		*/
-		public CampaignOverviewAPIOutboundBuilder from(Campaign campaign, Set<UUID> imNotificationCampaignIds) {
+		public CampaignOverviewAPIOutboundBuilder from(Campaign campaign, Set<UUID> imNotificationCampaignIds, Set<CampaignEmail> emails) {
 			
 			this.id 					= campaign.getId();
 			this.name 					= campaign.getName();
 			this.description 			= campaign.getDescription();
-			this.hasUnreadNotifications = imNotificationCampaignIds.contains(id);
+			this.hasUnreadNotifications = imNotificationCampaignIds.contains(id) || !emails.stream().filter(e -> !e.isReadByAtLeastOneUser()).collect(Collectors.toSet()).isEmpty();
 			campaign.getLogo().ifPresent(campaignLogo -> this.logo = campaignLogo);
 			
 			return this;

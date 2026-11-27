@@ -20,5 +20,15 @@ public interface CampaignEmailService {
 	* @return Email's for Campaign and its child Roles
 	*/
 	Set<CampaignEmail> fetchEmailsForCampaign(UUID campaiginId, UUID roleId, String loggedInUserId);
-	
+
+	/**
+	* Marks a CampaignEmail as having been read by at least one Participant 
+	* in the owning Campaign or Role
+	* @param campaignId 		- Id of the Campaign the Email is associated with
+	* @param roleId				- Id of the Role ( if role level ) the email is associated with
+	* @param emailId    		- Id of the read email
+	* @param currentUser		- Id of authenticated user
+	*/
+	public void markEmailAsRead(UUID campaignId, UUID roleId, UUID emailId, String currentUser);
+
 }

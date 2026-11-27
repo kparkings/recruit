@@ -204,6 +204,7 @@ public class CampaignAPIOutbound {
 			});
 			
 			imNotifications.stream().filter(n -> n.getRoleId().isEmpty() && n.getCampaignId().equals(id)).findAny().ifPresent(_ -> this.hasUnreadNotifications = true);
+			campaignEmails.stream().filter(e -> e.getRoleId().isEmpty() && e.getCampaignId().equals(id)).findAny().ifPresent(_ -> this.hasUnreadNotifications = true);
 			
 			this.emails.addAll(campaignEmails.stream().filter(e -> e.getRoleId().isEmpty()).map(e -> CampaignEmailAPIOutbound.builder().from(e).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			
@@ -212,6 +213,8 @@ public class CampaignAPIOutbound {
 			this.notes.addAll(campaign.getNotes().stream().map(n -> NoteAPIOutbound.builder().from(n).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.appointments.addAll(campaign.getAppointments().stream().map(a -> AppointmentAPIOutbound.builder().from(a).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.documents.addAll(campaign.getDocuments().stream().map(d -> new DocumentAPIOutbound(d.getDocumentId(), d.getTitle(), d.getType(), d.getCreated())).collect(Collectors.toCollection(LinkedHashSet::new)));
+			
+			this.hasUnreadNotifications = !campaignEmails.stream().filter(e -> !e.isReadByAtLeastOneUser()).collect(Collectors.toSet()).isEmpty();		
 			
 			return this;
 		}

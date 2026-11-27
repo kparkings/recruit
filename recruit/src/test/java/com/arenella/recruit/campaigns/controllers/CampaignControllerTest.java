@@ -9,6 +9,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.security.Principal;
 import java.time.LocalDateTime;
@@ -23,11 +24,16 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.arenella.recruit.campaigns.beans.Campaign;
+import com.arenella.recruit.campaigns.beans.CampaignEmail;
+import com.arenella.recruit.campaigns.beans.CampaignEmailAttachment;
 import com.arenella.recruit.campaigns.beans.CampaignLogo;
 import com.arenella.recruit.campaigns.beans.CampaignLogo.PHOTO_FORMAT;
 import com.arenella.recruit.campaigns.beans.Contact;
@@ -36,6 +42,7 @@ import com.arenella.recruit.campaigns.beans.Contact.SubscriptionType;
 import com.arenella.recruit.campaigns.beans.Document;
 import com.arenella.recruit.campaigns.beans.Document.DocumentType;
 import com.arenella.recruit.campaigns.beans.Participation.ParticipantType;
+import com.arenella.recruit.campaigns.beans.Role;
 import com.arenella.recruit.campaigns.services.CampaignContactService;
 import com.arenella.recruit.campaigns.services.CampaignEmailService;
 import com.arenella.recruit.campaigns.services.CampaignService;
@@ -791,6 +798,95 @@ class CampaignControllerTest {
 		when(this.mockPrincipal.getName()).thenReturn(userId);
 		
 		ResponseEntity<Void> response = this.controller.disassociateListingWithRole(campaignId, roleId, campaignListingId, mockPrincipal);
+		
+		assertEquals(HttpStatus.OK, response.getStatusCode());
+		
+	}
+	
+	/**
+	* Test endpoint to mark Campaign level email as read
+	*/
+	@Test
+	void testMarkCampaignEmailAsRead() {
+		
+		final String 		userId 				= "rec1";
+		final UUID 			campaignId			= UUID.randomUUID();
+		final UUID 			emailId				= UUID.randomUUID();
+		
+		when(this.mockPrincipal.getName()).thenReturn(userId);
+		
+		 ResponseEntity<Void> response = this.controller.markCampaignEmailAsRead(campaignId, emailId, mockPrincipal);
+		
+		 assertEquals(HttpStatus.OK, response.getStatusCode());
+		 
+	}
+	
+	/**
+	* Test endpoint to mark Campaign level email as read
+	*/
+	@Test
+	void testMarkCampaignRoleEmailAsRead() {
+		
+		final String 		userId 				= "rec1";
+		final UUID 			campaignId			= UUID.randomUUID();
+		final UUID 			roleId			= UUID.randomUUID();
+		final UUID 			emailId				= UUID.randomUUID();
+		
+		when(this.mockPrincipal.getName()).thenReturn(userId);
+		
+		 ResponseEntity<Void> response = this.controller.markCampaignRoleEmailAsRead(campaignId, roleId, emailId, mockPrincipal);
+		
+		 assertEquals(HttpStatus.OK, response.getStatusCode());
+		 
+	}
+	
+	/**
+	* Test endpoint to fetch a campaign level email attachment
+	*/
+	@Test
+	void testGetCurriculumCampaignLevel() throws Exception{
+	
+		final String 					userId 				= "rec1";
+		final UUID 						campaignId			= UUID.randomUUID();
+		final UUID 						emailId				= UUID.randomUUID();
+		final UUID 						attachmentId		= UUID.randomUUID();
+		final Campaign					campaign			= Campaign.builder().id(campaignId).build();
+		final CampaignEmailAttachment 	attachment 			= CampaignEmailAttachment.builder().attachmentId(attachmentId).fileBytes(new byte[] {}).build();
+		final CampaignEmail 			email				= CampaignEmail.builder().id(emailId).attachments(Set.of(attachment)).build();
+		
+		when(this.mockPrincipal.getName()).thenReturn(userId);
+		
+		when(this.mockCampaignService.fetchCampaignById(campaignId, userId)).thenReturn(campaign);
+		when(this.mockCampaignEmailService.fetchEmailsForCampaign(campaignId, null, userId)).thenReturn(Set.of(email));
+		
+		ResponseEntity<ByteArrayResource> response =  this.controller.getCurriculum(campaignId, emailId, attachmentId, mockPrincipal);
+		
+		assertEquals(HttpStatus.OK, response.getStatusCode());
+		
+	}
+	
+	/**
+	* Test endpoint to fetch a campaign level email attachment
+	*/
+	@Test
+	void testGetCurriculumRoleLevel() throws Exception{
+	
+		final String 					userId 				= "rec1";
+		final UUID 						campaignId			= UUID.randomUUID();
+		final UUID 						roleId				= UUID.randomUUID();
+		final UUID 						emailId				= UUID.randomUUID();
+		final UUID 						attachmentId		= UUID.randomUUID();
+		final Role						role				= Role.builder().id(roleId).campaignId(campaignId).build();
+		final Campaign					campaign			= Campaign.builder().id(campaignId).role(role).build();
+		final CampaignEmailAttachment 	attachment 			= CampaignEmailAttachment.builder().attachmentId(attachmentId).fileBytes(new byte[] {}).build();
+		final CampaignEmail 			email				= CampaignEmail.builder().id(emailId).attachments(Set.of(attachment)).build();
+		
+		when(this.mockPrincipal.getName()).thenReturn(userId);
+		
+		when(this.mockCampaignService.fetchCampaignById(campaignId, userId)).thenReturn(campaign);
+		when(this.mockCampaignEmailService.fetchEmailsForCampaign(campaignId, roleId, userId)).thenReturn(Set.of(email));
+		
+		ResponseEntity<ByteArrayResource> response =  this.controller.getCurriculum(campaignId, roleId, emailId, attachmentId, mockPrincipal);
 		
 		assertEquals(HttpStatus.OK, response.getStatusCode());
 		

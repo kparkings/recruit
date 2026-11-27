@@ -314,3 +314,10 @@
 	border-bottom:2px solid black;
 }
 
+.email-read-false{
+	font-weight:bold;	
+}
+
+.email-read-true{
+	font-weight:normal;
+}

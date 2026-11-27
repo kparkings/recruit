@@ -37,7 +37,7 @@ class CampaignAPIOutboundTest {
 	private static final Set<Note> 			NOTES					= Set.of(Note.builder().build());
 	private static final Set<Appointment> 	APPOINTMENTS			= Set.of(Appointment.builder().build());
 	private static final Set<Document> 		DOCUMENTS				= Set.of(Document.builder().build());
-	private static final Set<CampaignEmail> EMAILS					= Set.of(CampaignEmail.builder().build());
+	private static final Set<CampaignEmail> EMAILS					= Set.of(CampaignEmail.builder().campaignId(ID).build());
 	
 	/**
 	* Test construction via Builder

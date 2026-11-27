@@ -473,6 +473,21 @@ export class CampaingsService {
 		return this.httpClient.delete<void>(backendUrl, this.httpOptions);
 	}
 	
+	/**
+	* Updates the Email to show that it has been read by at least on participant in the Campaign/Role 
+	*/
+	public markEmailAsRead(campaignId:string, roleId:string | undefined, emailId:string):Observable<any>{
+				  
+		let backendUrl:string = environment.backendUrl +'campaign/'+campaignId+'/email/' + emailId+ '/read';
+
+		if(roleId) {
+			backendUrl = environment.backendUrl +'campaign/'+campaignId+'/role/'+roleId+'/email/'+emailId+'/read';
+		}
+		
+		return this.httpClient.put<void>(backendUrl, null, this.httpOptions);
+		
+	}
+	
 }
 
 /**

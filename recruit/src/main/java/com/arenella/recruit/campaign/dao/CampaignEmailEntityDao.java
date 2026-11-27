@@ -1,5 +1,6 @@
 package com.arenella.recruit.campaign.dao;
 
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -35,6 +36,15 @@ public interface CampaignEmailEntityDao extends ListCrudRepository<CampaignEmail
 	*/
 	default Set<CampaignEmail> fetchEmailsForCampaign(UUID campaignId) {
 		return this.fetchEmailsEntitiesForCampaign(campaignId).stream().map(CampaignEmailEntity::fromEntity).collect(Collectors.toSet());
+	}
+	
+	/**
+	* Returns Email based upon id
+	* @param emailId - Id of email to return 
+	* @return Email
+	*/
+	default Optional<CampaignEmail> fetchEmail(UUID emailId){
+		return this.findById(emailId).map(CampaignEmailEntity::fromEntity);
 	}
 
 }

@@ -81,7 +81,7 @@ public class CampaignController {
 		
 		LinkedHashSet<CampaignOverviewAPIOutbound> campaigns = this.campaignService.fetchCampaignsForUser(currentUser.getName())
 				.stream()
-				.map(c -> CampaignOverviewAPIOutbound.builder().from(c,imNotificationCampaignIds).build()).collect(Collectors.toCollection(LinkedHashSet::new));
+				.map(c -> CampaignOverviewAPIOutbound.builder().from(c,imNotificationCampaignIds, this.campaignEmailService.fetchEmailsForCampaign(c.getId(), null, currentUser.getName())).build()).collect(Collectors.toCollection(LinkedHashSet::new));
 		
 		return new ResponseEntity<>(campaigns,  HttpStatus.OK);
 
@@ -576,7 +576,7 @@ public class CampaignController {
 	* @throws Exception
 	*/
 	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
-	@GetMapping(value="/campaign/{campaignId}/email/{emailId}")
+	@GetMapping(value="/campaign/{campaignId}/email/{emailId}/attachment/{attachmentId}")
 	public ResponseEntity<ByteArrayResource> getCurriculum(@PathVariable("campaignId")UUID campaignId, @PathVariable("emailId")UUID emailId, @PathVariable("attachmentId")UUID attachmentId, Principal principal) throws Exception{
 	
 		Campaign 					campaign 	= this.campaignService.fetchCampaignById(campaignId, principal.getName());
@@ -620,6 +620,33 @@ public class CampaignController {
 		
 		return new ResponseEntity<>(new ByteArrayResource(stream.toByteArray()), header, HttpStatus.OK);
 		
+	}
+	
+	/**
+	* Marks a campaign email as having been read by at least one participant
+	* @param campaignId - Id of Campaign the email belongs to
+	* @param emailId    - Id of the email that has been read
+	* @return ResponseEntity
+	*/
+	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
+	@PutMapping(value="/campaign/{campaignId}/email/{emailId}/read")
+	public ResponseEntity<Void> markCampaignEmailAsRead(@PathVariable("campaignId")UUID campaignId, @PathVariable("emailId")UUID emailId, Principal principal){
+		this.campaignEmailService.markEmailAsRead(campaignId, null, emailId, principal.getName());
+		return ResponseEntity.ok().build(); 
+	}
+	
+	/**
+	* Marks a campaign email as having been read by at least one participant
+	* @param campaignId - Id of Campaign the email belongs to
+	* @param roleId 	- Id of Role the email belongs to
+	* @param emailId    - Id of the email that has been read
+	* @return ResponseEntity
+	*/
+	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
+	@PutMapping(value="/campaign/{campaignId}/role/{roleId}/email/{emailId}/read")
+	public ResponseEntity<Void> markCampaignRoleEmailAsRead(@PathVariable("campaignId")UUID campaignId, @PathVariable("roleId")UUID roleId, @PathVariable("emailId")UUID emailId, Principal principal){
+		this.campaignEmailService.markEmailAsRead(campaignId, roleId, emailId, principal.getName());
+		return ResponseEntity.ok().build(); 
 	}
 	
 }

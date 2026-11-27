@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.arenella.recruit.campaign.dao.CampaignDao;
 import com.arenella.recruit.campaign.dao.CampaignEmailEntityDao;
+import com.arenella.recruit.campaign.dao.RoleDao;
 import com.arenella.recruit.campaigns.beans.Campaign;
 import com.arenella.recruit.campaigns.beans.CampaignEmail;
 
@@ -20,6 +21,7 @@ public class CampaignEmailServiceImpl implements CampaignEmailService{
 
 	private final CampaignEmailEntityDao 	campaignEmailDao;
 	private final CampaignDao				campaignDao;
+	private final RoleDao					roleDao;
 	private final CampaignAuthUtility		authUtility;
 	
 	/**
@@ -27,19 +29,12 @@ public class CampaignEmailServiceImpl implements CampaignEmailService{
 	* @param campaignEmailDao - Repo for persisting / retrieving Campaigin Email's
 	* @param authUtility	  - Utilities for determining if user can access Campaign/Role items
 	*/
-	public CampaignEmailServiceImpl(CampaignEmailEntityDao campaignEmailDao, CampaignDao campaignDao, CampaignAuthUtility authUtility) {
+	public CampaignEmailServiceImpl(CampaignEmailEntityDao campaignEmailDao, CampaignDao campaignDao, RoleDao roleDao, CampaignAuthUtility authUtility) {
 		this.campaignEmailDao 	= campaignEmailDao;
 		this.campaignDao 		= campaignDao;
+		this.roleDao			= roleDao;
 		this.authUtility 		= authUtility;
 	}
-	
-	//TODO: [KP] 1. Tests for this service
-	//TODO: [KP] 2. API Outbound objects
-	//TODO: [KP] 3. In controller fill the outbound objects
-	//TODO: [KP] 4. Events for Listing ( Add / Delete )
-	//TODO: [KP] 5. Events for Emails (Add Delete)
-	//TODO: [KP] 6. Command form email viewed by owner
-	//TODO: [KP] 7. Display emails in FE
 	
 	/**
 	* Refer to the CampaignEmailService interface for details 
@@ -58,6 +53,33 @@ public class CampaignEmailServiceImpl implements CampaignEmailService{
 		} else {
 			return this.campaignEmailDao.fetchEmailsForCampaign(campaignId);
 		}
+		
+	}
+	
+	/**
+	* Refer to the CampaignService interface for details
+	*/
+	@Override
+	public void markEmailAsRead(UUID campaignId, UUID roleId, UUID emailId, String currentUser) {
+		
+		Campaign 	campaign;
+		
+		//0. Check user has access to Campaigns
+		this.authUtility.fetchAndValidateContactForCurrentUser(currentUser);
+		
+		// 1. Check campaign exists
+		campaign = this.campaignDao.fetchCampaign(campaignId).orElseThrow(() -> new IllegalArgumentException(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN));
+		
+		// 2. Check Role exists if Role level		
+		if (Optional.ofNullable(roleId).isPresent()) {
+			this.roleDao.fetchRoleById(roleId).orElseThrow(()-> new IllegalArgumentException(CampaignAuthUtility.ERR_MSG_UNKNOWN_ROLE));
+		}
+		
+		this.authUtility.checkLoggedInUserIsParticipantForCampaignOrRole(campaign, roleId, currentUser);
+		
+		CampaignEmail email = this.campaignEmailDao.fetchEmail(emailId).orElseThrow(()-> new IllegalArgumentException("UNKNOWN EMAIL"));
+		
+		this.campaignEmailDao.saveEmail( CampaignEmail.builder().from(email).readByAtLeastOneUser(true).build());  
 		
 	}
 

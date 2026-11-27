@@ -185,6 +185,29 @@ public class CampaignEmail {
 		private Set<CampaignEmailAttachment> 		attachments					= new LinkedHashSet<>(); 
 		
 		/**
+		* Populates Builder with values from existing Email
+		* @param email - Contains initialization values
+		* @return Builder
+		*/
+		public CampaignEmailBuilder from(CampaignEmail email) {
+			this.id 					= email.id;
+			this.externalEmailId		= email.externalEmailId;
+			this.campaignId				= email.campaignId;
+			this.roleId					= email.roleId;
+			this.owningRecruiterId 		= email.owningRecruiterId;
+			this.senderName 			= email.senderName;
+			this.senderEmail			= email.senderEmail;
+			this.subject 				= email.subject;
+			this.body					= email.body;
+			this.created				= email.created;
+			this.readByAtLeastOneUser 	= email.readByAtLeastOneUser;
+			
+			this.attachments.clear();
+			this.attachments.addAll(email.attachments);
+			return this;
+		}
+		
+		/**
 		* Sets the Unique Id of the email
 		* @param id - Id of the email
 		* @return Builder

@@ -103,9 +103,9 @@
 						<th>Title</th>
 					</tr>
 					<tr *ngFor="let email of campaign.emails" class="email-table-body" (click)="showEmail(email)">
-						<td>{{email.created | date: 'dd / MM / yyyy'}}</td>
-						<td>{{email.senderName}}</td>
-						<td>{{email.subject}}</td>
+						<td class="email-read-{{email.readByAtLeastOneUser}}">{{email.created | date: 'dd / MM / yyyy'}}</td>
+						<td class="email-read-{{email.readByAtLeastOneUser}}">{{email.senderName}}</td>
+						<td class="email-read-{{email.readByAtLeastOneUser}}">{{email.subject}}</td>
 					</tr>
 				</table>
 			</div>
@@ -242,9 +242,9 @@
 						<th>Title</th>
 					</tr>
 					<tr *ngFor="let email of role.emails" class="email-table-body" (click)="showEmail(email)">
-						<td>{{email.created | date: 'dd / MM / yyyy'}}</td>
-						<td>{{email.senderName}}</td>
-						<td>{{email.subject}}</td>
+						<td class="email-read-{{email.readByAtLeastOneUser}}">{{email.created | date: 'dd / MM / yyyy'}}</td>
+						<td class="email-read-{{email.readByAtLeastOneUser}}">{{email.senderName}}</td>
+						<td class="email-read-{{email.readByAtLeastOneUser}}">{{email.subject}}</td>
 					</tr>
 				</table>
 			</div>
@@ -640,7 +640,9 @@
 				<th>Title</th><td>{{currentEmail?.subject}}</td>
 			</tr>
 			<tr>
-				<th>Attachment</th><td style="cursor:pointer">{{getAttachment().name}}</td>
+				<th>Attachment</th><td style="cursor:pointer" (click)="downloadEmailAttachment()">
+					<a class="currliculum-link" href="{{downloadEmailAttachment()}}">{{getAttachment().name}}</a>
+				</td>
 			</tr>
 			
 		</table>

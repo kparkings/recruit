@@ -39,7 +39,7 @@ class CampaignOverviewAPIOutboundTest {
 		
 		CampaignOverviewAPIOutbound overview = CampaignOverviewAPIOutbound
 				.builder()
-					.from(campaign, Set.of())
+					.from(campaign, Set.of(), Set.of())
 				.build();
 		
 		assertEquals(ID, 			overview.getId());
@@ -64,7 +64,7 @@ class CampaignOverviewAPIOutboundTest {
 			
 		CampaignOverviewAPIOutbound overview = CampaignOverviewAPIOutbound
 				.builder()
-					.from(campaign, Set.of())
+					.from(campaign, Set.of(), Set.of())
 				.build();
 			
 		assertTrue(overview.getLogo().isEmpty());

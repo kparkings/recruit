@@ -177,6 +177,10 @@ public class RoleAPIOutbound {
 			
 			imNotifications.stream().filter(n -> n.getRoleId().isPresent() && n.getRoleId().get().equals(this.id)).findAny().ifPresent(_ -> this.hasUnreadNotifications = true);
 			
+			if (!hasUnreadNotifications) {
+				this.hasUnreadNotifications = !campaignEmails.stream().filter(e -> !e.getRoleId().isEmpty() && e.getRoleId().get().equals(role.getId()) && !e.isReadByAtLeastOneUser()).collect(Collectors.toSet()).isEmpty();
+			}
+			
 			this.candidates.addAll(role.getCandidates().stream().map(c -> CandidateAPIOutbound.builder().from(c, imNotifications, true, candidateGroups).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.notes.addAll(role.getNotes().stream().map(n -> NoteAPIOutbound.builder().from(n).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.appointments.addAll(role.getAppointments().stream().map(a -> AppointmentAPIOutbound.builder().from(a).build()).collect(Collectors.toCollection(LinkedHashSet::new)));

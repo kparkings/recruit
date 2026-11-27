@@ -94,8 +94,31 @@ export class CampaignsComponent {
  	*/
 	public handleCampaignSelectedEmitterEvent(campaign:Campaign):void{
 		this.campaign = campaign;
+		
+		this.campaign.emails.sort((one:CampaignEmail, two:CampaignEmail) => this.isGreaterEmail(one,two));
+		
 		this.showParticipants = false;
 		this.getWrappedCandidates(campaign.candidates);
+	}
+
+	/**
+	* Comparator to sort Emails in descending creation time order 
+	*/
+	private isGreaterEmail(one:CampaignEmail, two:CampaignEmail):number{
+		
+		let oneVal:Date = one.created;
+		let twoVal:Date = two.created;
+						
+		
+		if(oneVal > twoVal){
+			return 1;
+		}
+		
+		if (oneVal < twoVal){
+			return -1;
+		}
+		
+		return 0;
 	}
 	
 	/**
@@ -163,6 +186,14 @@ export class CampaignsComponent {
 	public showEmail(email:CampaignEmail):void{
 		this.currentEmail = email;
 		this.emailBox.nativeElement.showModal();
+		
+		if (this.campaign == undefined) {
+			return;
+		}
+		
+		this.campaignService.markEmailAsRead(this.campaign.id,this.role?.id, email.id).subscribe(res => {
+			this.selectionBox.refreshCampaign();
+		});
 	}
 	
 	/**
@@ -784,7 +815,7 @@ export class CampaignsComponent {
 		this.wrappedCandidates.sort((one:SelectableCandidate, two:SelectableCandidate) => this.isGreater(one,two));
 		
 	}
-	
+
 	/**
 	* Comparator to sort Notifications in descending creation time order 
 	*/
@@ -868,6 +899,42 @@ export class CampaignsComponent {
 		return this.currentEmail.attachments[0];
 		
 	}
+	
+	/**
+	* Triggers download of the current email's attachment 
+	*/
+	public downloadEmailAttachment():string{
+		
+		if (this.currentEmail == undefined) {
+			return '';
+		}
+		
+		if (this.campaign == undefined) {
+			return '';
+		}
+				
+		if (this.currentEmail.attachments.length == 0 ) {
+			return '';
+		}
+		
+		let roleId = undefined;
+		
+		if(this.role) {
+			roleId = this.role.id;
+		}
+			
+		let backendUrl:string = environment.backendUrl +'campaign/hasAccess';
+			
+		if (roleId){
+			backendUrl =  environment.backendUrl +'campaign/'+this.campaign.id+'/role/'+roleId+'/email/'+this.currentEmail.id+'/attachment/'+this.currentEmail.attachments[0].attachmentId;
+		} else {
+			backendUrl =  environment.backendUrl +'campaign/'+this.campaign.id+'/email/'+this.currentEmail.id+'/attachment/'+this.currentEmail.attachments[0].attachmentId;
+		}
+				
+		return backendUrl;
+		
+	}
+
 	
 }
 
