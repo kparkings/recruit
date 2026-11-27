@@ -69,6 +69,7 @@ class InternalEmailSentEventTest {
 		
 		assertEquals(EmailTopic.LISTING_RECRUITER_CONTACT_REQUEST, 	event.getEmailTopic());
 		assertEquals(title, 										event.getTitle());
+		assertEquals(body, 										event.getBody());
 		assertEquals(senderFirstName, 								event.getSenderFirstName());
 		assertEquals(senderSurname, 								event.getSenderSurname());
 		assertEquals(senderEmail, 									event.getSenderEmail());

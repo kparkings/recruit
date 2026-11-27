@@ -661,6 +661,7 @@ export class Campaign{
 				public notes:Array<Note>,
 				public appointments:Array<Appointment>,
 				public documents:Array<Document>,
+				public emails:Array<CampaignEmail>,
 				public roles:Array<Role>,
 				public hasUnreadNotifications:boolean){}
 	
@@ -695,6 +696,7 @@ export class Role{
 				public notes:Array<Note>,
 				public appointments:Array<Appointment>,
 				public documents:Array<Document>,
+				public emails:Array<CampaignEmail>,
 				public hasUnreadNotifications:boolean){}
 	
 }
@@ -820,24 +822,28 @@ export class CampaignEmail {
 	
 	/**
 	* Constructor 
-	* @param id 				- Id of email
-	* @param campaignId 		- Id of Campaign email belongs to
-	* @param roleId 			- If Role level Id of Role email belongs to
-	* @param owningRecruiterId 	- Id of the recruiter who owns the Email
-	* @param firstName 			- First name of the sender
-	* @param surname 			- Surname of the sender
-	* @param email 				- email address of the sender
-	* @param subject 			- Subject of the email
-	* @param attachments 		- Email attachemnts for the email
+	* @param id 					- Id of email
+	* @param campaignId 			- Id of Campaign email belongs to
+	* @param roleId 				- If Role level Id of Role email belongs to
+	* @param owningRecruiterId 		- Id of the recruiter who owns the Email
+	* @param senderName 			- First name of the sender
+	* @param sendermail 			- email address of the sender
+	* @param subject 				- Subject of the email
+	* @param body 					- Body of the email
+	* @param created				- Creation date/time of the Email
+	* @param readByAtLeastOneUser 	- If at least one participant has read the email 
+	* @param attachments 			- Email attachemnts for the email
 	*/
 	constructor(public id:string,
 			public campaignId:string,
 			public roleId:string | undefined,
 			public owningRecruiterId:string,
-			public firstName:string,
-			public surname:string,
-			public email:string,
+			public senderName:string,
+			public senderEmail:string,
 			public subject:string,
+			public body:string,
+			public created:Date,
+			public readByAtLeastOneUser:boolean,
 			public attachments:Array<CampaignEmailAttachment> 
 	) {}
 	

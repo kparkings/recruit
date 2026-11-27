@@ -155,7 +155,11 @@ public class CampaignServiceImpl implements CampaignService{
 		
 		campaign.getParticipations().stream().filter(p -> p.getContactId().equals(currentUserId)).findAny().orElseThrow(() -> new IllegalArgumentException(ERR_MSG_USER_NOT_PARTICIPANT));
 		
-		return campaign;
+		Set<Role> rolesUserHasAccessTo = campaign.getRoles()
+				.stream()
+				.filter(r -> r.getParticipations().stream().filter(p -> p.getContactId().equals(currentUserId)).findAny().isPresent()).collect(Collectors.toSet());
+		
+		return Campaign.builder().from(campaign).roles(rolesUserHasAccessTo).build();
 	}
 	
 	/**
@@ -964,17 +968,13 @@ public class CampaignServiceImpl implements CampaignService{
 			exists = this.campaignListingDao.campaignListingAssociationExists(campaignId, listingId);
 		}
 		
-		//Need to check user adding Listing is owner and that the Listing exists
 		CampaignListingRegistration registration = this.campaignListingRegistrationDao.findRegistrationById(listingId).orElseThrow(() -> new IllegalArgumentException(UNKNOWN_LISTING));
 		
 		if (!registration.listingOwnerId().equals(currentUser)) {
 			throw new IllegalArgumentException(NOT_OWNER_LISTING);
 		}
 		
-		//Listing - listing Id, Owner {delete if listing removed }
-		//Email - listingId (external reference) -  {title body sendername senderemail}
-		
-		if(!exists) {
+		if (!exists) {
 			this.campaignListingDao.saveCampaignListing(CampaignListing
 					.builder()
 						.id(UUID.randomUUID())

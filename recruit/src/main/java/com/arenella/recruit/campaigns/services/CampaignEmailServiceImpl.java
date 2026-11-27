@@ -1,7 +1,9 @@
 package com.arenella.recruit.campaigns.services;
 
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
@@ -51,7 +53,12 @@ public class CampaignEmailServiceImpl implements CampaignEmailService{
 		
 		this.authUtility.checkLoggedInUserIsParticipantForCampaignOrRole(campaign, roleId, loggedInUserId);
 		
-		return this.campaignEmailDao.fetchEmailsForCampaign(campaignId);
+		if (Optional.ofNullable(roleId).isPresent()) {
+			return this.campaignEmailDao.fetchEmailsForCampaign(campaignId).stream().filter(e -> e.getRoleId().isPresent() && e.getRoleId().get().equals(roleId)).collect(Collectors.toSet());
+		} else {
+			return this.campaignEmailDao.fetchEmailsForCampaign(campaignId);
+		}
+		
 	}
 
 }

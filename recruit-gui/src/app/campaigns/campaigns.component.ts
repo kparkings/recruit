@@ -1,12 +1,12 @@
-import { Component, ViewChild, ElementRef, Input }										from '@angular/core';
-import { DomSanitizer, SafeResourceUrl } 												from '@angular/platform-browser';
-import { SelectionboxComponent} 														from '../campaigns/selectionbox/selectionbox.component'
-import { CampaingsService, Campaign, Role, Participation, Candidate, Note, Document}	from 'src/app/campaings.service';
-import { UntypedFormControl, UntypedFormGroup } 										from '@angular/forms';
-import { AppComponent } 																from 'src/app/app.component';
-import { environment } 								      							  	from './../../environments/environment';
-import { CandidateServiceService }														from '../candidate-service.service';
-import { SupportedCountry } 															from '../supported-candidate';
+import { Component, ViewChild, ElementRef, Input }																				from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } 																						from '@angular/platform-browser';
+import { SelectionboxComponent} 																								from '../campaigns/selectionbox/selectionbox.component'
+import { CampaingsService, Campaign, Role, Participation, Candidate, Note, Document, CampaignEmail, CampaignEmailAttachment}	from 'src/app/campaings.service';
+import { UntypedFormControl, UntypedFormGroup } 																				from '@angular/forms';
+import { AppComponent } 																										from 'src/app/app.component';
+import { environment } 								      							  											from './../../environments/environment';
+import { CandidateServiceService }																								from '../candidate-service.service';
+import { SupportedCountry } 																									from '../supported-candidate';
 
 @Component({
   selector: 'app-campaigns',
@@ -25,6 +25,7 @@ export class CampaignsComponent {
 	@ViewChild('addExternalCandidateBox', 		{static:true}) 		public addExternalCandidateBox!: ElementRef<HTMLDialogElement>;
 	@ViewChild('externalCandidateMessageBox', 	{static:true}) 		public externalCandidateMessageBox!: ElementRef<HTMLDialogElement>;
 	@ViewChild('groupSelectionBox', 			{static:true}) 		public groupSelectionBox!: ElementRef<HTMLDialogElement>;
+	@ViewChild('emailBox', 						{static:true}) 		public emailBox!: ElementRef<HTMLDialogElement>;
 	
 	@Input() 	trustedResourceUrl: 	SafeResourceUrl;
 	
@@ -37,6 +38,7 @@ export class CampaignsComponent {
 	public participation:Participation | undefined;
 	public showParticipants:boolean 					= false;
 	public showNotes:boolean 							= false;
+	public showEmails:boolean 							= false;
 	public showDocuments:boolean 						= false;
 	public showCandidates:boolean 						= false;
 	public editNote:boolean								=false;
@@ -156,6 +158,13 @@ export class CampaignsComponent {
 		this.showInlineCVView = true;
 	}
 	
+	public currentEmail:CampaignEmail | undefined;
+	
+	public showEmail(email:CampaignEmail):void{
+		this.currentEmail = email;
+		this.emailBox.nativeElement.showModal();
+	}
+	
 	/**
 	* Closes the addNote  box 
 	*/
@@ -175,6 +184,14 @@ export class CampaignsComponent {
 	*/
 	public closeCandidateGroupSelectionBox():void{
 		this.groupSelectionBox.nativeElement.close();
+	}
+	
+	/**
+	* Closes the emailBox  
+	*/
+	public closeEmailBox():void{
+		this.currentEmail = undefined;
+		this.emailBox.nativeElement.close();
 	}
 	
 	/**
@@ -447,6 +464,21 @@ export class CampaignsComponent {
 	}
 	
 	/**
+	* Returns Participations for the current Campaign. Exludes Role level 
+	* Participations
+	*/
+	public getCampaignLevelEmails():Array<CampaignEmail>{
+		
+		
+		if (this.campaign) {
+			return this.campaign?.emails.filter(p => p.roleId == undefined);	
+		}
+		
+		return new Array<CampaignEmail>();
+		
+	}
+	
+	/**
 	* Returns Notes for the current Campaign. Exludes Role level 
 	* Participations
 	*/
@@ -714,6 +746,13 @@ export class CampaignsComponent {
 	}
 	
 	/**
+	* Toggles the display of the Emails section on the view
+	*/
+	public toggleShowEmails():void{
+		this.showEmails = !this.showEmails;
+	}
+	
+	/**
 	* Toggles the display of the Candidates section on the view
 	*/
 	public toggleShowCandidates():void{
@@ -811,6 +850,23 @@ export class CampaignsComponent {
 		} else {
 			return name.substring(0,maxLength-1)+"...";
 		}
+	}
+	
+	/**
+	* Returns if present the current Email's attachment 
+	*/
+	public getAttachment():CampaignEmailAttachment{
+		
+		if (this.currentEmail == undefined) {
+			return new CampaignEmailAttachment("","","");
+		}
+		
+		if (this.currentEmail.attachments.length == 0 ) {
+			return new CampaignEmailAttachment("","","");
+		}
+		
+		return this.currentEmail.attachments[0];
+		
 	}
 	
 }

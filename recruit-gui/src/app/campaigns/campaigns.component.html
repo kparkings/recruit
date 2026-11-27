@@ -47,7 +47,7 @@
 				<button class="btn btn-secondary campaign-btn campaing_candidate_btn_selectall" (click)="selectAllCandidates()">{{'campaign-select-all' | translate}}</button>
 				<button class="btn btn-secondary campaign-btn campaing_candidate_btn_selectall" (click)="deselectAllCandidates()">{{'campaign-deselect-all' | translate}}</button>
 				<div class="candidate-table">
-					<table class="campaign-candidate-table" >
+					<table class="campaign-table">
 						<tr>
 							<th>{{'campaign-name' | translate}}</th>
 							<th>{{'campaign-title' | translate}}</th>
@@ -78,6 +78,47 @@
 			</div>
 			
 		</div>
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		<!-- Emails -->
+		<div style="width:100%;clear:both;">
+			<div style="cursor:pointer;" (click)="toggleShowEmails()">
+				<h5 style="float:left;"><span class="campaigin-section-hdr">{{'campaign-emails' | translate}}</span>  [{{getCampaignLevelEmails().length}}]</h5>
+				<mat-icon class="campaign-arrow"  *ngIf="showParticipants">arrow_drop_up</mat-icon>
+				<mat-icon class="campaign-arrow"  *ngIf="!showParticipants">arrow_drop_down</mat-icon>
+			</div>
+			<div style="clear:both;margin-top:20px;" *ngIf="showEmails">
+				<table class="campaign-table">
+					<tr>
+						<th>Date</th>
+						<th>Sender</th>
+						<th>Title</th>
+					</tr>
+					<tr *ngFor="let email of campaign.emails" class="email-table-body" (click)="showEmail(email)">
+						<td>{{email.created | date: 'dd / MM / yyyy'}}</td>
+						<td>{{email.senderName}}</td>
+						<td>{{email.subject}}</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		
 		<div style="width:100%;clear:both;">
 			<div style="cursor:pointer;" (click)="toggleShowNotes()">
@@ -157,7 +198,7 @@
 				<button class="btn btn-secondary campaign-btn campaing_candidate_btn_selectall" (click)="selectAllCandidates()">{{'campaign-select-all' | translate}}</button>
 				<button class="btn btn-secondary campaign-btn campaing_candidate_btn_selectall" (click)="deselectAllCandidates()">{{'campaign-deselect-all' | translate}}</button>
 				<div class="candidate-table">
-					<table class="campaign-candidate-table">
+					<table class="campaign-table">
 						<tr>
 							<th>{{'campaign-name' | translate}}</th>
 							<th>{{'campaign-title' | translate}}</th>
@@ -185,6 +226,29 @@
 				</div>
 				<div style="clear:both;margin-bottom:10px;"></div>
 			</div>
+			
+		<!-- Emails -->
+		<div style="width:100%;clear:both;">
+			<div style="cursor:pointer;" (click)="toggleShowEmails()">
+				<h5 style="float:left;"><span class="campaigin-section-hdr">{{'campaign-emails' | translate}}</span>  [{{role.emails.length}}]</h5>
+				<mat-icon class="campaign-arrow"  *ngIf="showParticipants">arrow_drop_up</mat-icon>
+				<mat-icon class="campaign-arrow"  *ngIf="!showParticipants">arrow_drop_down</mat-icon>
+			</div>
+			<div style="clear:both;margin-top:20px;" *ngIf="showEmails">
+				<table class="campaign-table">
+					<tr>
+						<th>Date</th>
+						<th>Sender</th>
+						<th>Title</th>
+					</tr>
+					<tr *ngFor="let email of role.emails" class="email-table-body" (click)="showEmail(email)">
+						<td>{{email.created | date: 'dd / MM / yyyy'}}</td>
+						<td>{{email.senderName}}</td>
+						<td>{{email.subject}}</td>
+					</tr>
+				</table>
+			</div>
+		</div>
 			
 		<div style="width:100%;clear:both;">
 			<div style="cursor:pointer;" (click)="toggleShowNotes()">
@@ -426,19 +490,6 @@
 	</div>
 	<div class="modal-body campaign-box-messages-body">
 		<div>
-			<!--  
-			<div style="float:left;width:15%;">
-				<div style="background:grey">
-					{{'campaigns-message-box-body-variables-title' | translate}}
-				</div>
-				<ul class="modal-body campaign-box-messages-body-variables">
-					<li>#firstname</li>
-					<li>#surname</li>
-					<li>#date</li>
-					<li>#time</li>		
-				</ul>
-			</div>
-			-->
 			<div class="modal-body campaign-box-messages-body-textarea-panel">
 				<form [formGroup]="addMassMessageForm">
 					<textarea formControlName="message" class="modal-body campaign-box-messages-body-textarea"></textarea>
@@ -565,4 +616,37 @@
 			</div>
 		</div>	
 	</div>
+</dialog>
+
+<!--Email Box -->
+<dialog #emailBox>
+	<!--  Options -->
+	<div class="modal-header">
+		<h4 class="modal-title">Email</h4>
+		<div class="filter-close-box" (click)="emailBox.close()">X</div>
+	</div>
+	<div class="modal-body">
+		<table style="width:100%;" class="campaign-email-table">
+			<tr>
+				<th>Date:</th><td>{{currentEmail?.created | date: 'dd / MM / yyyy'}}</td>
+			</tr>
+			<tr>	
+				<th>Email:</th><td>{{currentEmail?.senderEmail}}</td>
+			</tr>
+			<tr>
+				<th>From:</th><td>{{currentEmail?.senderName}}</td>
+			</tr>
+			<tr>
+				<th>Title</th><td>{{currentEmail?.subject}}</td>
+			</tr>
+			<tr>
+				<th>Attachment</th><td style="cursor:pointer">{{getAttachment().name}}</td>
+			</tr>
+			
+		</table>
+	</div>
+	<div style=" padding:10px; width:100%;height:200px; overflow-y:auto; overflow-x:hidden; text-align:left; top:0;text-wrap: wrap;">
+		<pre style="text-wrap: wrap;overflow:hidden">{{currentEmail?.body}}</pre>
+	</div>
+	
 </dialog>

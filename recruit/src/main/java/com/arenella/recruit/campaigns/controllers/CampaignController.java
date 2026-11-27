@@ -9,6 +9,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +27,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.arenella.recruit.campaigns.beans.Campaign;
 import com.arenella.recruit.campaigns.beans.CampaignEmail;
+import com.arenella.recruit.campaigns.beans.CampaignEmailAttachment;
 import com.arenella.recruit.campaigns.beans.CampaignLogo;
 import com.arenella.recruit.campaigns.beans.CampaignLogo.PHOTO_FORMAT;
 import com.arenella.recruit.campaigns.beans.Candidate;
@@ -32,6 +35,7 @@ import com.arenella.recruit.campaigns.beans.CandidateGroup;
 import com.arenella.recruit.campaigns.beans.Contact;
 import com.arenella.recruit.campaigns.beans.Document;
 import com.arenella.recruit.campaigns.beans.IMNotification;
+import com.arenella.recruit.campaigns.beans.Role;
 import com.arenella.recruit.campaigns.services.CampaignContactService;
 import com.arenella.recruit.campaigns.services.CampaignEmailService;
 import com.arenella.recruit.campaigns.services.CampaignService;
@@ -561,6 +565,61 @@ public class CampaignController {
 	public ResponseEntity<Void> disassociateListingWithRole(@PathVariable("campaignId") UUID campaignId, @PathVariable("roleId") UUID roleId, @PathVariable("campaignListingId") UUID campaignListingId, Principal principal){
 		this.campaignService.disassociateListingWithCampaign(campaignListingId, campaignId, null, principal.getName());
 		return ResponseEntity.ok().build(); 
+	}
+
+	/**
+	* Downloads Attachement for an email
+	* @param campaignId - Id of the Campaign the email is associated with
+	* @param emailId	- Id of the email
+	* @param principal	- Auth
+	* @return Attachment
+	* @throws Exception
+	*/
+	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
+	@GetMapping(value="/campaign/{campaignId}/email/{emailId}")
+	public ResponseEntity<ByteArrayResource> getCurriculum(@PathVariable("campaignId")UUID campaignId, @PathVariable("emailId")UUID emailId, @PathVariable("attachmentId")UUID attachmentId, Principal principal) throws Exception{
+	
+		Campaign 					campaign 	= this.campaignService.fetchCampaignById(campaignId, principal.getName());
+		CampaignEmail 				email 		= this.campaignEmailService.fetchEmailsForCampaign(campaign.getId(), null, principal.getName()).stream().filter(e -> e.getId().equals(emailId)).findAny().orElseThrow(() -> new IllegalArgumentException("Unknown email"));
+		HttpHeaders 				header 		= new HttpHeaders();
+		CampaignEmailAttachment 	attachment 	= email.getAttachments().stream().filter(a -> a.getAttachmentId().equals(attachmentId)).findFirst().orElseThrow(() -> new IllegalArgumentException("Unknown Attechment"));
+		ByteArrayOutputStream 		stream 		= new ByteArrayOutputStream(attachment.getFileBytes().length);
+			
+		stream.write(attachment.getFileBytes());
+			
+		header.setContentType(new MediaType("application", "force-download"));
+		header.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=attachment." + attachment.getFileType());
+		
+		return new ResponseEntity<>(new ByteArrayResource(stream.toByteArray()), header, HttpStatus.OK);
+		
+	}
+	
+	/**
+	* Downloads Attachment for an email
+	* @param campaignId - Id of the Campaign the email is associated with
+	* @param emailId	- Id of the email
+	* @param principal	- Auth
+	* @return Attachment
+	* @throws Exception
+	*/
+	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
+	@GetMapping(value="/campaign/{campaignId}/role/{roleId}/email/{emailId}/attachment/{attachmentId}")
+	public ResponseEntity<ByteArrayResource> getCurriculum(@PathVariable("campaignId")UUID campaignId, @PathVariable("roleId")UUID roleId, @PathVariable("emailId")UUID emailId, @PathVariable("attachmentId")UUID attachmentId, Principal principal) throws Exception{
+	
+		Campaign 					campaign 	= this.campaignService.fetchCampaignById(campaignId, principal.getName());
+		Role 						role 		= campaign.getRoles().stream().filter(r -> r.getId().equals(roleId)).findAny().orElseThrow(() -> new IllegalArgumentException("Unknown Role"));
+		CampaignEmail 				email 		= this.campaignEmailService.fetchEmailsForCampaign(campaignId, role.getId(), principal.getName()).stream().filter(e -> e.getId().equals(emailId)).findAny().orElseThrow(() -> new IllegalArgumentException("Unknown email"));
+		HttpHeaders 				header 		= new HttpHeaders();
+		CampaignEmailAttachment 	attachment 	= email.getAttachments().stream().filter(a -> a.getAttachmentId().equals(attachmentId)).findFirst().orElseThrow(() -> new IllegalArgumentException("Unknown Attechment"));
+		ByteArrayOutputStream 		stream 		= new ByteArrayOutputStream(attachment.getFileBytes().length);
+			
+		stream.write(attachment.getFileBytes());
+			
+		header.setContentType(new MediaType("application", "force-download"));
+		header.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=attachment." + attachment.getFileType());
+		
+		return new ResponseEntity<>(new ByteArrayResource(stream.toByteArray()), header, HttpStatus.OK);
+		
 	}
 	
 }

@@ -197,7 +197,7 @@ class CampaignEmailServiceImplTest {
 						.build())
 				.build();
 		
-		when(this.mockCampaignEmailDao.fetchEmailsForCampaign(campaignId)).thenReturn(Set.of(CampaignEmail.builder().build()));
+		when(this.mockCampaignEmailDao.fetchEmailsForCampaign(campaignId)).thenReturn(Set.of(CampaignEmail.builder().roleId(roleId).build()));
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
 		
@@ -227,7 +227,7 @@ class CampaignEmailServiceImplTest {
 						.build())
 				.build();
 		
-		when(this.mockCampaignEmailDao.fetchEmailsForCampaign(campaignId)).thenReturn(Set.of(CampaignEmail.builder().build()));
+		when(this.mockCampaignEmailDao.fetchEmailsForCampaign(campaignId)).thenReturn(Set.of(CampaignEmail.builder().roleId(roleId).build()));
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
 		
@@ -257,13 +257,71 @@ class CampaignEmailServiceImplTest {
 						.build())
 				.build();
 		
-		when(this.mockCampaignEmailDao.fetchEmailsForCampaign(campaignId)).thenReturn(Set.of(CampaignEmail.builder().build()));
+		when(this.mockCampaignEmailDao.fetchEmailsForCampaign(campaignId)).thenReturn(Set.of(CampaignEmail.builder().roleId(roleId).build()));
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
 		
 		Set<CampaignEmail> result = this.service.fetchEmailsForCampaign(campaignId, roleId, loggedInUserId);
 		
 		assertEquals(1, result.size());
+		
+	}
+	
+	/**
+	* Tests case where attempt is made to retrieve email but the email exists at campaign and not role level
+	*/
+	@Test
+	void testFetchEmailsForRoleWhereEmailIsAtCampaignLevel() {
+		
+		final UUID		campaignId				= UUID.randomUUID();
+		final UUID		roleId					= UUID.randomUUID();
+		final String 	loggedInUserId 			= "rec2";
+		final Contact 	loggedInUserContact 	= new Contact("rec2", "bilbo", "baggins", "bibo@bag.nl", SubscriptionType.PAID);
+		final Campaign	campaign				= Campaign
+				.builder()
+					.role(Role
+						.builder()
+							.id(roleId)
+							.participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.VIEW).build())
+						.build())
+				.build();
+		
+		when(this.mockCampaignEmailDao.fetchEmailsForCampaign(campaignId)).thenReturn(Set.of(CampaignEmail.builder().campaignId(campaignId).build()));
+		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
+		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
+		
+		Set<CampaignEmail> result = this.service.fetchEmailsForCampaign(campaignId, roleId, loggedInUserId);
+		
+		assertEquals(0, result.size());
+		
+	}
+	
+	/**
+	* Tests case where attempt is made to retrieve email but the email exists in a different Role
+	*/
+	@Test
+	void testFetchEmailsForRoleWhereEmailIsInDifferentRole() {
+		
+		final UUID		campaignId				= UUID.randomUUID();
+		final UUID		roleId					= UUID.randomUUID();
+		final String 	loggedInUserId 			= "rec2";
+		final Contact 	loggedInUserContact 	= new Contact("rec2", "bilbo", "baggins", "bibo@bag.nl", SubscriptionType.PAID);
+		final Campaign	campaign				= Campaign
+				.builder()
+					.role(Role
+						.builder()
+							.id(roleId)
+							.participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.VIEW).build())
+						.build())
+				.build();
+		
+		when(this.mockCampaignEmailDao.fetchEmailsForCampaign(campaignId)).thenReturn(Set.of(CampaignEmail.builder().roleId(UUID.randomUUID()).build()));
+		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
+		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
+		
+		Set<CampaignEmail> result = this.service.fetchEmailsForCampaign(campaignId, roleId, loggedInUserId);
+		
+		assertEquals(0, result.size());
 		
 	}
 	

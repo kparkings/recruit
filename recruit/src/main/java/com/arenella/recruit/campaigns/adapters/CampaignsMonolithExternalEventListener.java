@@ -318,14 +318,14 @@ public class CampaignsMonolithExternalEventListener implements CampaignsExternal
 							.campaignId(association.getCampaignId())
 							.roleId(association.getRoleId().orElse(null))
 							.externalEmailId(event.getId())
-							.firstName(event.getSenderFirstName())
-							.surname(event.getSenderSurname())
-							.email(event.getSenderEmail())
-							//.sendingCandidateId()
+							.senderName(event.getSenderFirstName())
+							.senderEmail(event.getSenderEmail())
 							.owningRecruiterId(event.getRecipientContactId())
-							.sendingCandidateId(null)
 							.subject(event.getTitle())
+							.body(event.getBody())
 							.attachments(attachments)
+							.readByAtLeastOneUser(false)
+							.created(event.getCreated())
 						.build());
 				
 			});

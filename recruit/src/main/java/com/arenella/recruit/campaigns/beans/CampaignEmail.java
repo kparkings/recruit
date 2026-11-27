@@ -1,5 +1,6 @@
 package com.arenella.recruit.campaigns.beans;
 
+import java.time.LocalDateTime;
 import java.util.LinkedHashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -20,11 +21,12 @@ public class CampaignEmail {
 	private UUID 							campaignId;
 	private UUID 							roleId;
 	private String 							owningRecruiterId;
-	private String 							sendingCandidateId;
-	private String 							firstName;
-	private String 							surname;
-	private String							email;
+	private String 							senderName;
+	private String							senderEmail;
 	private String 							subject;
+	private String							body;
+	private LocalDateTime 					created;
+	private boolean							readByAtLeastOneUser		= false;
 	private Set<CampaignEmailAttachment> 	attachments	= new LinkedHashSet<>(); 
 	
 	/**
@@ -40,16 +42,17 @@ public class CampaignEmail {
 	*/
 	public CampaignEmail(CampaignEmailBuilder builder) {
 		
-		this.id 				= builder.id;
-		this.externalEmailId	= builder.externalEmailId;
-		this.campaignId			= builder.campaignId;
-		this.roleId				= builder.roleId;
-		this.owningRecruiterId 	= builder.owningRecruiterId;
-		this.sendingCandidateId	= builder.sendingCandidateId;
-		this.firstName 			= builder.firstName;
-		this.surname 			= builder.surname;
-		this.email				= builder.email;
-		this.subject 			= builder.subject;
+		this.id 					= builder.id;
+		this.externalEmailId		= builder.externalEmailId;
+		this.campaignId				= builder.campaignId;
+		this.roleId					= builder.roleId;
+		this.owningRecruiterId 		= builder.owningRecruiterId;
+		this.senderName 			= builder.senderName;
+		this.senderEmail			= builder.senderEmail;
+		this.subject 				= builder.subject;
+		this.body					= builder.body;
+		this.created				= builder.created;
+		this.readByAtLeastOneUser 	= builder.readByAtLeastOneUser;
 		
 		this.attachments.clear();
 		this.attachments.addAll(builder.attachments);
@@ -99,37 +102,19 @@ public class CampaignEmail {
 	}
 	
 	/**
-	* If the person who sent the email was logged in then this is their candidateId. This will not 
-	* be present if the the email was sent by an external candidate or the candidate was not 
-	* logged in when sending the email
-	* @return Id of the candidate sending the email
-	*/
-	public Optional<String> getSendingCandidateId() {
-		return Optional.ofNullable(this.sendingCandidateId);
-	}
-	
-	/**
-	* Returns the email senders first name
+	* Returns the email senders name
 	* @return first name of sender
 	*/
-	public String getFirstName() {
-		return this.firstName;
-	}
-	
-	/**
-	* Returns the email senders surname
-	* @return surname of sender
-	*/
-	public String getSurname() {
-		return this.surname;
+	public String getSenderName() {
+		return this.senderName;
 	}
 	
 	/**
 	* Returns the email senders email address
 	* @return email of sender
 	*/
-	public String getEmail() {
-		return this.email;
+	public String getSenderEmail() {
+		return this.senderEmail;
 	}
 	
 	/**
@@ -138,6 +123,31 @@ public class CampaignEmail {
 	*/
 	public String getSubject() {
 		return this.subject;
+	}
+	
+	/**
+	* Returns the email body
+	* @return email body
+	*/
+	public String getBody() {
+		return this.body;
+	}
+	
+	/**
+	* Returns when the Email was created
+	* @return creation date/time of the Email
+	*/
+	public LocalDateTime getCreated() {
+		return this.created;
+	};
+	
+	/**
+	* Returns whether at least one parricipant in the Campaign/Role
+	* has viewed the email
+	* @return if email has been read
+	*/
+	public boolean isReadByAtLeastOneUser() {
+		return this.readByAtLeastOneUser;
 	}
 	
 	/**
@@ -166,11 +176,12 @@ public class CampaignEmail {
 		private UUID 								campaignId;
 		private UUID 								roleId;
 		private String 								owningRecruiterId;
-		private String 								sendingCandidateId;
-		private String 								firstName;
-		private String 								surname;
-		private String							email;
+		private String 								senderName;
+		private String								senderEmail;
 		private String 								subject;
+		private String 								body;
+		private LocalDateTime 						created;
+		private boolean								readByAtLeastOneUser		= false;
 		private Set<CampaignEmailAttachment> 		attachments					= new LinkedHashSet<>(); 
 		
 		/**
@@ -228,28 +239,13 @@ public class CampaignEmail {
 			return this;
 		}
 		
-		public CampaignEmailBuilder sendingCandidateId(String sendingCandidateId) {
-			this.sendingCandidateId = sendingCandidateId;
-			return this;
-		}
-		
 		/**
 		* Sets the first name of the person who sent the email
 		* @param firstName - First name of the Sender
 		* @return Builder Builder
 		*/
-		public CampaignEmailBuilder firstName(String firstName) {
-			this.firstName = firstName;
-			return this;
-		}
-		
-		/**
-		* Sets the surname of the person who sent the email
-		* @param surname - Surname of the sender
-		* @return Builder 
-		*/
-		public CampaignEmailBuilder surname(String surname) {
-			this.surname = surname;
+		public CampaignEmailBuilder senderName(String senderName) {
+			this.senderName = senderName;
 			return this;
 		}
 		
@@ -258,18 +254,49 @@ public class CampaignEmail {
 		* @param email - email of the sender
 		* @return Builder 
 		*/
-		public CampaignEmailBuilder email(String email) {
-			this.email = email;
+		public CampaignEmailBuilder senderEmail(String senderEmail) {
+			this.senderEmail = senderEmail;
 			return this;
 		}
 		
 		/**
-		* 
-		* @param subject
-		* @return
+		* Sets the subject of the Email
+		* @param subject - Subject
+		* @return Builder
 		*/
 		public CampaignEmailBuilder subject(String subject) {
 			this.subject = subject;
+			return this;
+		}
+		
+		/**
+		* Sets the body of the Email
+		* @param subject - Subject
+		* @return Builder
+		*/
+		public CampaignEmailBuilder body(String body) {
+			this.body = body;
+			return this;
+		}
+		
+		/**
+		* Sets the time the email was created
+		* @param created - Creation time
+		* @return Builder
+		*/
+		public CampaignEmailBuilder created(LocalDateTime created) {
+			this.created = created;
+			return this;
+		}
+		
+		/**
+		* Sets whether at least one user participating in the Campaign/Role has viewed
+		* the email
+		* @param readByAtLeastOneUser - Whether email has been viewed
+		* @return Builder
+		*/
+		public CampaignEmailBuilder readByAtLeastOneUser(boolean readByAtLeastOneUser) {
+			this.readByAtLeastOneUser = readByAtLeastOneUser;
 			return this;
 		}
 		

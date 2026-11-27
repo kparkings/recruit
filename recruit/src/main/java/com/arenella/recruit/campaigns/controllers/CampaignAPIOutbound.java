@@ -28,6 +28,7 @@ public class CampaignAPIOutbound {
 	private Set<NoteAPIOutbound> 			notes					= new LinkedHashSet<>();
 	private Set<AppointmentAPIOutbound> 	appointments			= new LinkedHashSet<>();
 	private Set<DocumentAPIOutbound> 		documents				= new LinkedHashSet<>();
+	private Set<CampaignEmailAPIOutbound> 	emails					= new LinkedHashSet<>();
 	private boolean							hasUnreadNotifications; 
 	
 	/**
@@ -47,6 +48,7 @@ public class CampaignAPIOutbound {
 		this.notes.clear();
 		this.appointments.clear();
 		this.documents.clear();
+		this.emails.clear();
 		
 		this.roles.addAll(builder.roles);
 		this.candidates.addAll(builder.candidates);
@@ -54,6 +56,7 @@ public class CampaignAPIOutbound {
 		this.notes.addAll(builder.notes);
 		this.appointments.addAll(builder.appointments);
 		this.documents.addAll(builder.documents);
+		this.emails.addAll(builder.emails);
 		
 		this.hasUnreadNotifications = builder.hasUnreadNotifications;
 		
@@ -140,6 +143,14 @@ public class CampaignAPIOutbound {
 	}
 	
 	/**
+	* Returns documents associated with the Campaign
+	* @return documents
+	*/
+	public Set<CampaignEmailAPIOutbound> getEmails(){
+		return this.emails;
+	}
+	
+	/**
 	* Returns if there are unread notifications at the Campaign level. This ignores
 	* unread notification in the Roles
 	* @return if there are unread notifications
@@ -194,14 +205,14 @@ public class CampaignAPIOutbound {
 			
 			imNotifications.stream().filter(n -> n.getRoleId().isEmpty() && n.getCampaignId().equals(id)).findAny().ifPresent(_ -> this.hasUnreadNotifications = true);
 			
+			this.emails.addAll(campaignEmails.stream().filter(e -> e.getRoleId().isEmpty()).map(e -> CampaignEmailAPIOutbound.builder().from(e).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			
-			
-			this.roles.addAll(campaign.getRoles().stream().map(r -> RoleAPIOutbound.builder().from(r, contacts, imNotifications, candidateGroups, emails).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
+			this.roles.addAll(campaign.getRoles().stream().map(r -> RoleAPIOutbound.builder().from(r, contacts, imNotifications, candidateGroups, campaignEmails).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.candidates.addAll(campaign.getCandidates().stream().map(c -> CandidateAPIOutbound.builder().from(c, imNotifications, false, candidateGroups).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.notes.addAll(campaign.getNotes().stream().map(n -> NoteAPIOutbound.builder().from(n).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.appointments.addAll(campaign.getAppointments().stream().map(a -> AppointmentAPIOutbound.builder().from(a).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.documents.addAll(campaign.getDocuments().stream().map(d -> new DocumentAPIOutbound(d.getDocumentId(), d.getTitle(), d.getType(), d.getCreated())).collect(Collectors.toCollection(LinkedHashSet::new)));
-			this.emails.addAll(campaign.getEmails().stream().map(e -> CampaignEmailAPIOutbound.builder().from(e).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
+			
 			return this;
 		}
 		

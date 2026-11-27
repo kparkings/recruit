@@ -12,7 +12,8 @@ public interface CampaignEmailService {
 
 	/**
 	* Retrieves Email's relating to A given Campaign. This will also include
-	* the email's for the child roles within the Campaign
+	* the email's for the child roles within the Campaign if no roleId is specified.
+	* Where a roleId is specified only email's for the specified role will be returned
 	* @param campaiginId 	- Id of the Campaign
 	* @param roeId 			- Id of the Role if at Role level
 	* @param loggedInUserId - Id of currently authenticated User

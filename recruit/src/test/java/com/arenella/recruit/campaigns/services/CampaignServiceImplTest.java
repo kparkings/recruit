@@ -203,6 +203,38 @@ class CampaignServiceImplTest {
 	}
 	
 	/**
+	* Tests the case where a Campaign is requested and it exists
+	* and where the User is a participant in some but not all roles
+	*/
+	@Test
+	void testFetchCampaignCheckOnlyRolesWithParticipationReturned() {
+		
+		final UUID 		campaignId 		= UUID.randomUUID();
+		final String 	currentUserId 	= "recrutier99";
+		final UUID		role1Id			= UUID.randomUUID();
+		final UUID		role2Id			= UUID.randomUUID();
+		final UUID		role3Id			= UUID.randomUUID();
+		
+		Campaign campaign = Campaign
+				.builder()
+					.participation(Participation.builder().contactId(currentUserId).build())
+					.role(Role.builder().id(role1Id).participation(Participation.builder().contactId(currentUserId).type(ParticipantType.VIEW).build()).build())
+					.role(Role.builder().id(role2Id).build())
+					.role(Role.builder().id(role3Id).participation(Participation.builder().contactId(currentUserId).type(ParticipantType.VIEW).build()).build())
+				.build();
+		
+		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
+		
+		Campaign result = this.service.fetchCampaignById(campaignId, currentUserId);
+		
+		assertNotNull(result);
+		assertTrue(result.getRoles().stream().filter(r -> r.getId().equals(role1Id)).findAny().isPresent());
+		assertTrue(result.getRoles().stream().filter(r -> r.getId().equals(role2Id)).findAny().isEmpty());
+		assertTrue(result.getRoles().stream().filter(r -> r.getId().equals(role3Id)).findAny().isPresent());
+		
+	}
+	
+	/**
 	* Tests that if the authenticated user doesn't have a corresponding Contact
 	* record an exception is thrown
 	*/

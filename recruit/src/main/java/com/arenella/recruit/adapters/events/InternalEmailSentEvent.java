@@ -19,6 +19,7 @@ public class InternalEmailSentEvent {
 	private UUID 						id;
 	private EmailTopic					emailTopic;
 	private String 						title;
+	private String 						body;
 	private String 						senderFirstName;
 	private String 						senderSurname;
 	private String 						senderEmail;
@@ -36,6 +37,7 @@ public class InternalEmailSentEvent {
 		this.id 				= builder.id;
 		this.emailTopic 		= builder.emailTopic;
 		this.title 				= builder.title;
+		this.body				= builder.body;
 		this.senderFirstName 	= builder.senderFirstName;
 		this.senderSurname	 	= builder.senderSurname;
 		this.senderEmail		= builder.senderEmail;
@@ -70,6 +72,14 @@ public class InternalEmailSentEvent {
 	*/
 	public String getTitle() {
 		return this.title;
+	}
+	
+	/**
+	* Returns the Body of the Email
+	* @return Email title
+	*/
+	public String getBody() {
+		return this.body;
 	}
 	
 	/**
@@ -146,6 +156,7 @@ public class InternalEmailSentEvent {
 		private UUID 						id;
 		private EmailTopic					emailTopic;
 		private String						title;
+		private String						body;
 		private String 						senderFirstName;
 		private String 						senderSurname;
 		private String 						senderEmail;
@@ -166,6 +177,7 @@ public class InternalEmailSentEvent {
 			this.id 				= email.getId();
 			this.emailTopic 		= topic;
 			this.title 				= email.getTitle();
+			this.body				= email.getBody();
 			this.senderFirstName 	= senderFirstName;
 			this.senderSurname 		= senderSurname;
 			this.senderEmail		= senderEmail;

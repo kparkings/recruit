@@ -27,8 +27,6 @@ class CampaignTest {
 	private static final Set<Note> 			NOTES			= Set.of(Note.builder().build());
 	private static final Set<Appointment> 	APPOINTMENTS	= Set.of(Appointment.builder().build());
 	private static final Set<Document> 		DOCUMENTS		= Set.of(Document.builder().build());
-	private static final Set<CampaignEmail> EMAILS			= Set.of(CampaignEmail.builder().build());
-	
 	
 	/**
 	* Tests construction via Builder 
@@ -49,7 +47,6 @@ class CampaignTest {
 					.name(NAME)
 					.notes(NOTES)
 					.participants(PARTICIPANTS)
-					.emails(EMAILS)
 				.build();
 		
 		assertEquals(ID, 			campaign.getId());
@@ -64,7 +61,6 @@ class CampaignTest {
 		assertEquals(1, campaign.getNotes().size());
 		assertEquals(1, campaign.getAppointments().size());
 		assertEquals(1, campaign.getDocuments().size());
-		assertEquals(1, campaign.getEmails().size());
 		
 		Campaign updatedCampaign = Campaign
 				.builder()
@@ -90,7 +86,6 @@ class CampaignTest {
 		assertEquals(2, updatedCampaign.getNotes().size());
 		assertEquals(2, updatedCampaign.getAppointments().size());
 		assertEquals(2, updatedCampaign.getDocuments().size());
-		assertEquals(2, updatedCampaign.getEmails().size());
 		
 	}
 	
@@ -109,7 +104,6 @@ class CampaignTest {
 		assertTrue(campaign.getNotes().isEmpty());
 		assertTrue(campaign.getAppointments().isEmpty());
 		assertTrue(campaign.getDocuments().isEmpty());
-		assertTrue(campaign.getEmails().isEmpty());
 		
 	}
 	

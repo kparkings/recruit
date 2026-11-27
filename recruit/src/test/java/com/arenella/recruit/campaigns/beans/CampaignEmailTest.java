@@ -3,6 +3,7 @@ package com.arenella.recruit.campaigns.beans;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDateTime;
 import java.util.Set;
 import java.util.UUID;
 
@@ -18,11 +19,12 @@ class CampaignEmailTest {
 	private static final UUID 								CAMPAIGN_ID				= UUID.randomUUID();
 	private static final UUID 								ROLE_ID					= UUID.randomUUID();
 	private static final String 							OWNING_RECRUITER_ID 	= "rec33";
-	private static final String 							SENDING_CANDIDATE_ID 	= "123";
-	private static final String 							FIRST_NAME				= "jimmy";
-	private static final String 							SURNAME					= "boo";
-	 static final String 									EMAIL					= "a@b.cd";
+	private static final String 							SENDER_NAME				= "jimmy";
+	private static final String 							SENDER_EMAIL			= "a@b.cd";
 	private static final String 							SUBJECT 				= "a Subject";
+	private static final String 							BODY 					= "email body";
+	private static final LocalDateTime						CREATED					= LocalDateTime.of(2026, 11,24,16,33,55);
+	private static final boolean							EMAIL_READ				= true;
 	private static final Set<CampaignEmailAttachment> 		ATTACHMENTS				= Set.of(new CampaignEmailAttachment());
 	
 	/**
@@ -38,11 +40,12 @@ class CampaignEmailTest {
 					.campaignId(CAMPAIGN_ID)
 					.roleId(ROLE_ID)
 					.owningRecruiterId(OWNING_RECRUITER_ID)
-					.sendingCandidateId(SENDING_CANDIDATE_ID)
-					.firstName(FIRST_NAME)
-					.surname(SURNAME)
-					.email(EMAIL)
+					.senderName(SENDER_NAME)
+					.senderEmail(SENDER_EMAIL)
 					.subject(SUBJECT)
+					.body(BODY)
+					.created(CREATED)
+					.readByAtLeastOneUser(EMAIL_READ)
 					.attachments(ATTACHMENTS)
 				.build();
 		
@@ -51,11 +54,12 @@ class CampaignEmailTest {
 		assertEquals(CAMPAIGN_ID, 			email.getCampaignId());
 		assertEquals(ROLE_ID, 				email.getRoleId().orElseThrow());
 		assertEquals(OWNING_RECRUITER_ID, 	email.getOwningRecruiterId());
-		assertEquals(SENDING_CANDIDATE_ID, 	email.getSendingCandidateId().orElse(null));
-		assertEquals(FIRST_NAME, 			email.getFirstName());
-		assertEquals(SURNAME, 				email.getSurname());
-		assertEquals(EMAIL, 				email.getEmail());
+		assertEquals(SENDER_NAME, 			email.getSenderName());
+		assertEquals(SENDER_EMAIL, 			email.getSenderEmail());
 		assertEquals(SUBJECT, 				email.getSubject());
+		assertEquals(BODY, 				email.getBody());
+		assertEquals(CREATED, 				email.getCreated());
+		assertEquals(EMAIL_READ, 			email.isReadByAtLeastOneUser());
 		assertEquals(1, 					email.getAttachments().size());
 		
 	}
@@ -70,7 +74,6 @@ class CampaignEmailTest {
 				.builder()
 				.build();
 		
-		assertTrue(entity.getSendingCandidateId().isEmpty());
 		assertTrue(entity.getAttachments().isEmpty());
 		assertTrue(entity.getRoleId().isEmpty());
 		

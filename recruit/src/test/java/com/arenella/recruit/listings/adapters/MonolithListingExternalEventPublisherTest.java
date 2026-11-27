@@ -1,5 +1,7 @@
 package com.arenella.recruit.listings.adapters;
 
+import java.util.UUID;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -37,6 +39,7 @@ class MonolithListingExternalEventPublisherTest{
 	void testPublicRequestSendListingContactEmailCommand() {
 		
 		final String 			title 			= "Java Developer";
+		final UUID 				listingId 		= UUID.randomUUID();
 		final String 			ownerId			= "kparkings001";
 		final String			message			= "dear recruiter blah blah";
 		final String 			senderName		= "Kevin Parkings";
@@ -51,6 +54,7 @@ class MonolithListingExternalEventPublisherTest{
 					.builder()
 						.file(attachmentBytes)
 						.fileType(fileType.toString())
+						.listingId(listingId)
 						.listingName(title)
 						.message(message)
 						.recruiterId(ownerId)

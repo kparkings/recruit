@@ -5,6 +5,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import com.arenella.recruit.campaigns.beans.CampaignEmail;
 import com.arenella.recruit.campaigns.beans.CandidateGroup;
 import com.arenella.recruit.campaigns.beans.Contact;
 import com.arenella.recruit.campaigns.beans.IMNotification;
@@ -23,6 +24,7 @@ public class RoleAPIOutbound {
 	private Set<NoteAPIOutbound> 			notes			= new LinkedHashSet<>();
 	private Set<AppointmentAPIOutbound> 	appointments	= new LinkedHashSet<>();
 	private Set<DocumentAPIOutbound> 		documents		= new LinkedHashSet<>();
+	private Set<CampaignEmailAPIOutbound> 	emails			= new LinkedHashSet<>();
 	private boolean hasUnreadNotifications;
 
 	/**
@@ -39,12 +41,14 @@ public class RoleAPIOutbound {
 		this.notes.clear();
 		this.appointments.clear();
 		this.documents.clear();
+		this.emails.clear();
 		
 		this.candidates.addAll(builder.candidates);
 		this.participations.addAll(builder.participations); 
 		this.notes.addAll(builder.notes);
 		this.appointments.addAll(builder.appointments);
 		this.documents.addAll(builder.documents);
+		this.emails.addAll(builder.emails);
 		
 		this.hasUnreadNotifications = builder.hasUnreadNotifications;
 		
@@ -59,15 +63,15 @@ public class RoleAPIOutbound {
 	}
 	
 	/**
-	* Returns the name of the Campaign
-	* @return name of the Campaign
+	* Returns the name of the Role
+	* @return name of the Role
 	*/
 	public String getName(){
 		return this.name;
 	}
 	
 	/**
-	* Returns a description of the Campaign
+	* Returns a description of the Role
 	* @return
 	*/
 	public String getDescription(){
@@ -83,7 +87,7 @@ public class RoleAPIOutbound {
 	} 
 	
 	/**
-	* Returns a collection of Participation in the Campaign
+	* Returns a collection of Participation in the Role
 	* @return Participations
 	*/
 	public Set<ParticipationAPIOutbound> getParticipations(){
@@ -91,7 +95,7 @@ public class RoleAPIOutbound {
 	} 
 	
 	/**
-	* Returns Notes associated with the Campaign
+	* Returns Notes associated with the Role
 	* @return Notes
 	*/
 	public Set<NoteAPIOutbound> getNotes(){
@@ -99,7 +103,7 @@ public class RoleAPIOutbound {
 	}
 	
 	/**
-	* Returns Appointments associated with the Campaign
+	* Returns Appointments associated with the Role
 	* @return Appointments
 	*/
 	public Set<AppointmentAPIOutbound> getAppointments(){
@@ -107,11 +111,19 @@ public class RoleAPIOutbound {
 	}
 	
 	/**
-	* Returns documents associated with the Campaign
+	* Returns documents associated with the Role
 	* @return documents
 	*/
 	public Set<DocumentAPIOutbound> getDocuments(){
 		return this.documents;
+	}
+	
+	/**
+	* Returns email's associated with the Role
+	* @return email's
+	*/
+	public Set<CampaignEmailAPIOutbound> getEmails(){
+		return this.emails;
 	}
 	
 	/**
@@ -153,7 +165,7 @@ public class RoleAPIOutbound {
 		* @param contacts - Collection of all Contacts referenced in the Campaigns Participations
 		* @return Builder
 		*/
-		public RoleAPIOutboundBuilder from(Role role, Set<Contact> contacts, Set<IMNotification> imNotifications, Set<CandidateGroup> candidateGroups, Set<CampaignEmailAPIOutbound> campaignEmails) {
+		public RoleAPIOutboundBuilder from(Role role, Set<Contact> contacts, Set<IMNotification> imNotifications, Set<CandidateGroup> candidateGroups, Set<CampaignEmail> campaignEmails) {
 			
 			this.id 			= role.getId();
 			this.name 			= role.getName();
@@ -169,7 +181,7 @@ public class RoleAPIOutbound {
 			this.notes.addAll(role.getNotes().stream().map(n -> NoteAPIOutbound.builder().from(n).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.appointments.addAll(role.getAppointments().stream().map(a -> AppointmentAPIOutbound.builder().from(a).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.documents.addAll(role.getDocuments().stream().map(d -> new DocumentAPIOutbound(d.getDocumentId(), d.getTitle(), d.getType(), d.getCreated())).collect(Collectors.toCollection(LinkedHashSet::new)));
-			this.emails.addAll(campaignEmails.stream().filter(e -> e.getRoleId().isPresent() && e.getRoleId().get().equals(this.id)).collect(Collectors.toSet()));
+			this.emails.addAll(campaignEmails.stream().filter(e -> e.getRoleId().isPresent() && e.getRoleId().get().equals(this.id)).map(e -> CampaignEmailAPIOutbound.builder().from(e).build()).collect(Collectors.toSet()));
 			
 			return this;
 		}

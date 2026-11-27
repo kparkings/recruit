@@ -57,6 +57,7 @@ class CampaignAPIOutboundTest {
 					.name(NAME)
 					.notes(NOTES)
 					.participants(PARTICIPANTS)
+				//	.emails(EMAILS)
 				.build();
 		
 		CampaignAPIOutbound outbound = CampaignAPIOutbound
@@ -74,6 +75,7 @@ class CampaignAPIOutboundTest {
 		assertEquals(1, outbound.getNotes().size());
 		assertEquals(1, outbound.getAppointments().size());
 		assertEquals(1, outbound.getDocuments().size());
+		assertEquals(1, outbound.getEmails().size());
 		
 		assertTrue(outbound.getHasUnreadNotifications());
 		

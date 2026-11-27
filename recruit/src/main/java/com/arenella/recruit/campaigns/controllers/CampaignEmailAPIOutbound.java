@@ -1,5 +1,6 @@
 package com.arenella.recruit.campaigns.controllers;
 
+import java.time.LocalDateTime;
 import java.util.LinkedHashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -17,10 +18,12 @@ public class CampaignEmailAPIOutbound {
 	private UUID 										campaignId;
 	private UUID 										roleId;
 	private String 										owningRecruiterId;
-	private String 										firstName;
-	private String 										surname;
-	private String										email;
+	private String 										senderName;
+	private String										senderEmail;
 	private String 										subject;
+	private String 										body;
+	private LocalDateTime 								created;
+	private boolean										readByAtLeastOneUser;
 	private Set<CampaignEmailAttachmentAPIOutbound> 	attachments	= new LinkedHashSet<>(); 
 	
 	/**
@@ -36,14 +39,16 @@ public class CampaignEmailAPIOutbound {
 	*/
 	public CampaignEmailAPIOutbound(CampaignEmailAPIOutboundBuilder builder) {
 		
-		this.id 				= builder.id;
-		this.campaignId			= builder.campaignId;
-		this.roleId				= builder.roleId;
-		this.owningRecruiterId 	= builder.owningRecruiterId;
-		this.firstName 			= builder.firstName;
-		this.surname 			= builder.surname;
-		this.email				= builder.email;
-		this.subject 			= builder.subject;
+		this.id 					= builder.id;
+		this.campaignId				= builder.campaignId;
+		this.roleId					= builder.roleId;
+		this.owningRecruiterId 		= builder.owningRecruiterId;
+		this.senderName 			= builder.senderName;
+		this.senderEmail			= builder.senderEmail;
+		this.subject 				= builder.subject;
+		this.body					= builder.body;
+		this.created				= builder.created;
+		this.readByAtLeastOneUser 	= builder.readByAtLeastOneUser;
 		
 		this.attachments.clear();
 		this.attachments.addAll(builder.attachments);
@@ -85,27 +90,19 @@ public class CampaignEmailAPIOutbound {
 	}
 	
 	/**
-	* Returns the email senders first name
-	* @return first name of sender
-	*/
-	public String getFirstName() {
-		return this.firstName;
-	}
-	
-	/**
-	* Returns the email senders surname
+	* Returns the email senders name
 	* @return surname of sender
 	*/
-	public String getSurname() {
-		return this.surname;
+	public String getSenderName() {
+		return this.senderName;
 	}
 	
 	/**
 	* Returns the email senders email address
 	* @return email of sender
 	*/
-	public String getEmail() {
-		return this.email;
+	public String getSenderEmail() {
+		return this.senderEmail;
 	}
 	
 	/**
@@ -114,6 +111,31 @@ public class CampaignEmailAPIOutbound {
 	*/
 	public String getSubject() {
 		return this.subject;
+	}
+	
+	/**
+	* Returns the email body
+	* @return email body
+	*/
+	public String getBody() {
+		return this.body;
+	}
+	
+	/**
+	* Returns when the Email was created
+	* @return creation date/time of the Email
+	*/
+	public LocalDateTime getCreated() {
+		return this.created;
+	};
+	
+	/**
+	* Returns whether at least one parricipant in the Campaign/Role
+	* has viewed the email
+	* @return if email has been read
+	*/
+	public boolean isReadByAtLeastOneUser() {
+		return this.readByAtLeastOneUser;
 	}
 	
 	/**
@@ -141,10 +163,12 @@ public class CampaignEmailAPIOutbound {
 		private UUID 										campaignId;
 		private UUID 										roleId;
 		private String 										owningRecruiterId;
-		private String 										firstName;
-		private String 										surname;
-		private String										email;
+		private String 										senderName;
+		private String										senderEmail;
 		private String 										subject;
+		private String 										body;
+		private LocalDateTime 								created;
+		private boolean										readByAtLeastOneUser;
 		private Set<CampaignEmailAttachmentAPIOutbound> 	attachments	= new LinkedHashSet<>(); 
 		
 		/**
@@ -153,14 +177,16 @@ public class CampaignEmailAPIOutbound {
 		* @return Builder
 		*/
 		public CampaignEmailAPIOutboundBuilder from(CampaignEmail email) {
-			this.id 				= email.getId();
-			this.campaignId 		= email.getCampaignId();
-			this.roleId				= email.getRoleId().orElse(null);
-			this.owningRecruiterId	= email.getOwningRecruiterId();
-			this.firstName			= email.getFirstName();
-			this.surname			= email.getSurname();
-			this.email				= email.getEmail();
-			this.subject			= email.getSubject();
+			this.id 					= email.getId();
+			this.campaignId 			= email.getCampaignId();
+			this.roleId					= email.getRoleId().orElse(null);
+			this.owningRecruiterId		= email.getOwningRecruiterId();
+			this.senderName				= email.getSenderName();
+			this.senderEmail			= email.getSenderEmail();
+			this.subject				= email.getSubject();
+			this.body				= email.getBody();
+			this.created				= email.getCreated();
+			this.readByAtLeastOneUser	= email.isReadByAtLeastOneUser();
 			this.attachments.clear();
 
 			this.attachments.addAll(email.getAttachments().stream().map(CampaignEmailAttachmentAPIOutbound::fromDomain).collect(Collectors.toSet()));
