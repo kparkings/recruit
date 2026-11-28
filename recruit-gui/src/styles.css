@@ -220,6 +220,28 @@
 		max-width: 500px;
 	}*/
 	
+	.skill {
+    	margin: 2px;
+    	padding: 5px;
+    	border-radius: 5px;
+    	display: inline-block;
+    	background: var(--skill);
+    	color: white;
+	}
+	
+	.selected-skill{
+ 		display:inline-block;
+	}
+ 
+	.selected-skill:hover{
+ 		background:darkred;
+ 		cursor:pointer;
+	}
+	
+
+	
+
+
 	.arenella-navbar{
 		list-style-type:none;
 		margin: 0;

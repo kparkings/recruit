@@ -55,7 +55,7 @@
 					</div>
 					<div>
 						<div>
-							<pre style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;">{{selectedListing.description}}</pre>
+							<pre style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;;color:white;">{{selectedListing.description}}</pre>
 						</div>
 					</div>
 				</div>
@@ -65,14 +65,12 @@
 			<!-- List Listings -->
 			<div  *ngSwitchCase="['add', 'edit'].includes(activeView) ? activeView : !activeView">
 				<div class="action-buttons">
-					<!-- <button (click)="showFilterByJobSpecDialog()"	class="btn btn-secondary arenella-btn" download>{{'arenella-recruiter-listing-btn-create-from-spec' | translate}}</button>-->
 					<button (click)="publishListing()" 				class="btn btn-secondary arenella-btn">{{'arenella-recruiter-listing-btn-publish' | translate}}</button>
 					<button (click)="showPreviousShowOption()" 		class="btn btn-secondary arenella-btn">{{'arenella-recruiter-listing-btn-back' | translate}}</button>
 				</div>
 				<form [formGroup]="newListingFormBean">
 						<div class="add-container">
 							<h2>{{'arenella-recruiter-listing-step1' | translate}}</h2>
-							<!--  <span class="listing-nav" >{{'arenella-recruiter-listing-previous' | translate}}</span>-->
 							<div class="table content-container">
 								<table>
 									<tr>
@@ -132,10 +130,12 @@
 										<td>{{'arenella-recruiter-listing-company-name' | translate}}</td>
 										<td><input type="text" formControlName="contactCompany"></td>
 									</tr>
+									<!--  
 									<tr>
 										<td>{{'arenella-recruiter-listing-email-address' | translate}}</td>
 										<td><input type="text" formControlName="contactEmail"></td>
 									</tr>
+									-->
 								</table>
 							</div>
 						</div>
@@ -160,7 +160,7 @@
 								<button class="btn btn-secondary arenella-btn addSkillBtn" (click)="addSkill()">{{'arenella-recruiter-listing-add-skill' | translate}}</button>
 							</div>
 							<div class="selected-skills-filter">
-								<span *ngFor="let skill of skills" class="selected-skill" (click)="removeSkill(skill)">
+								<span *ngFor="let skill of skills" class="skill selected-skill" (click)="removeSkill(skill)">
 									{{skill}}
 								</span>
 							</div>
