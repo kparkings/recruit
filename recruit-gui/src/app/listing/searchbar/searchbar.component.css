@@ -11,6 +11,7 @@
 .sugg-srch-hdr{
 	width:120px;
 	font-weight:bold;
+	color:var(--filter-color);
 }
 
 .sugg-srch-bdy{
@@ -25,7 +26,7 @@
 
 .filters-collapse-options{
 	margin-left:40px;
-	color:#6A5ACD;
+	color:var(--filter-color);
 	font-weight:bold;
 	cursor:pointer;
 }
@@ -33,7 +34,7 @@
 .toggle-filter-option{
 	margin:0px;
 	cursor:pointer;
-	color:#6a5acd;	
+	color:var(--filter-color);	
 }
 
 .geo-zone-filters{
@@ -45,7 +46,8 @@
 	float:left;
 	border-radius: 0.25rem;
 	margin:5px;
-	background:#6a5acd;
+	background:var(--filter-color-unselected);
+	border:var(--filter-border);
 	color:white;
 	padding:5px;
 	width:300px;	

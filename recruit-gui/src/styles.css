@@ -4,18 +4,89 @@
 
 @media (min-width:701px)  {
 
+:root {
+
+  --background:linear-gradient(90deg, #090909 0%, #222527 100%);
+  --primary-color:lightgrey;
+  --secondary-color:red;
+  --navbar-background:black;
+  --headers: #e8000d;
+  --menu-items:darkgrey;
+  --unread-alert:red;
+  --modal-background:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
+  --charts-background:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
+  --filter-color:darkgrey;
+  --filter-border:solid 1px white;
+  --filter-color-unselected:linear-gradient(90deg, #090909 0%, #222527 100%);
+  --filter-color-selected:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
+  --boder-box:2px solid grey;
+}
+
+	body{
+		background: var(--background);
+		color:var(--primary-color);
+	}
+	
+	th{
+		color:var(--label-color);
+	}
+	
+	.dropdown-item:hover{
+		background:var(--navbar-background);
+		color:var(--primary-color);
+	}
+	
+	:is(.dropdown-item){
+		color: var(--menu-items);
+	}
+	
+	:is(h1, h2, h3, h4, h5, h6, a){
+		color: var(--headers);
+	}
+	
+	a:hover{
+		color: var(--headers);
+		opacity: 0.25;
+		text-decoration: none;
+	}
+	
+	:is(unread-chats-true, unread-notifications-true, campaign-unread-messages-true) {
+	 color:var(--unread-alert);
+	}
+	
+	.unread-chats-true{
+		color:var(--unread-alert);
+	}
+	
+	.unread-notifications-false{
+		color:var(--menu-items);
+	}
+	
+	.unread-notifications-true{
+		color:var(--unread-alert);
+	}
+	
+	.campaign-unread-messages-false{
+		color:var(--menu-items);
+	}
+	
+	.campaign-unread-messages-true{
+		color:var(--unread-alert);
+	}
+	
 	.mobile-header-bar{
 		width:100%;
 		height:20px;
 		background:black;
 		text-decoration: none;
 	}
-	
+	/*
 	.header-bar-empty{
 		height:25px;
 		background:white;
 		width:100%;
 	}
+	*/
 		
 	.mobile-only-element{
 		display:none !important;
@@ -29,13 +100,15 @@
 		margin-top:20px;
 	}
 	
+	/*
 	.modal-header-text{
 	    text-align:center;
 	    margin-top:10px;
 	    width:500px;
 	}
+	*/
 	 .modal-header{
-	     background:#002549;
+	     background:var(--modal-background);
 	     color:white;
 	     font-weight:bold;
 	 }
@@ -50,10 +123,6 @@
 		background: #181414;
 	}
 	
-	body{
-		background: white;
-	}
-	
 	.nav-primary{
 		color:#6A5ACD;
 	}
@@ -64,7 +133,6 @@
 	}
 	
 	.dropdown-item{
-		color:#002549;
 		padding-left:5px;
 		padding-right:5px;
 		min-width:140px;
@@ -80,13 +148,16 @@
 		min-width:20px;
 	}
 	
+	/*
 	.nav-secondary{
 		color:#F5F5F5;
 	}
+	*/
 	
+	/*
 	.centerdiv{
 	    margin: 0 auto;
-	}
+	}*/
 	
 	
 	
@@ -99,18 +170,20 @@
 		
 	}
 	
+	/*
 	.col-fixed-width{
 		width:250px;
-	}
+	}*/
 	
+	/*
 	.row-section{
 		margin-top:15px;
-	}
-	
+	}*/
+	/*
 	.row-section-body{
 		padding-top:5px;
 		padding-bottom: 2px;
-	}
+	}*/
 	
 	.inpt-tab-std{
 		width:350px;
@@ -123,22 +196,24 @@
 		margin-bottom:20px;
 	}
 	
+	/*
 	.rowadduser{
 		margin-top:5px;
-	}
+	}*/
 	
+	/*
 	.halpagecol{
 		margin-left:10px;
 		margin-right:10px;
 		max-width: 500px;
-	}
+	}*/
 	
 	.arenella-navbar{
 		list-style-type:none;
 		margin: 0;
 		padding: 10px;
 		overflow: hidden;
-		/*background-color:#303030;*/
+		background:var(--navbar-background);
 		border-bottom:2px solid black;
 	}
 	
@@ -147,8 +222,8 @@
 	
 	.unseen-posts{
 		border-radius:10%;
-		background:blue;
-		color:white;
+		background:var(--unread-alert);
+		color:black;
 		padding:5px;
 		margin-right:10px;
 	}
@@ -206,23 +281,24 @@
 	/*END DIALOG CSS*/
 	
 	/* Buttons START*/
+	/*
 	.btn-main-bar{
 	 	margin-top:15px;
 		min-width:160px;
 		margin-left:5px;
 		margin-right:5px;
-	}
-	
+	}*/
+	/*
 	.buttons-icon-mobile {
 	    width: 49%;
 	    margin-top: 10px;
 	    margin-left: 1%;
 	    margin-bottom: 0px;
-	}
-	
+	}*/
+	/*
 	.left-info-box table tr td {
 		padding-left:20px;
-	}
+	}*/
 	
 	.action-buttons{
 		text-align:right;
@@ -258,6 +334,7 @@
 	    margin-right: 5px;
 	    margin-bottom: 0px;
 	    margin-top: 5px;
+	    background:linear-gradient(90deg, #090909 0%, #222527 100%);
 	}
 	
 	.right-body-pane{
@@ -313,6 +390,7 @@
     	border-radius:12px;
     	background:#dee2e6;
     	color:black;
+    	
 	}
 	
 	.arenella-btn:focus{

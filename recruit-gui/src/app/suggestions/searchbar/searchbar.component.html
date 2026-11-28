@@ -6,7 +6,7 @@
 		  	<div>
 				<table class="mobile-search-box search-filter-pane">
 					<tr>
-						<td class="sugg-srch-hdr">{{'arenella-suggestions-job-title' | translate}}<span style="cursor:pointer; color:#6a5acd;" (click)='api.doShowSearchTypeFilterSelectionModal()'> ...</span></td>
+						<td class="sugg-srch-hdr">{{'arenella-suggestions-job-title' | translate}}<span style="cursor:pointer;" (click)='api.doShowSearchTypeFilterSelectionModal()'> ...</span></td>
 						<td class="sugg-srch-bdy">
 							<input type="text" class="sugg-srch-job-title" 										formControlName="searchPhrase" 				*ngIf="api.getCurrentSearchFilterType() === 'FUNCTION' || api.getCurrentSearchFilterType() == 'EMAIL' || api.getCurrentSearchFilterType() == 'CANDIDATE_ID'">
 							<input type="text" class="sugg-srch-job-title-name {{api.cssSearchNameDefault()}}" 	formControlName="searchPhraseFirstName" 	*ngIf="api.getCurrentSearchFilterType() === 'NAME'" (click)="activateFirstnameSurnameFields()">

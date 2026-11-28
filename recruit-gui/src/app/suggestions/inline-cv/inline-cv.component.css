@@ -10,7 +10,7 @@
 	margin:20px;
 	width:60%;
 	border:3px solid black;
-	background:#002549;
+	background:var(--modal-background);
 	z-index:1000;
 	position:fixed;
 	top:20%;

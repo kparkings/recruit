@@ -45,7 +45,7 @@ input{
 }
 
 .forgotten-password-link{
-	color:blue;
+	color:rgb(255, 0, 0);
 	cursor:pointer;
 	text-align:right;
 	padding-top:20px;

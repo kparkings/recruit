@@ -1,22 +1,5 @@
 @media (min-width:701px)  {
 	
-	.unread-chats-true{
-		color:green;
-	}
-	
-	
-	.unread-chats-false{
-		color:#002549;
-	}
-	
-	.unread-notifications-true{
-		color:green;
-	}
-	
-	.unread-notifications-false{
-		color:#002549;
-	}
-
 	.no-chat-box{
 		text-align:center;
 		line-height:100px; 
@@ -33,7 +16,7 @@
 	}
 	
 	.arenella-primary-background{
-		background:#002549;	
+		background: linear-gradient(90deg, #090909 0%, #222527 100%);	
 	}
 	
 	.arenella-primary-colour{
@@ -41,8 +24,7 @@
 	}
 	
 	.arenella-secondary-background{
-		/*background:#d2d2d2;*/
-		background:white;		
+		background: black;	
 	}
 	
 	.arenella-secondary-colour{
@@ -221,10 +203,6 @@
 		float:right;
 		width:200px;
 		background:green;
-	}
-
-	.campaign-unread-messages-true{
-		color:green;
 	}
 	
 	.campaign-unread-messages-false{

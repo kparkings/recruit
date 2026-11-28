@@ -4,10 +4,6 @@
 	padding: 10px;
 }
 
-.listing-view-title {
-	color: #6A5ACD;
-}
-
 .listing-table-td {
 	text-align: left;
 	background: linear-gradient(to bottom, red 50%, grey 51%)
@@ -248,6 +244,7 @@
 .stat-option-bar{
 	max-width:200px;
 	padding:5px;
+	background: var(--charts-background);
 }
 
 .listing-stats-pane{
@@ -262,7 +259,7 @@
 	margin-right:20px;	
 	width:24%;
 	max-width:24%;
-	border:2px solid grey;
+	border: var(--boder-box);
 	border-radius:0px 10px 10px 0px;
 }
 
