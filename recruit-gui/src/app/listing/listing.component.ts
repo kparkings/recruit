@@ -32,6 +32,7 @@ export class ListingComponent implements OnInit {
 	@ViewChild('feedbackBox',  				{static:true}) 	feedbackDialogBox!:  ElementRef<HTMLDialogElement>;
 	@ViewChild('publicityBox', 				{static:true}) 	publicityDialogBox!: ElementRef<HTMLDialogElement>;
 	@ViewChild('listingAlertBox', 			{static:true}) 	listingAlertDialogBox!: ElementRef<HTMLDialogElement>;
+	@ViewChild('applyForRoleBox', 			{static:true}) 	applyForRoleDialogBox!: ElementRef<HTMLDialogElement>;
 	@ViewChild(SearchbarComponentListing) 					searchBar!:SearchbarComponentListing;
 	
 	public recruiterProfiles:Array<RecruiterProfile> 				= new Array<RecruiterProfile>();
@@ -291,6 +292,8 @@ export class ListingComponent implements OnInit {
 		emailRequest.message 		= this.emailRequestFormBean.get('message')?.value; 
 		emailRequest.senderEmail 	= this.emailRequestFormBean.get('email')?.value; 
 		emailRequest.senderName 	= this.emailRequestFormBean.get('name')?.value; 
+		
+		this.hideApplyForRoleDialogBox();
 		
 		this.emailService.sendEmail(emailRequest, this.selectedListing.listingId, this.isCandidate()).subscribe(response =>{
 			this.resetEmailRequestForm();
@@ -684,6 +687,20 @@ export class ListingComponent implements OnInit {
 	public showPublicity():void{
 		this.postPublicityUrlCopiedTClipbard = false;
 		this.publicityDialogBox.nativeElement.showModal();
+	}
+	
+	/**
+	* Shows a popup to allow Candiadtes to apply for a Role
+	*/
+	public showApplyForRoleDialogBox():void{
+		this.applyForRoleDialogBox.nativeElement.showModal();
+	}
+	
+	/**
+	* Hides a popup to allow Candiadtes to apply for a Role
+	*/
+	public hideApplyForRoleDialogBox():void{
+		this.applyForRoleDialogBox.nativeElement.close();
 	}
 	
 	/**

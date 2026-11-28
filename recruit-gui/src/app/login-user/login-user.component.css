@@ -19,8 +19,6 @@ input{
 	float:right;
 }
 
-
-
 .wholepagerow {
     margin: 0 auto;
     width: 330px;
@@ -45,14 +43,16 @@ input{
 }
 
 .forgotten-password-link{
-	color:rgb(255, 0, 0);
+	color: var(--headers);
 	cursor:pointer;
 	text-align:right;
 	padding-top:20px;
 }
 
 .forgotten-password-link:hover{
-	color:darkblue;
+	color: var(--headers);
+	opacity: 0.25;
+	text-decoration: none;
 	cursor:pointer;
 	text-align:right;
 	padding-top:20px;

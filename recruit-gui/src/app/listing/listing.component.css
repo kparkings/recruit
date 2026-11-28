@@ -149,15 +149,17 @@
 .listing-alert-option {
 	padding: 8px;
 	border-radius: 0%;
-	background: #dee2e6;
+	background: var(--filter-color-unselected);
 	border: black;
 	margin-bottom: 5px;
 	white-space: nowrap;
 	float: left;
 	margin-left:5px;
-	width:175px;
-	color:#002549;
+	width:174px;
+	color:white;
 	border-radius:5px 5px 5px 5px;
+	border:2px solid black;
+	opacity: 0.25;
 }
 
 .listing-alert-option:hover {
@@ -165,7 +167,8 @@
 }
 
 .listing-alert-option-selected {
-	background: green;
+	opacity: 1;
+	border:2px solid darkgrey;
 }
 
 .listing-alert-btn {

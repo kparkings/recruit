@@ -143,7 +143,7 @@
         </li>
         <li  class="li-arenella-nav li-arenella-nav-icon {{menuItemMobileCss}} non-mobile-only-element" *ngIf="isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()" (click)="refreschUnreadAlerts()">
         	<a *ngIf="emailService.unseenEmails > 0" 	class="dropdown-item dropdown-item-icon" routerLink="/email">
-        		<span class="chat-icon material-icons" style="color:green">email</span>
+        		<span class="chat-icon material-icons unseen-emails">email</span>
         	</a>
 			<a *ngIf="emailService.unseenEmails <= 0"	class="dropdown-item dropdown-item-icon" routerLink="/email">
 				<span class="chat-icon material-icons">email</span>

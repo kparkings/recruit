@@ -115,7 +115,7 @@
 
 .listing-view-title{
 	margin-top:20px;
-	color:#6A5ACD;
+	color:var(--headers);
 }
 
 .listing-view-div{
@@ -168,12 +168,13 @@ textarea {
 	width: 22%;
 	height: 150px;
 	padding: 20px;
-	background: #e8e8e8;
+	background: #222527;
 	margin-top: 15px;
 	margin-right: 3%;
 	display: inline-block;
 	vertical-align: top;
 	cursor: pointer;
+	border: 1px solid grey;
 }
 
 .listing-title {
@@ -203,7 +204,7 @@ textarea {
 }
 
 .listing-views{
-	color:#002549;
+	color:var(--primary-color);
 	font-weight:bold;
 	text-align:center;
 }

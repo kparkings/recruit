@@ -12,11 +12,16 @@
 	width:60%;
     padding: 10px;
     text-align: center;
+    border:var(--boder-box);
 }
 
 .pricing-table table{
 	text-align:center;
 	width:100%;
+}
+
+.pricing-table table tr{
+	background:var(--background);
 }
 
 .pricing-table table th{

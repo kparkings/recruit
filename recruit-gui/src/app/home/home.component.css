@@ -10,18 +10,6 @@
     margin-top:25px;
 }
 
-h1{
-	padding:10px;
-}
-
-h2{
-    margin-bottom: 20px;
-}
-
-h5{
-	color:#303030;
-}
-
 .skill {
     font-weight: bold;
     color:#002549;
@@ -31,9 +19,6 @@ table{
 	width:100%;
 	margin-top:20px;
 	margin-bottom:20px;
-}
-table th{
-	color:#6A5ACD;
 }
 
 .pricing td{

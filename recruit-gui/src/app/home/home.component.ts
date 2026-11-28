@@ -75,8 +75,8 @@ export class HomeComponent implements OnInit {
 					});
 					
 					this.availabilityChartData = [
-			           	{label: "Candidates available by function", data: functionStatCount, backgroundColor: this.chartColor},
-						{label: "Candidates unavailable by function", data: unavailableFunctionStatCount, backgroundColor:"purple"}
+			           	{label: "Candidates available by function", data: functionStatCount, backgroundColor: "grey"},
+						{label: "Candidates unavailable by function", data: unavailableFunctionStatCount, backgroundColor:"lightgrey"}
 			        	];
 					this.availabilityChartLabels = functionStatName; 
 					

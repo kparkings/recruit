@@ -7,6 +7,7 @@
 :root {
 
   --background:linear-gradient(90deg, #090909 0%, #222527 100%);
+  --background-reversed:linear-gradient(90deg, #222527 0%, #090909 100%);
   --primary-color:lightgrey;
   --secondary-color:red;
   --navbar-background:black;
@@ -14,12 +15,17 @@
   --menu-items:darkgrey;
   --unread-alert:red;
   --modal-background:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
+  --modal-color:black;
   --charts-background:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
+  --charts-background-secondary:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
   --filter-color:darkgrey;
   --filter-border:solid 1px white;
   --filter-color-unselected:linear-gradient(90deg, #090909 0%, #222527 100%);
   --filter-color-selected:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
+  --underline-border:2px solid grey;
   --boder-box:2px solid grey;
+  --skill:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
+  --attention-button-background:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
 }
 
 	body{
@@ -109,8 +115,14 @@
 	*/
 	 .modal-header{
 	     background:var(--modal-background);
-	     color:white;
+	     color:var(--modal-color);
 	     font-weight:bold;
+	     border-top-left-radius:0;
+	     border-top-right-radius:0;
+	 }
+	 
+	 .modal-title{
+	 	color:var(--modal-color);
 	 }
 	
 	 .filter-close-box{
@@ -228,6 +240,10 @@
 		margin-right:10px;
 	}
 	
+	.unseen-emails{
+		color:var(--unread-alert);
+	}
+	
 	
 	/*START DIALOG CSS*/
 	.modal-title{
@@ -335,6 +351,18 @@
 	    margin-bottom: 0px;
 	    margin-top: 5px;
 	    background:linear-gradient(90deg, #090909 0%, #222527 100%);
+	}
+	
+	.arenella-attention-btn{
+		 color:#e8000d;
+	}
+	
+	.arenella-attention-btn:hover{
+		 color:#e8000d;
+	}
+	
+	.arenella-btn:disabled{
+		opacity:20%;
 	}
 	
 	.right-body-pane{

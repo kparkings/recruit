@@ -130,6 +130,10 @@
 					<button (click)="showList()" class="btn btn-secondary arenella-btn">{{'arenella-listing-btn-back' | translate}}</button>
 				</div>
 				
+				<div class="action-buttons">
+					<button class="btn btn-secondary arenella-btn listing-main-action-button arenella-attention-btn" (click)="showApplyForRoleDialogBox()">{{'arenella-listing-contact-recruiter' | translate}}</button>
+				</div>
+				
 				<app-candidate-info-box [config]="infoItemConfig"></app-candidate-info-box>
 				
 				<div>
@@ -140,6 +144,14 @@
 							<div>
 								<pre style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;color:white;">{{selectedListing.description}}</pre>
 							</div>
+							
+							
+							
+							
+							
+							<!--  
+							
+							
 							<div class="mobile-only-element contact-recruiter-header">
 								<h1>{{'arenella-listing-contact-recruiter' | translate}}</h1>
 							</div>
@@ -187,6 +199,10 @@
 									</div>
 								</form>
 							</div>
+							
+							-->
+							
+							
 		       			</div>
 		       		</div>
 				</div>
@@ -195,6 +211,62 @@
 	</div>
 </div>
 </div>
+
+<!-- Feedback Box -->
+<dialog #applyForRoleBox>
+
+	<div class="modal-header">
+		<h4 class="modal-title">{{'arenella-listing-contact-recruiter' | translate}}</h4>
+ 		<div class="filter-close-box" (click)="applyForRoleBox.close()">X</div>
+	</div>
+	
+	<div style="padding:10px;">
+		<div *ngIf="!isCandidate()" style="min-width:75%">
+			<form [formGroup]="emailRequestFormBean">
+				<div>
+					<p class="email-label">{{'arenella-listing-your-name' | translate}}:</p>
+					<input class="email-input" type="email" formControlName="name">
+				</div>
+				<div>
+					<p class="email-label">{{'arenella-listing-your-email' | translate}}:</p>
+					<input class="email-input" type="email" formControlName="email">
+				</div>
+				<p class="email-label">{{'arenella-listing-message-to-recruiter' | translate}}</p>
+				<textarea class="contact-recruiter-textarea" formControlName="message"></textarea>
+				<div class="div-spacing">
+					<p class="email-label">{{'arenella-listing-curriculum' | translate}}</p>
+					<input class="email-input" type="file" (change)="uploadCurriculumFile($event)"> 
+					<div style="margin-top:10px">{{'arenella-listing-your-doc-types' | translate}}</div>
+				</div>
+					<div class="action-buttons">
+						<button class="btn btn-secondary arenella-btn contact-recruiter-btnX" (click)="sendEmailRequest()" *ngIf="enableSendEmail()">{{'arenella-listing-btn-send' | translate}}</button>
+						<button class="btn btn-secondary arenella-btn contact-recruiter-btnX" disabled *ngIf="!enableSendEmail()">{{'arenella-listing-btn-send' | translate}}</button>
+					</div>
+			</form>
+		</div>
+		<div *ngIf="isCandidate()" style="min-width:75%">
+			<form [formGroup]="emailRequestFormBean">
+				<p class="email-label">{{'arenella-listing-messate-to-recruiter' | translate}}</p>
+				<textarea class="contact-recruiter-textarea" formControlName="message"></textarea>
+				<div class="div-spacing">
+					<p class="email-label">{{'arenella-listing-curriculum' | translate}}</p>
+					<div *ngIf="!curriculumFile">
+						<br>
+						<input type="checkbox" disabled="disabled" checked><span>{{'arenella-listing-use-stored-cv' | translate}}</span>
+						<br><br>
+						<p>Or</p>
+					</div>
+					<input class="email-input" name="selected-file" type="file" (change)="uploadCurriculumFile($event)"> 
+					<div style="margin-top:10px">{{'arenella-listing-your-doc-types' | translate}}</div>
+				</div>
+				<div class="action-buttons">
+					<button class="btn btn-secondary arenella-btn contact-recruiter-btnX" (click)="sendEmailRequest()" *ngIf="enableSendEmail()">{{'arenella-listing-btn-send' | translate}}</button>
+					<button class="btn btn-secondary arenella-btn contact-recruiter-btnX" disabled *ngIf="!enableSendEmail()">{{'arenella-listing-btn-send' | translate}}Send</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</dialog>
 
 <!-- Feedback Box -->
 <dialog #feedbackBox>
