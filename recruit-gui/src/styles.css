@@ -28,6 +28,11 @@
   --attention-button-background:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
 }
 
+
+    .table{
+    	color:var(--primary-color);
+    }
+    
 	body{
 		background: var(--background);
 		color:var(--primary-color);
@@ -393,6 +398,19 @@
 		padding-left:20px;
 		max-width:72%;
 		padding-top:0px;
+	}
+	
+	.selectable-option {
+	    float: left;
+	    border-radius: 0.25rem;
+	    margin: 5px;
+	    background: var(--filter-color-unselected);
+	    border: var(--filter-border);
+	    color: white;
+	    padding: 5px;
+	    width: 300px;
+	    cursor: pointer;
+	    text-align: center;
 	}
 
 }

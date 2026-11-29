@@ -30,23 +30,6 @@
 		<!-- div class="details-right" -->
 		<div class="right-body-pane details-right" *ngIf="!this.suggestedCandidate.removed">
 			<div style="width:100%"><h1>{{suggestedCandidate.roleSought}}</h1></div>
-		
-			<div *ngIf="candidateProfile.introduction && candidateProfile.introduction.length != 0" style="margin-bottom:50px;">
-				<div style="width:100%;">
-					<pre style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;">{{candidateProfile.introduction}}</pre>
-				</div>
-			</div>		
-			<div *ngIf="!candidateProfile.introduction || candidateProfile.introduction.length == 0" style="margin-bottom:50px;">
-				<div style="width:100%;">
-					<div style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;">
-					{{'arenella-suggestions-profile-intro-text' | translate}} {{this.suggestedCandidate.firstname}} 
-					{{'arenella-suggestions-profile-intro-text-2' | translate}} {{this.suggestedCandidate.yearsExperience}} {{'arenella-suggestions-profile-intro-text-3' | translate}}
-				
-					{{'arenella-suggestions-profile-intro-text-4' | translate}} {{this.suggestedCandidate.country | enumToHumanReadableValue}} 
-					</div>
-				</div>
-			</div>		
-		
 			<div>
 				<table class="table candidate-suggestion-table">
 					<tr>
@@ -87,6 +70,22 @@
 					</tr>
 				</table>
 			</div>
+			<div *ngIf="candidateProfile.introduction && candidateProfile.introduction.length != 0" style="margin-bottom:50px;">
+				<div style="width:100%;">
+					<pre style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;color:var(--primary-color)">{{candidateProfile.introduction}}</pre>
+				</div>
+			</div>		
+			<div *ngIf="!candidateProfile.introduction || candidateProfile.introduction.length == 0" style="margin-bottom:50px;">
+				<div style="width:100%;">
+					<div style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;">
+					{{'arenella-suggestions-profile-intro-text' | translate}} {{this.suggestedCandidate.firstname}} 
+					{{'arenella-suggestions-profile-intro-text-2' | translate}} {{this.suggestedCandidate.yearsExperience}} {{'arenella-suggestions-profile-intro-text-3' | translate}}
+				
+					{{'arenella-suggestions-profile-intro-text-4' | translate}} {{this.suggestedCandidate.country | enumToHumanReadableValue}} 
+					</div>
+				</div>
+			</div>		
+		
 		</div>
 	</div>
 </div>

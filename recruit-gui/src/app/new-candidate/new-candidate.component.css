@@ -51,11 +51,13 @@
 .new-candidate-inpt{
 	margin-top:2px;
 }
+
+/**
 .new-candidate-group{
 	float:left;
 	margin-left:40px;
 	min-width:40%;
-}
+}*/
 
 .new-candidate-skills {
     width:300px;
@@ -78,6 +80,7 @@
 	margin-top:10px;
 }
 
+/**
 .selected-skill{
 	margin:2px;
  	padding:5px;
@@ -94,7 +97,7 @@
  	background:red;
  	cursor:pointer;
  	display:inline-block;
- }
+ }*/
  
  .add-skill-btn{
  	margin-left:5px;
@@ -179,7 +182,7 @@ input{
 .function-selected-false{
 	opacity:0.25;
 }
-
+/*
 .industry-selectable{
 	float:left;
 	border-radius: 0.25rem;
@@ -190,7 +193,7 @@ input{
 	width:300px;	
 	cursor:pointer;
 	text-align:center;
-}
+}*/
 
 .industry-selected-true{
 	opacity:1;
@@ -202,7 +205,6 @@ input{
 
 .collapse-options{
 	margin-left:5px;
-	color:#6A5ACD;
 	font-weight:bold;
 	cursor:pointer;
 }
@@ -215,4 +217,12 @@ textarea{
 .selected-skills{
 	min-height:35px;
 	margin-bottom:10px;
+}
+
+.new-candidate-group{
+	border:var(--boder-box);
+	width:80%;
+	margin:auto;
+	margin-bottom:20px;
+	padding:10px;
 }

@@ -145,7 +145,7 @@
 .alert-options {
 	width: 100%;
 }
-
+/*
 .listing-alert-option {
 	padding: 8px;
 	border-radius: 0%;
@@ -160,7 +160,7 @@
 	border-radius:5px 5px 5px 5px;
 	border:2px solid black;
 	opacity: 0.25;
-}
+}*/
 
 .listing-alert-option:hover {
 	cursor: pointer;

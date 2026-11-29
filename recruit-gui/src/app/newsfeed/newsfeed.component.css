@@ -45,7 +45,7 @@
 
 .post-header{
 	height:43px;
-	background:#E8E8E8;
+	background:var(--background);
 }
 
 .public-chat-owner-name{
@@ -84,7 +84,7 @@
 .post-footer-item-left{
 	float:left;
 	margin:5px;
-	color:purple;
+	color:var(--primary-color);
 	padding:5px;
 	cursor:pointer;
 }
@@ -92,7 +92,7 @@
 .post-footer-item-right{
 	float:right;
 	margin:5px;
-	color:purple;
+	color:var(--primary-color);
 	padding:5px;	
 	cursor:pointer;
 }
@@ -102,7 +102,7 @@
 }
 
 .chat-liked{
-	color:grey;
+	color:var(--primary-color);
 }
 
 .participant-likes{
@@ -155,7 +155,7 @@
 }
 
 .header{
-	background:#002549;
+	background:var(--background);
 	height:50px;
 	font-weight:bold;
 	color:white;

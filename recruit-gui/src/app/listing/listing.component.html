@@ -343,7 +343,7 @@
 				<div *ngIf="createAlertStep == 1">
 					<P>{{'arenella-listing-email-alert-2' | translate}}</P>
 					<div class="alert-options center">
-						<div class="listing-alert-option {{selectedFunctionTypeCss(sft)}}" *ngFor="let sft of selectableFunctionTypes" (click)="toggleFunctionType(sft)">{{sft.functionType.humanReadable}}</div>
+						<div class="selectable-option {{selectedFunctionTypeCss(sft)}}" *ngFor="let sft of selectableFunctionTypes" (click)="toggleFunctionType(sft)">{{sft.functionType.humanReadable}}</div>
 					</div>
 				</div>
 				<div *ngIf="createAlertStep == 2">

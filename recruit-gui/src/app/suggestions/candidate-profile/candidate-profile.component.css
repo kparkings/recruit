@@ -2,6 +2,7 @@
 	padding: 0.75rem;
 	vertical-align: top;
 	border-top: 1px solid #dee2e6;
+	color:var(--primary-color);
 }
 
 .candidate-suggestion-table-hdr {
@@ -46,6 +47,7 @@ suggestion-perception-excellent{
 	min-width:72%
 }
 
+/*
 .details-right h1{
 	background:#6A5ACD; 
 	width:100%;
@@ -53,6 +55,7 @@ suggestion-perception-excellent{
 	margin-left:0px;
 	padding:10px;
 }
+*/
 
 @media (max-width:700px)  {
 

@@ -84,7 +84,7 @@
 .post-footer-item-left{
 	float:left;
 	margin:5px;
-	color:purple;
+	color:var(--primary-color);
 	padding:5px;
 	cursor:pointer;
 }
@@ -98,7 +98,7 @@
 .post-footer-item-right{
 	float:right;
 	margin:5px;
-	color:purple;
+	color:var(--primary-color);
 	padding:5px;	
 	cursor:pointer;
 }
@@ -132,7 +132,7 @@
 }
 
 .chat-liked-true{
-	color:green;
+	color:var(--unread-alert);
 }
 
 .public-chat-image{
@@ -200,11 +200,11 @@
 }
 
 .replyCssClassOdd{
-	background:#E8E8E8;
+	background:var(--background);
 }
 
 .replyCssClassEven{
-	background:#A39C94;
+	background:var(--background-reversed);
 }
 
 .close-replies{
@@ -215,7 +215,7 @@
 }
 
 .current-notification-true{
-	background:green;
+	background:var(--unread-alert);
 }
 
 @media (max-width: 768px) {
