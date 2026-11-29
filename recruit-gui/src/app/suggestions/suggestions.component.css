@@ -184,7 +184,7 @@ suggestion-results-flag-country{
 }
 
 .suggestion-perception-perfect{
-	background:green;
+	background:var(--accuracy-bar-background);
 	width:100%;	
 	height:10px;
 }
@@ -195,7 +195,7 @@ suggestion-results-flag-country{
 }
 
 .lang-proficient-check-icon{
-	color:green;
+	color:var(--skill);
 	font-weight:bold;
 	font-size:16px;
 }

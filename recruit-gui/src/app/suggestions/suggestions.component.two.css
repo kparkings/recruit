@@ -1,33 +1,33 @@
 .suggestion-perception-excellent{
-	background:#002549;
+	background:var(--accuracy-bar-background);
 	width:90%;
 	height:10px;
 }
 .suggestion-perception-good{
-	background:#002549;
+	background:var(--accuracy-bar-background);
 	width:75%;
 	height:10px;
 }
 .suggestion-perception-average{
-	background:orange;
+	background:var(--accuracy-bar-background);
 	width:60%;
 	height:10px;
 }
 .suggestion-perception-poor{
-	background:red;
+	background:var(--accuracy-bar-background);
 	width:25%;
 	height:10px;
 }
 
 .suggestion-perception-result-perfect{
-	background:#393f91;
+	background:var(--accuracy-bar-background);
 	width:100%;	
 	height:8px;
 	border-bottom: 1px solid black;
 }
 
 .suggestion-perception-result-excellent{
-	background:#393f91;
+	background:var(--accuracy-bar-background);
 	width:90%;
 	height:8px;
 	border-bottom: 1px solid black;
@@ -35,7 +35,7 @@
 }
 
 .suggestion-perception-result-good{
-	background:#393f91;
+	background:var(--accuracy-bar-background);
 	width:75%;
 	height:8px;
 	border-bottom: 1px solid black;
@@ -43,7 +43,7 @@
 }
 
 .suggestion-perception-result-average{
-	background:orange;
+	background:var(--accuracy-bar-background);
 	width:60%;
 	height:8px;
 	border-bottom: 1px solid black;
@@ -51,7 +51,7 @@
 }
 
 .suggestion-perception-result-poor{
-	background:red;
+	background:var(--accuracy-bar-background);
 	width:25%;
 	height:8px;
 	border-bottom: 1px solid black;
@@ -201,7 +201,7 @@ textarea {
 }
 
 .candidate-available-false{
-	opacity: 0.5;
+	opacity: 0.25;
 }
 
 .filter-type-opt{

@@ -26,6 +26,7 @@
   --boder-box:2px solid grey;
   --skill:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
   --attention-button-background:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
+  --accuracy-bar-background:linear-gradient(90deg, #505050 0%, #787878 100%);
 }
 
 

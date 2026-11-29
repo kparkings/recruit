@@ -7,37 +7,38 @@
 
 .candidate-suggestion-table-hdr {
 	font-weight:bold;
+	width:25%;
 }
 
 .suggestion-perception-perfect{
-	background:#393f91;
+	background:var(--accuracy-bar-background);
 	width:100%;	
 	height:10px;
 }
 
 suggestion-perception-excellent{
-	background:#393f91;
+	background:var(--accuracy-bar-background);
 	width:90%;
 	height:10px;
 }
 .suggestion-perception-good{
-	background:#393f91;
+	background:var(--accuracy-bar-background);
 	width:75%;
 	height:10px;
 }
 .suggestion-perception-average{
-	background:orange;
+	background:var(--accuracy-bar-background);
 	width:60%;
 	height:10px;
 }
 .suggestion-perception-poor{
-	background:red;
+	background:var(--accuracy-bar-background);
 	width:25%;
 	height:10px;
 }
 
 .suggestion-perception-result-perfect{
-	background:#393f91;
+	background:var(--accuracy-bar-background);
 	width:100%;	
 	height:8px;
 	border-bottom: 1px solid black;
@@ -108,7 +109,7 @@ suggestion-perception-excellent{
 	margin:2px;
 	padding:5px;
 	border-radius:5px;
-	background:#393f91;
+	background:var(--skill);
 	color:white;
 	display:inline-block;	
 }
