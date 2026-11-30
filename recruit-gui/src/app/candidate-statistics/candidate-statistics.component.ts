@@ -16,7 +16,7 @@ export class CandidateStatisticsComponent {
 	public profileViewChartLabels 					= [''];
 	public todaysDate:Date							= new Date();
 	private profileViews:string[] 					= new Array<string>();
-	private viewsChartData 							= [{label: "",data: [''], backgroundColor: ''}];
+	private viewsChartData 							= [{label: "",data: [''], backgroundColor: '', borderColor: 'rgba(54, 162, 235, 1)',pointBorderColor: 'red'}];
 	
 	/**
 	* Constructor
@@ -42,7 +42,15 @@ export class CandidateStatisticsComponent {
 			});
 			this.profileViewChartLabels 		= labels;
 			this.profileViews 					= data;
-			this.viewsChartData = [{label: "Candidate Profile Views", data: this.profileViews, backgroundColor: this.chartColor}];
+			this.viewsChartData = [
+				{
+					label: "Candidate Profile Views", 
+					data: this.profileViews, 
+					backgroundColor: this.chartColor,
+					borderColor: 'red',
+					pointBorderColor: 'lightgrey'
+				}
+			];
 			
 			this.createLeftChart(this.profileViewChartLabels, this.viewsChartData);
 		});
@@ -63,7 +71,7 @@ export class CandidateStatisticsComponent {
 		      type: 'line',
 		
 		      data: {
-		        labels: leftChartLabels, 
+				labels: leftChartLabels, 
 			       datasets: leftChartData
 		      },
 		      options: {

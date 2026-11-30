@@ -8,6 +8,7 @@
 
 .statChartDiv{
 	width:80%;
+	margin-left:50px;
 }
 
 .stat-canvas{
@@ -19,3 +20,4 @@
 canvas{
 	width:100%;
 }
+
