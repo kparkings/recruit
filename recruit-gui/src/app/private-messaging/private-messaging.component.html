@@ -1,77 +1,120 @@
 
 <div class="chatwindow chatwindow-{{getChatWindowState()}}">
-	
-	<div class="chatwindow-header">
-		<span class="chatwindow-header-item" (click)="closeChat()">x</span>
-		<span class="chatwindow-header-item non-mobile-only-element" (click)="minimizeChat()" *ngIf="getChatWindowState() == 'maximized'">-</span>
-		<span class="chatwindow-header-item non-mobile-only-element" (click)="maximizeChat()" *ngIf="getChatWindowState() == 'minimized'">+</span>
-	</div>
-	
-	<div class="chatwindow-chat">
-		
-		<div class="chatwindow-view">
-			<div class="chatwindow-view-item {{viewItemContactsSeleted}}" (click)="showContactsItemView()" *ngIf="chatViewItem == 'contacts'">Contacts</div>
-			<div class="chatwindow-view-item {{viewItemContactsSeleted}}" (click)="showContactsItemView()" *ngIf="chatViewItem == 'message'">
-				<span class="chat-iconX material-icons">arrow_back</span>
-			</div>
-			<div class="chat-view-item-panel" *ngIf="chatViewItem == 'contacts'">
-				<div class="no-contacts-message" *ngIf="chats.length == 0 && isCandidate()">
-					<h3>No contacts </h3>
-					<p>Contacts will appear in this panel when Recruiters contact you.</p>
-				</div>
-				<div class="no-contacts-message" *ngIf="chats.length == 0 && isRecruiter()">
-					<h3>No contacts </h3>
-					<p>Use the Chat button in the Candidate profiles to start a Chat.</p>
-					<p>This feature is only available on the paid tier.</p>
-				</div>
-				<div class="contacts" *ngIf="chats.length != 0">
-					<div class="chat-list-box" style="clear:both" *ngFor="let chat of getChats()" (click)="showChatMessages(chat)">
-						<div>
-							<img style="float:left;width:33px;height:33px;margin-top:8px;margin-right:10px;" *ngIf="hasImage(chat)" id='base64image' src='data:image/jpeg;base64, {{getChatParticipantPhoto(chat)}}' />
-							<img style="float:left;width:33px;height:33px;margin-top:8px;margin-right:10px;" *ngIf="!hasImage(chat)" id='base64image' src="../assets/img/default-user-image.jpg"  />
-							<div style="float:left;">{{getUserName(chat)}}</div>
-							<div><span class="chat-iconX material-icons private-chat-bubble unread-messages-{{hasUnviewedMessages(chat)}}">chat_bubble</span></div>
-						</div>
-						
-					</div>
-				</div>
-			</div>
-			<div class="chat-view-item-panel" *ngIf="chatViewItem == 'message'">
-				<div class="pm-messages-header">
-					<img style="float:left;width:33px;height:33px;margin-top:0px;margin-right:10px;margin-left:5px;"*ngIf="hasImageCurrentChat()" id='base64image' src='data:image/jpeg;base64, {{getChatParticipantPhotoCurrentChat()}}' />
-					<img style="float:left;width:33px;height:33px;margin-top:0px;margin-right:10px;margin-left:5px;"*ngIf="!hasImageCurrentChat()" id='base64image' src="../assets/img/default-user-image.jpg"  />
+
+  <div class="chatwindow-header">
+    <span class="chatwindow-header-item" (click)="closeChat()">x</span>
+    @if (getChatWindowState() == 'maximized') {
+      <span class="chatwindow-header-item non-mobile-only-element" (click)="minimizeChat()">-</span>
+    }
+    @if (getChatWindowState() == 'minimized') {
+      <span class="chatwindow-header-item non-mobile-only-element" (click)="maximizeChat()">+</span>
+    }
+  </div>
+
+  <div class="chatwindow-chat">
+
+    <div class="chatwindow-view">
+      @if (chatViewItem == 'contacts') {
+        <div class="chatwindow-view-item {{viewItemContactsSeleted}}" (click)="showContactsItemView()">Contacts</div>
+      }
+      @if (chatViewItem == 'message') {
+        <div class="chatwindow-view-item {{viewItemContactsSeleted}}" (click)="showContactsItemView()">
+          <span class="chat-iconX material-icons">arrow_back</span>
+        </div>
+      }
+      @if (chatViewItem == 'contacts') {
+        <div class="chat-view-item-panel">
+          @if (chats.length == 0 && isCandidate()) {
+            <div class="no-contacts-message">
+              <h3>No contacts </h3>
+              <p>Contacts will appear in this panel when Recruiters contact you.</p>
+            </div>
+          }
+          @if (chats.length == 0 && isRecruiter()) {
+            <div class="no-contacts-message">
+              <h3>No contacts </h3>
+              <p>Use the Chat button in the Candidate profiles to start a Chat.</p>
+              <p>This feature is only available on the paid tier.</p>
+            </div>
+          }
+          @if (chats.length != 0) {
+            <div class="contacts">
+              @for (chat of getChats(); track chat) {
+                <div class="chat-list-box" style="clear:both" (click)="showChatMessages(chat)">
+                  <div>
+                    @if (hasImage(chat)) {
+                      <img style="float:left;width:33px;height:33px;margin-top:8px;margin-right:10px;" id='base64image' src='data:image/jpeg;base64, {{getChatParticipantPhoto(chat)}}' />
+                    }
+                    @if (!hasImage(chat)) {
+                      <img style="float:left;width:33px;height:33px;margin-top:8px;margin-right:10px;" id='base64image' src="../assets/img/default-user-image.jpg"  />
+                    }
+                    <div style="float:left;">{{getUserName(chat)}}</div>
+                    <div><span class="chat-iconX material-icons private-chat-bubble unread-messages-{{hasUnviewedMessages(chat)}}">chat_bubble</span></div>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+      @if (chatViewItem == 'message') {
+        <div class="chat-view-item-panel">
+          <div class="pm-messages-header">
+            @if (hasImageCurrentChat()) {
+<img style="float:left;width:33px;height:33px;margin-top:0px;margin-right:10px;margin-left:5px; id='base64image' src='data:image/jpeg;base64, {{getChatParticipantPhotoCurrentChat()}}' />
+}
+					@if (!hasImageCurrentChat()) {
+<img style="float:left;width:33px;height:33px;margin-top:0px;margin-right:10px;margin-left:5px; id='base64image' src="../assets/img/default-user-image.jpg"  />
+}
 					<span class="pm-messages-header-username">
 						{{getSelectedChatOtherUserName()}}
 						<span class="chat-header-{{getBlockedStatus()}} material-icons " (click)="toggleBlockUserChat()">block</span>
-						<span class="chat-header-other-user-typing material-icons " *ngIf="otherUserTypeing == true">chat</span>
-						<span class="chatwindow-header-item material-icons hide-for-mobile" *ngIf="showBtnShowCV()" (click)="showInlineCV()">description</span>
-						<span class="chatwindow-header-item material-icons" *ngIf="showBtnShowCV()" (click)="showCandidateProfile()">info</span>
+						@if (otherUserTypeing == true) {
+<span class="chat-header-other-user-typing material-icons ">chat</span>
+}
+						@if (showBtnShowCV()) {
+<span class="chatwindow-header-item material-icons hide-for-mobile" (click)="showInlineCV()">description</span>
+}
+						@if (showBtnShowCV()) {
+<span class="chatwindow-header-item material-icons" (click)="showCandidateProfile()">info</span>
+}
 						
 						
 					</span>
 				</div>
 				<div class="pm-messages-messages" (scroll)="setScrollOff()">
-					<div id="reply.id" class="msg-reply" *ngFor="let reply of currentReplies ">
+					@for (reply of currentReplies ; track reply) {
+<div id="reply.id" class="msg-reply">
 						<div class="message-header">{{reply.created | date:  'dd MMM yy - HH:mm'}}
-							<span *ngIf="isOwnMessage(reply) == 'true' && getBlockedStatus() == 'unblocked'" class="message-header-delete material-icons" (click)="deleteReply(reply)" >delete</span>
+							@if (isOwnMessage(reply) == 'true' && getBlockedStatus() == 'unblocked') {
+<span class="message-header-delete material-icons" (click)="deleteReply(reply)" >delete</span>
+}
 						</div>
 						<div class="message-own-{{isOwnMessage(reply)}}" style="white-space: pre-wrap;">{{reply.message}}</div>
 					</div>
+}
 					<div id="boop" style="visibility:hidden">{{this.scrollOff}}</div>
 				</div>
 				
 				<div class="pm-messages-new-message">
 					<form [formGroup]="messageForm">
-						<textarea formControlName="newMessage" #newMsgBox *ngIf="getBlockedStatus() == 'unblocked'" (input)="handleIsTyping()" (click)="setScrollOn()">
+						@if (getBlockedStatus() == 'unblocked') {
+<textarea formControlName="newMessage" #newMsgBox (input)="handleIsTyping()" (click)="setScrollOn()">
 							
 						</textarea>
-						<div *ngIf="getBlockedStatus() != 'unblocked'">
+}
+						@if (getBlockedStatus() != 'unblocked') {
+<div>
 							<p>This chat is currently blocked.</p>
 						</div>
-						<button class="btn btn-secondary chatBtn" (click)="sendMessage()" *ngIf="getBlockedStatus() == 'unblocked'">Send</button>
+}
+						@if (getBlockedStatus() == 'unblocked') {
+<button class="btn btn-secondary chatBtn" (click)="sendMessage()">Send</button>
+}
 					</form>
 				</div>
 			</div>
+}
 		</div>
 		
 	</div>
