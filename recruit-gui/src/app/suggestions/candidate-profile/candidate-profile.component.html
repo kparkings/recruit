@@ -1,211 +1,155 @@
-@if (currentView === 'inline-cv') {
-  <div>
-    <app-inline-cv [trustedResourceUrl]="trustedResourceUrl" [candidate]="suggestedCandidate" (switchViewEvent)="backToProfile()"></app-inline-cv>
-  </div>
-}
+<div *ngIf="currentView === 'inline-cv'">
+	<app-inline-cv [trustedResourceUrl]="trustedResourceUrl" [candidate]="suggestedCandidate" (switchViewEvent)="backToProfile()"></app-inline-cv>
+</div>
+	
+<div class="action-buttons" *ngIf="currentView === 'suggestion-results' || currentView === 'saved-candidates'">
+	<a class="currliculum-link" (click)="doCreditCheckByCount()" href="{{getCurriculumDownloadUrl(suggestedCandidate.candidateId)}}" *ngIf="showBtnDownloadCVPassedCreditCheck()">
+		<button class="btn btn-secondary arenella-btn">{{'arenella-suggestions-profile-btn-download-cv' | translate}}</button>
+	</a>
+	<button class="btn btn-secondary arenella-btn" 					(click)="handleNoCredit()" 								*ngIf="showBtnDownloadCV()">{{'arenella-suggestions-profile-btn-download-cv' | translate}}</button>
+	<button class="btn btn-secondary arenella-btn hide-for-mobile" 	(click)="showInlineCVView()" 							*ngIf="showBtnShowCV()">{{'arenella-suggestions-profile-btn-view-cv' | translate}}</button>
+	<button class="btn btn-secondary arenella-btn" 					(click)="editAccount()"									*ngIf="showBtnEdit()" > {{'arenella-suggestions-profile-btn-edit' | translate}}</button>
+    <button class="btn btn-secondary arenella-btn" 					(click)="deleteAccount()" 								*ngIf="showBtnDelete()"> {{'arenella-suggestions-profile-btn-delete' | translate}}</button>
+	<button class="btn btn-secondary arenella-btn" 					(click)="rememberCandidate(suggestedCandidate)" 		*ngIf="showBtnSaveCandidate()" title="Add candidate to your list of saved candidates">{{'arenella-suggestions-profile-btn-save' | translate}}</button>
+	<button class="btn btn-secondary arenella-btn" 					(click)="rememberCandidate(suggestedCandidate)" 		*ngIf="showBtnUnsavedCandidateDisabled()" title="Add candidate to your list of saved candidates" disabled>{{'arenella-suggestions-profile-btn-save' | translate}}</button>
+	<button class="btn btn-secondary arenella-btn" 					(click)="forgetCandidate()" 							*ngIf="showBtnUnsaveCandidate()" title="removed candidate from your list of saved candidates">{{'arenella-suggestions-profile-btn-unsave' | translate}}</button>
+	<button class="btn btn-secondary arenella-btn" 					(click)="showNotesDialog(notesBox,suggestedCandidate)" 	*ngIf="showBtnNotes()">{{'arenella-suggestions-profile-btn-notes' | translate}}</button>
+	<button class="btn btn-secondary arenella-btn non-mobile-only-element" 					(click)="showCampaignsSelectionBox()"	*ngIf="!isCandidate()" style="padding-top:6px;padding-bottom:-6px;height:38px;">
+		<div class="chat-icon material-icons" style="font-size:24px;">donut_small</div>
+	</button>
+	<button class="btn btn-secondary arenella-btn" 					(click)="back()"										*ngIf="!isCandidate()" title="Add to Campaign or Role">{{'arenella-suggestions-profile-btn-back' | translate}}</button>
 
-@if (currentView === 'suggestion-results' || currentView === 'saved-candidates') {
-  <div class="action-buttons">
-    @if (showBtnDownloadCVPassedCreditCheck()) {
-      <a class="currliculum-link" (click)="doCreditCheckByCount()" href="{{getCurriculumDownloadUrl(suggestedCandidate.candidateId)}}">
-        <button class="btn btn-secondary arenella-btn">{{'arenella-suggestions-profile-btn-download-cv' | translate}}</button>
-      </a>
-    }
-    @if (showBtnDownloadCV()) {
-      <button class="btn btn-secondary arenella-btn" 					(click)="handleNoCredit()" 							>{{'arenella-suggestions-profile-btn-download-cv' | translate}}</button>
-    }
-    @if (showBtnShowCV()) {
-      <button class="btn btn-secondary arenella-btn hide-for-mobile" 	(click)="showInlineCVView()" 						>{{'arenella-suggestions-profile-btn-view-cv' | translate}}</button>
-    }
-    @if (showBtnEdit()) {
-      <button class="btn btn-secondary arenella-btn" 					(click)="editAccount()"								 > {{'arenella-suggestions-profile-btn-edit' | translate}}</button>
-    }
-    @if (showBtnDelete()) {
-      <button class="btn btn-secondary arenella-btn" 					(click)="deleteAccount()" 							> {{'arenella-suggestions-profile-btn-delete' | translate}}</button>
-    }
-    @if (showBtnSaveCandidate()) {
-      <button class="btn btn-secondary arenella-btn" 					(click)="rememberCandidate(suggestedCandidate)" 	 title="Add candidate to your list of saved candidates">{{'arenella-suggestions-profile-btn-save' | translate}}</button>
-    }
-    @if (showBtnUnsavedCandidateDisabled()) {
-      <button class="btn btn-secondary arenella-btn" 					(click)="rememberCandidate(suggestedCandidate)" 	 title="Add candidate to your list of saved candidates" disabled>{{'arenella-suggestions-profile-btn-save' | translate}}</button>
-    }
-    @if (showBtnUnsaveCandidate()) {
-      <button class="btn btn-secondary arenella-btn" 					(click)="forgetCandidate()" 						 title="removed candidate from your list of saved candidates">{{'arenella-suggestions-profile-btn-unsave' | translate}}</button>
-    }
-    @if (showBtnNotes()) {
-      <button class="btn btn-secondary arenella-btn" 					(click)="showNotesDialog(notesBox,suggestedCandidate)" >{{'arenella-suggestions-profile-btn-notes' | translate}}</button>
-    }
-    @if (!isCandidate()) {
-      <button class="btn btn-secondary arenella-btn non-mobile-only-element" 					(click)="showCampaignsSelectionBox()" style="padding-top:6px;padding-bottom:-6px;height:38px;">
-        <div class="chat-icon material-icons" style="font-size:24px;">donut_small</div>
-      </button>
-    }
-    @if (!isCandidate()) {
-      <button class="btn btn-secondary arenella-btn" 					(click)="back()"									 title="Add to Campaign or Role">{{'arenella-suggestions-profile-btn-back' | translate}}</button>
-    }
-  </div>
-}
+</div>
+	
+<div class="profile-container">		
 
-<div class="profile-container">
-
-  <!-- Left Pane -->
-  @if (currentView === 'suggestion-results' || currentView === 'saved-candidates') {
-    <div >
-      @if (!this.suggestedCandidate.removed) {
-        <app-candidate-info-box [config]="infoItemConfig" [candidateId]="candidateProfile.candidateId" (openContactBoxEvent)="contactCandidate(contactBox)"></app-candidate-info-box>
-      }
-      <!-- div class="details-right" -->
-      @if (!this.suggestedCandidate.removed) {
-        <div class="right-body-pane details-right">
-          <div style="width:100%"><h1>{{suggestedCandidate.roleSought}}</h1></div>
-          <div>
-            <table class="table candidate-suggestion-table">
-              <tr>
-                <td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-number' | translate}}</td>
-                <td>{{suggestedCandidate.candidateId}}</td>
-              </tr>
-              <tr>
-                <td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-name' | translate}}</td>
-                <td>{{suggestedCandidate.firstname}} {{suggestedCandidate.surname}}</td>
-              </tr>
-              @if (!isCandidate()) {
-                <tr>
-                  <td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-skill-accuracy' | translate}}</td>
-                  <td>
-                    <div class="suggestion-perception-{{suggestedCandidate.accuracySkills}}"></div>
-                  </td>
-                </tr>
-              }
-              @if (!isCandidate()) {
-                <tr>
-                  <td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-lang-accuracy' | translate}}</td>
-                  <td>
-                    <div class="suggestion-perception-{{suggestedCandidate.accuracyLanguages}}"></div>
-                  </td>
-                </tr>
-              }
-              @if (!isCandidate()) {
-                <tr>
-                  <td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-matching-skills' | translate}}</td>
-                  <td>
-                    @for (skill of skillsFiltersMatch(); track skill) {
-                      <div style="float:center" class="{{hasRequiredSkill(skill)}}">
-                        {{skill}}
-                      </div>
-                    }
-                  </td>
-                </tr>
-              }
-              @if (!isCandidate()) {
-                <tr>
-                  <td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-missing-skills' | translate}}</td>
-                  <td>
-                    @for (skill of skillsFiltersNoMatch(); track skill) {
-                      <div style="float:center" class="{{hasRequiredSkill(skill)}}">
-                        {{skill}}
-                      </div>
-                    }
-                  </td>
-                </tr>
-              }
-            </table>
-          </div>
-          @if (candidateProfile.introduction && candidateProfile.introduction.length != 0) {
-            <div style="margin-bottom:50px;">
-              <div style="width:100%;">
-                <pre style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;color:var(--primary-color)">{{candidateProfile.introduction}}</pre>
-              </div>
-            </div>
-          }
-          @if (!candidateProfile.introduction || candidateProfile.introduction.length == 0) {
-            <div style="margin-bottom:50px;">
-              <div style="width:100%;">
-                <div style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;">
-                  {{'arenella-suggestions-profile-intro-text' | translate}} {{this.suggestedCandidate.firstname}}
-                  {{'arenella-suggestions-profile-intro-text-2' | translate}} {{this.suggestedCandidate.yearsExperience}} {{'arenella-suggestions-profile-intro-text-3' | translate}}
-                  {{'arenella-suggestions-profile-intro-text-4' | translate}} {{this.suggestedCandidate.country | enumToHumanReadableValue}}
-                </div>
-              </div>
-            </div>
-          }
-        </div>
-      }
-    </div>
-  }
+	<!-- Left Pane -->
+	<div  *ngIf="currentView === 'suggestion-results' || currentView === 'saved-candidates'">
+		<app-candidate-info-box [config]="infoItemConfig" [candidateId]="candidateProfile.candidateId" (openContactBoxEvent)="contactCandidate(contactBox)" *ngIf="!this.suggestedCandidate.removed"></app-candidate-info-box>
+					
+		<!-- div class="details-right" -->
+		<div class="right-body-pane details-right" *ngIf="!this.suggestedCandidate.removed">
+			<div style="width:100%"><h1>{{suggestedCandidate.roleSought}}</h1></div>
+			<div>
+				<table class="table candidate-suggestion-table">
+					<tr>
+						<td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-number' | translate}}</td>
+						<td>{{suggestedCandidate.candidateId}}</td>
+					</tr>
+					<tr>
+						<td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-name' | translate}}</td>
+						<td>{{suggestedCandidate.firstname}} {{suggestedCandidate.surname}}</td>
+					</tr>
+					<tr *ngIf="!isCandidate()">
+						<td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-skill-accuracy' | translate}}</td>
+						<td>
+							<div class="suggestion-perception-{{suggestedCandidate.accuracySkills}}"></div>
+						</td>
+					</tr>
+					<tr *ngIf="!isCandidate()">
+						<td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-lang-accuracy' | translate}}</td>
+						<td>
+							<div class="suggestion-perception-{{suggestedCandidate.accuracyLanguages}}"></div>
+						</td>
+					</tr>
+					<tr *ngIf="!isCandidate()">
+						<td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-matching-skills' | translate}}</td>
+						<td>
+							<div style="float:center" *ngFor="let skill of skillsFiltersMatch()" class="{{hasRequiredSkill(skill)}}">
+								{{skill}}
+							</div>
+						</td>
+					</tr>
+					<tr *ngIf="!isCandidate()">
+						<td class="candidate-suggestion-table-hdr">{{'arenella-suggestions-profile-candidate-missing-skills' | translate}}</td>
+						<td>
+							<div style="float:center" *ngFor="let skill of skillsFiltersNoMatch()" class="{{hasRequiredSkill(skill)}}">
+								{{skill}}
+							</div>
+						</td>
+					</tr>
+				</table>
+			</div>
+			<div *ngIf="candidateProfile.introduction && candidateProfile.introduction.length != 0" style="margin-bottom:50px;">
+				<div style="width:100%;">
+					<pre style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;color:var(--primary-color)">{{candidateProfile.introduction}}</pre>
+				</div>
+			</div>		
+			<div *ngIf="!candidateProfile.introduction || candidateProfile.introduction.length == 0" style="margin-bottom:50px;">
+				<div style="width:100%;">
+					<div style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;">
+					{{'arenella-suggestions-profile-intro-text' | translate}} {{this.suggestedCandidate.firstname}} 
+					{{'arenella-suggestions-profile-intro-text-2' | translate}} {{this.suggestedCandidate.yearsExperience}} {{'arenella-suggestions-profile-intro-text-3' | translate}}
+				
+					{{'arenella-suggestions-profile-intro-text-4' | translate}} {{this.suggestedCandidate.country | enumToHumanReadableValue}} 
+					</div>
+				</div>
+			</div>		
+		
+		</div>
+	</div>
 </div>
 <!-- Candidte contact -->
 <dialog #contactBox >
-  <div class="modal-header">
-    <h4 class="modal-title">{{'arenella-suggestions-profile-box-contact-hdr' | translate}}</h4>
-    <div class="filter-close-box" (click)="contactBox.close()">X</div>
-  </div>
-  @if (contactCandidateView === 'message') {
-    <div class="modal-body">
-      <form [formGroup]="sendMessageGroup">
-        <div>
-          <b>{{'arenella-suggestions-profile-box-contact-title' | translate}}:</b><input type="text" class="contact-box-title-input" formControlName="title"/>
-          <br>
-          </div>
-          <textarea formControlName="message"></textarea>
-          <button class="btn btn-secondary arenella-btn arenella-btn-contact" (click)="sendMessageToCandidate()">{{'arenella-suggestions-profile-box-contact-btn-send' | translate}}</button>
-        </form>
-      </div>
-    }
-    @if (contactCandidateView === 'success') {
-      <div class="modal-body message-send-success">
-        <p>{{'arenella-suggestions-profile-box-contact-msg-success-1' | translate}}</p>
-        <p>{{'arenella-suggestions-profile-box-contact-msg-success-2' | translate}}</p>
-      </div>
-    }
-    @if (contactCandidateView === 'failure') {
-      <div class="modal-body">
-        <p class="message-send-failure">{{'arenella-suggestions-profile-box-contact-msg-failed' | translate}}</p>
-      </div>
-    }
-  </dialog>
-  <!-- Delete -->
-  <dialog #confirmDeleteModal>
+	<div class="modal-header">
+		<h4 class="modal-title">{{'arenella-suggestions-profile-box-contact-hdr' | translate}}</h4>
+ 		<div class="filter-close-box" (click)="contactBox.close()">X</div>
+	</div>
+	<div class="modal-body" *ngIf="contactCandidateView === 'message'">
+		<form [formGroup]="sendMessageGroup">
+			<div>
+				<b>{{'arenella-suggestions-profile-box-contact-title' | translate}}:</b><input type="text" class="contact-box-title-input" formControlName="title"/>
+				<br>
+			</div>
+			<textarea formControlName="message"></textarea>
+			<button class="btn btn-secondary arenella-btn arenella-btn-contact" (click)="sendMessageToCandidate()">{{'arenella-suggestions-profile-box-contact-btn-send' | translate}}</button>
+		</form>	
+	</div>
+	<div class="modal-body message-send-success" *ngIf="contactCandidateView === 'success'">
+			<p>{{'arenella-suggestions-profile-box-contact-msg-success-1' | translate}}</p>
+			<p>{{'arenella-suggestions-profile-box-contact-msg-success-2' | translate}}</p>
+	</div>
+	<div class="modal-body" *ngIf="contactCandidateView === 'failure'">
+			<p class="message-send-failure">{{'arenella-suggestions-profile-box-contact-msg-failed' | translate}}</p>
+	</div>
+</dialog> 
+<!-- Delete -->
+<dialog #confirmDeleteModal>
 
-    <!--  Options -->
-    <div class="modal-header">
-      <h4 class="modal-title">{{'arenella-suggestions-profile-box-delete-hdr' | translate}}</h4>
-      <div class="filter-close-box" (click)="confirmDeleteModal.close()">X</div>
-    </div>
-    <div class="modal-body publicity-suggestions">
-      <p>{{'arenella-suggestions-profile-box-delete-msg' | translate}}</p>
-      <button class="btn btn-secondary arenella-btn" (click)="confirmDeleteProfile()">{{'arenella-suggestions-profile-box-delete-msg-confirm' | translate}}</button>
-    </div>
-  </dialog>
-  <dialog #notesBox>
-    <div class="modal-header">
-      <h4 class="modal-title">{{'arenella-suggestions-profile-box-notes-hdr' | translate}}</h4>
-      <div class="filter-close-box" (click)="notesBox.close()">X</div>
-    </div>
-    <div class="feedbackBox;">
-      <form [formGroup]="savedCandidateNotesForm">
-        @if (!updatedSavedCandidate) {
-          <div class="modal-body">
-            <textarea class="notes-textarea" formControlName="notes"></textarea>
-            <br/>
-            @if (!isNoLongerAvailable()) {
-              <button class="btn btn-secondary arenella-btn notesbox" (click)="updateSavedCandidate()" download>{{'arenella-suggestions-profile-box-notes-btn-saved' | translate}}</button>
-            }
-          </div>
-        }
-        @if (updatedSavedCandidate) {
-          <div class="modal-body">
-            <h1>{{'arenella-suggestions-profile-box-msg-updated' | translate}}</h1>
-          </div>
-        }
-      </form>
-    </div>
-  </dialog>
-  <dialog #campaignsBox>
-    <div class="modal-header">
-      <h4 class="modal-title">{{'arenella-suggestions-profile-box-campaigns-hdr' | translate}}</h4>
-      <div class="filter-close-box" (click)="campaignsBox.close()">X</div>
-    </div>
-    <div >
-      <app-selectionbox [showAddCandidateButton]="true" (selectedCampaignEmitter)="handleCampaignSelectedEmitterEvent($event)" (selectedRoleEmitter)="handleRoleSelectedEmitterEvent($event)" (addedCandidateEmitter)="handleCandidateAddedEvent()"></app-selectionbox>
-    </div>
-  </dialog>
+	<!--  Options -->
+	<div class="modal-header">
+		<h4 class="modal-title">{{'arenella-suggestions-profile-box-delete-hdr' | translate}}</h4>
+		<div class="filter-close-box" (click)="confirmDeleteModal.close()">X</div>
+	</div>
+	<div class="modal-body publicity-suggestions">
+		<p>{{'arenella-suggestions-profile-box-delete-msg' | translate}}</p>
+		<button class="btn btn-secondary arenella-btn" (click)="confirmDeleteProfile()">{{'arenella-suggestions-profile-box-delete-msg-confirm' | translate}}</button>
+	</div> 
+</dialog>
+<dialog #notesBox>
+	<div class="modal-header">
+		<h4 class="modal-title">{{'arenella-suggestions-profile-box-notes-hdr' | translate}}</h4>
+ 		<div class="filter-close-box" (click)="notesBox.close()">X</div>
+	</div>
+	<div class="feedbackBox;">
+		<form [formGroup]="savedCandidateNotesForm">
+			<div class="modal-body" *ngIf="!updatedSavedCandidate">
+				<textarea class="notes-textarea" formControlName="notes"></textarea>
+				<br/>
+				<button class="btn btn-secondary arenella-btn notesbox" (click)="updateSavedCandidate()" *ngIf="!isNoLongerAvailable()" download>{{'arenella-suggestions-profile-box-notes-btn-saved' | translate}}</button>
+			</div>
+			<div class="modal-body" *ngIf="updatedSavedCandidate">
+				<h1>{{'arenella-suggestions-profile-box-msg-updated' | translate}}</h1>
+			</div>              
+		</form>
+	</div>
+</dialog>
+<dialog #campaignsBox>
+	<div class="modal-header">
+		<h4 class="modal-title">{{'arenella-suggestions-profile-box-campaigns-hdr' | translate}}</h4>
+ 		<div class="filter-close-box" (click)="campaignsBox.close()">X</div>
+	</div>
+	<div >
+		<app-selectionbox [showAddCandidateButton]="true" (selectedCampaignEmitter)="handleCampaignSelectedEmitterEvent($event)" (selectedRoleEmitter)="handleRoleSelectedEmitterEvent($event)" (addedCandidateEmitter)="handleCandidateAddedEvent()"></app-selectionbox>
+	</div>
+</dialog>
