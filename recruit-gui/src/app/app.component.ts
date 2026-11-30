@@ -2,7 +2,7 @@ import { Component, ViewChild, Input }		from '@angular/core';
 import { Router}							from '@angular/router';
 import { CookieService } 					from 'ngx-cookie-service';
 import { NgbModal}							from '@ng-bootstrap/ng-bootstrap'
-import { RecruiterMarketplaceService }		from './recruiter-marketplace.service';
+//import { RecruiterMarketplaceService }		from './recruiter-marketplace.service';
 import { EmailService }						from './email.service';
 import { PopupsService }					from './popups.service';
 import { CandidateNavService } 				from './candidate-nav.service';
@@ -72,7 +72,7 @@ export class AppComponent {
 	constructor(private readonly router: 					Router, 
 				private readonly cookieService: 			CookieService, 
 				private readonly modalService: 				NgbModal, 
-				private readonly mpService:					RecruiterMarketplaceService,
+				//private readonly mpService:					RecruiterMarketplaceService,
 				public readonly emailService:				EmailService,
 				public  popupsService:						PopupsService,
 				private readonly candidateNavService: 		CandidateNavService,
@@ -214,9 +214,9 @@ export class AppComponent {
 			return;
 		}
 		
-		this.mpService.fetchUnseenOpenPositionCount().subscribe(val => {
-			this.unseenMpPosts = val;
-		});
+		//this.mpService.fetchUnseenOpenPositionCount().subscribe(val => {
+		//	this.unseenMpPosts = val;
+		//});
 		
 	}
 	
@@ -402,7 +402,7 @@ export class AppComponent {
 	public openQuickActions():void{
 		this.popupsService.openModal(this.quickActionsBox);
 		this.doListingCreditCheck();
-		this.doMarketplaceCreditCheck();
+		//this.doMarketplaceCreditCheck();
 	}
 	
 	public quickActionGoPro():void{
@@ -418,11 +418,11 @@ export class AppComponent {
 		this.router.navigate(['recruiter-listings']);		
 	}
 		
-	public quickActionMarketplacePost():void{
-		this.quickActionsBox.nativeElement.close();
-		localStorage.setItem("quick-action-activated","on")
-		this.router.navigate(['recruiter-marketplace']);
-	}	
+	//public quickActionMarketplacePost():void{
+	//	this.quickActionsBox.nativeElement.close();
+	//	localStorage.setItem("quick-action-activated","on")
+	//	this.router.navigate(['recruiter-marketplace']);
+	//}	
 	
 	public passedListingCreditCheck:boolean = false;
 	
@@ -439,11 +439,11 @@ export class AppComponent {
 	public passedMarketplaceCreditCheck:boolean = false;
 
 
-	public doMarketplaceCreditCheck():void{
-		this.mpService.doCreditCheck().subscribe(passed => {
-			this.passedMarketplaceCreditCheck = passed;
-		});
-	}
+	//public doMarketplaceCreditCheck():void{
+	//	this.mpService.doCreditCheck().subscribe(passed => {
+	//		this.passedMarketplaceCreditCheck = passed;
+	//	});
+	//}
 
 	/**
 	* Used to not only maximize the chat window but also 

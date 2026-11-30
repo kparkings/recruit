@@ -20,7 +20,7 @@ import { ListingComponent } 				from './listing/listing.component';
 import { RecruiterSignupComponent } 		from './recruiter-signup/recruiter-signup.component';
 import { SuggestionsComponent } 			from './suggestions/suggestions.component';
 import { CookieService} 					from 'ngx-cookie-service';
-import { RecruiterMarketplaceComponent } 	from './recruiter-marketplace/recruiter-marketplace.component';
+//import { RecruiterMarketplaceComponent } 	from './recruiter-marketplace/recruiter-marketplace.component';
 import { FaqComponent } 					from './faq/faq.component';
 import { ContactComponent } 				from './contact/contact.component';
 
@@ -45,7 +45,7 @@ import {TranslateLoader, TranslateModule} 	from '@ngx-translate/core';
 import {TranslateHttpLoader} 				from '@ngx-translate/http-loader';
 import { MatIconModule } 					from "@angular/material/icon";
 import { CandidateServiceService } 			from './candidate-service.service';
-import { RecruiterMarketplaceService } 		from './recruiter-marketplace.service';
+//import { RecruiterMarketplaceService } 		from './recruiter-marketplace.service';
 import { ListingService } 					from './listing.service';
 import { PricingComponent } 				from './pricing/pricing.component';
 import { FeaturesComponent } 				from './features/features.component';
@@ -74,7 +74,7 @@ import { Observable } from 'rxjs';
     CandidateInfoBoxComponent,
     RecruiterSignupComponent,
     SuggestionsComponent,
-    RecruiterMarketplaceComponent,
+//    RecruiterMarketplaceComponent,
     FaqComponent,
     ContactComponent,
     EmailComponent,
@@ -121,7 +121,7 @@ import { Observable } from 'rxjs';
     //BrowserAnimationsModule,
 	NgChartsModule.forRoot()
   ],
-  providers: [provideHttpClient(), AuthGuardService, AuthService, CookieService, CandidateServiceService,RecruiterMarketplaceService,ListingService, 
+  providers: [provideHttpClient(), AuthGuardService, AuthService, CookieService, CandidateServiceService,ListingService, 
 	//TODO: [KP] THis replaces APP_INITIALIZED but then the geozone and countries don't initialize properly. Needs investigation
 	//provideAppInitializer(()=>{	
 	

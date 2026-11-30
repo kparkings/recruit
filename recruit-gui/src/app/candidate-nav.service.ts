@@ -135,9 +135,10 @@ export class CandidateNavService {
 			if(sessionStorage.getItem("candidate-nav-route-recruiter-edit")){
 				sessionStorage.removeItem("candidate-nav-route-recruiter-edit");
 				this.router.navigate(['suggestions']);	
-			} else {
-				this.router.navigate(['recruiter-marketplace']);	
-			}
+			} 
+			//else {
+			//	this.router.navigate(['recruiter-marketplace']);	
+			//}
 			
 		}
 		

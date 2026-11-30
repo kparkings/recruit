@@ -34,7 +34,7 @@ export class RecruiterListingsComponent implements OnInit {
 	@ViewChild('feedbackBox', { static: false }) 			private readonly feedbackBox:any;
 	@ViewChild('specUploadBox', { static: false }) 			private readonly specUploadBox:any;
 	@ViewChild('publicityBox', { static: false }) 			private readonly publicityBox:any;
-	@ViewChild('marketplaceBox', { static: false }) 		private readonly marketplaceBox:any;
+	//@ViewChild('marketplaceBox', { static: false }) 		private readonly marketplaceBox:any;
 	@ViewChild('campaignsBox', { static: true }) 			campaignsDialogBox!: ElementRef<HTMLDialogElement>;
 	
 	public isMobile:boolean 							= false;
@@ -302,7 +302,7 @@ export class RecruiterListingsComponent implements OnInit {
 		this.feedbackBox.nativeElement.close();
 		this.publicityBox.nativeElement.close();
 		this.specUploadBox.nativeElement.close();
-		this.marketplaceBox.nativeElement.close();
+		//this.marketplaceBox.nativeElement.close();
 		this.validationErrors = new Array<string>();
 		
 	}
@@ -574,7 +574,7 @@ export class RecruiterListingsComponent implements OnInit {
 								rate, 			
 								currency, 		
 								false).subscribe( data => {
-									this.showMPBox();
+									//this.showMPBox();
 									this.inProcessOfPublishing = false;
 								}, err => {
 									this.inProcessOfPublishing = false;
@@ -854,71 +854,71 @@ export class RecruiterListingsComponent implements OnInit {
 	/**
 	* Persists and Published the OfferedCandidate	
 	*/
-	public publishOpenPosition():void{
-		let title:string 				= this.newListingFormBean.get('title')?.value;
-		let description:string 			= this.newListingFormBean.get('description')?.value;
-		let type:string 				= this.newListingFormBean.get('type')?.value;
-		let country:string 				= this.newListingFormBean.get('country')?.value;	
-		let location:string 			= this.newListingFormBean.get('location')?.value;	
-		let rate:number 				= this.newListingFormBean.get('rate')?.value; 			
-		let currency:string 			= this.newListingFormBean.get('rateCurrency')?.value; 		
+	//public publishOpenPosition():void{
+	//	let title:string 				= this.newListingFormBean.get('title')?.value;
+	//	let description:string 			= this.newListingFormBean.get('description')?.value;
+	//	let type:string 				= this.newListingFormBean.get('type')?.value;
+	//	let country:string 				= this.newListingFormBean.get('country')?.value;	
+	//	let location:string 			= this.newListingFormBean.get('location')?.value;	
+	//	let rate:number 				= this.newListingFormBean.get('rate')?.value; 			
+	//	let currency:string 			= this.newListingFormBean.get('rateCurrency')?.value; 		
 		
-		let startDate:Date 				= this.mpFormBean.get('startDate')?.value;
-		let lastSubmissionDate:Date 	= this.mpFormBean.get('lastSubmissionDate')?.value;
-		let comments:string 			= this.mpFormBean.get('comments')?.value;
+	//	let startDate:Date 				= this.mpFormBean.get('startDate')?.value;
+	//	let lastSubmissionDate:Date 	= this.mpFormBean.get('lastSubmissionDate')?.value;
+	//	let comments:string 			= this.mpFormBean.get('comments')?.value;
 		
-		let languages:Array<string> = new Array<string>();
+	//	let languages:Array<string> = new Array<string>();
 				
-		this.languages.forEach(lang => {
-			if (this.newListingFormBean.get(lang)?.value === true) {
-				languages.push(lang);
-			}
-		});
+	//	this.languages.forEach(lang => {
+	//		if (this.newListingFormBean.get(lang)?.value === true) {
+	//			languages.push(lang);
+	//		}
+	//	});
 		
-		type = type == "" ? "BOTH" : type == "CONTRACT_ROLE" ? "CONTRACT" : type == "PERM_ROLE" ? "PERM" : "BOTH";
+	//	type = type == "" ? "BOTH" : type == "CONTRACT_ROLE" ? "CONTRACT" : type == "PERM_ROLE" ? "PERM" : "BOTH";
 		
-		this.validationErrors			= new Array<string>();
-		
-			this.marketplaceService.registerOpenPosition(
-				title,
-				country,
-				location,
-				type,
-				(currency == null ? "" : currency) + " " + (rate == null ? "" : rate) ,
-				startDate,
-				lastSubmissionDate,
-				description,
-				comments,
-				languages,
-				this.skills
-			).subscribe( data => {
-				this.reset();
-				this.fetchListings();
-				this.showList();
-				this.closeModal();
-			}, err => {
-		
-				if (err.status === 400) {
+	//	this.validationErrors			= new Array<string>();
+	//	
+	//		this.marketplaceService.registerOpenPosition(
+	//			title,
+	//			country,
+	//			location,
+	//			type,
+	//			(currency == null ? "" : currency) + " " + (rate == null ? "" : rate) ,
+	//			startDate,
+	//			lastSubmissionDate,
+	//			description,
+	//			comments,
+	//			languages,
+	//			this.skills
+	//		).subscribe( data => {
+	//			this.reset();
+	//			this.fetchListings();
+	//			this.showList();
+	//			this.closeModal();
+	//		}, err => {
+	//	
+	//			if (err.status === 400) {
+	//										
+	//				let failedFields:Array<any> = err.error;
+	//										
+	//				if (typeof err.error[Symbol.iterator] === 'function') {
+	//					failedFields.forEach(failedField => {
+	//						this.validationErrors.push(failedField.issue);
+	//				});
+	//					this.open('feedbackBox', "Failure",  false);
+	//				} else {
+	//					console.log("Failed to persist new Open Position " + JSON.stringify(err.error));
+	//				}
+	//			}
 											
-					let failedFields:Array<any> = err.error;
-											
-					if (typeof err.error[Symbol.iterator] === 'function') {
-						failedFields.forEach(failedField => {
-							this.validationErrors.push(failedField.issue);
-						});
-						this.open('feedbackBox', "Failure",  false);
-					} else {
-						console.log("Failed to persist new Open Position " + JSON.stringify(err.error));
-					}
-				}
-											
-			});
+	//		});
 	
-	}
+	//}
 	
-	public showMPBox():void{
-		this.marketplaceBox.nativeElement.showModal();
-	}
+	//public showMPBox():void{
+	//	this.marketplaceBox.nativeElement.showModal();
+	//}
 	
 	public declineMarketplace():void{
 		this.reset();
