@@ -1,9 +1,8 @@
 /* You can add global styles to this file, and also import other style files */
 @import 'https://fonts.googleapis.com/icon?family=Material+Icons';
-@import 'material-symbols';
 
 @media (min-width:701px)  {
-
+ 
 :root {
 
   --background:linear-gradient(90deg, #090909 0%, #222527 100%);
