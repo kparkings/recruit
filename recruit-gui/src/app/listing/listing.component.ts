@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild, HostListener } 	from '@angular/core';
+import { Component, ElementRef, OnInit, ViewChild, HostListener, ChangeDetectionStrategy } 	from '@angular/core';
 import { ListingService }											from '../listing.service';
 import { EmailService, EmailRequest }								from '../email.service';
 import { Listing}													from './listing';
@@ -25,6 +25,7 @@ import { ListingStatContactRequests }								from './../listing-stat-contact-req
     selector: 'app-listing',
     templateUrl: './listing.component.html',
     styleUrls: ['./listing.component.css','./listing.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ListingComponent implements OnInit {

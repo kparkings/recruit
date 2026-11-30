@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } 	from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy } 	from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } 							from '@angular/forms';
 import { InfoItemConfig } 													from 'src/app/candidate-info-box/info-item';
 import { CandidateProfile } 												from 'src/app/candidate-profile';
@@ -26,6 +26,7 @@ import { SelectionboxComponent} 											from '../../campaigns/selectionbox/se
   selector: 'app-candidate-profile',
   standalone: false,
   templateUrl: './candidate-profile.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./candidate-profile.component.css','./candidate-profile.component-mob.css']
 })
 export class CandidateProfileComponent {

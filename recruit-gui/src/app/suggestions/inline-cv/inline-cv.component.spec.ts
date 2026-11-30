@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { InlineCvComponent } from './inline-cv.component';
 import { TranslateModule} 					from '@ngx-translate/core';
-import { provideHttpClient } 				from '@angular/common/http';
+import { provideHttpClient, withXhr } 				from '@angular/common/http';
 import { provideHttpClientTesting } 		from '@angular/common/http/testing';
 import { EnumToHumanReadableValue }			from '../../recruiter-profile/enum-to-hr-pipe';
 describe('InlineCvComponent', () => {
@@ -13,7 +13,7 @@ describe('InlineCvComponent', () => {
     await TestBed.configureTestingModule({
 	  imports: [TranslateModule.forRoot()],
 	  declarations: [InlineCvComponent],
-      providers: [ provideHttpClient(), provideHttpClientTesting(), EnumToHumanReadableValue],
+      providers: [ provideHttpClient(withXhr()), provideHttpClientTesting(), EnumToHumanReadableValue],
     })
     .compileComponents();
     

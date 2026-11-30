@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { RecruiterListingsComponent } from './recruiter-listings.component';
 import { TranslateModule} 					from '@ngx-translate/core';
-import { provideHttpClient } 				from '@angular/common/http';
+import { provideHttpClient, withXhr } 				from '@angular/common/http';
 import { provideHttpClientTesting } 		from '@angular/common/http/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 
@@ -14,7 +14,7 @@ describe('RecruiterListingsComponent', () => {
     await TestBed.configureTestingModule({
 		imports: [TranslateModule.forRoot(),ReactiveFormsModule],
       	declarations: [ RecruiterListingsComponent ],
-		providers: [ provideHttpClient(), provideHttpClientTesting()],
+		providers: [ provideHttpClient(withXhr()), provideHttpClientTesting()],
     })
     .compileComponents();
   });

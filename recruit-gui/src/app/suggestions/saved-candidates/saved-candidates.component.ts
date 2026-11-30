@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } 								from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } 								from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } 								from '@angular/forms';
 import { Router } 																from '@angular/router';
 import { InfoItemConfig } 														from 'src/app/candidate-info-box/info-item';
@@ -17,6 +17,7 @@ import { SuggestionsComponent } 												from '../suggestions.component';
   selector: 'app-saved-candidates',
   standalone: false,
   templateUrl: './saved-candidates.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './saved-candidates.component.css'
 })
 export class SavedCandidatesComponent {

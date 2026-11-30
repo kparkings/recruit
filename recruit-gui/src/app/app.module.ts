@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule }	from '@angular/forms';
 import { AppRoutingModule }					from './app-routing.module';
 import { AppComponent }						from './app.component';
 import { NewCandidateComponent }			from './new-candidate/new-candidate.component';
-import { provideHttpClient, HttpClient }	from '@angular/common/http';
+import { provideHttpClient, HttpClient, withXhr }	from '@angular/common/http';
 import { LoginUserComponent }				from './login-user/login-user.component';
 import { AuthService }						from './auth.service';
 import { AuthGuardService }					from './auth-guard.service';
@@ -121,7 +121,7 @@ import { Observable } from 'rxjs';
     //BrowserAnimationsModule,
 	NgChartsModule.forRoot()
   ],
-  providers: [provideHttpClient(), AuthGuardService, AuthService, CookieService, CandidateServiceService,ListingService, 
+  providers: [provideHttpClient(withXhr()), AuthGuardService, AuthService, CookieService, CandidateServiceService,ListingService, 
 	//TODO: [KP] THis replaces APP_INITIALIZED but then the geozone and countries don't initialize properly. Needs investigation
 	//provideAppInitializer(()=>{	
 	

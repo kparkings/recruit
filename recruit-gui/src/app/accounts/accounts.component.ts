@@ -1,4 +1,4 @@
-import { Component, ViewChild, OnInit } 		from '@angular/core';
+import { Component, ViewChild, OnInit, ChangeDetectionStrategy } 		from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl }	from '@angular/forms';
 import { CandidateServiceService }				from '../candidate-service.service';
 import { Candidate }							from './candidate';
@@ -16,6 +16,7 @@ import { SuggestionsSearchRequest } 			from '../suggestions/suggestion-search-re
     selector: 'app-accounts',
     templateUrl: './accounts.component.html',
     styleUrls: ['./accounts.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AccountsComponent implements OnInit {

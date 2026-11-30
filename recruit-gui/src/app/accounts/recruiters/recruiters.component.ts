@@ -1,4 +1,4 @@
-import { Component } 									from '@angular/core';
+import { Component, ChangeDetectionStrategy } 									from '@angular/core';
 import { Router } 										from '@angular/router';
 import { RecruiterService } 							from 'src/app/recruiter.service';
 import { Recruiter } 									from '../recruiter';
@@ -8,6 +8,7 @@ import { LoginSummary } from 'src/app/login-summary';
   selector: 'app-recruiters',
   standalone: false,
   templateUrl: './recruiters.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './recruiters.component.css'
 })
 export class RecruitersComponent {

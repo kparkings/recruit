@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } 		from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } 		from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } 				from '@angular/platform-browser';
 import { Candidate } 									from '../candidate';
 
@@ -9,6 +9,7 @@ import { Candidate } 									from '../candidate';
   selector: 'app-inline-cv',
   standalone: false,
   templateUrl: './inline-cv.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './inline-cv.component.css'
 })
 export class InlineCvComponent {

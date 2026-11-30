@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, Output, EventEmitter } 	from '@angular/core';
+import { Component, ViewChild, ElementRef, Output, EventEmitter, ChangeDetectionStrategy } 	from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl }						from '@angular/forms';
 import { Router}													from '@angular/router';
 import { TranslateService } 										from '@ngx-translate/core';
@@ -25,6 +25,7 @@ import { SearchBarAPI }												from './searchbar-api';
   selector: 'app-searchbar',
   standalone: false,
   templateUrl: './searchbar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./searchbar.component.css','./searchbar.component-mob.css']
 })
 export class SearchbarComponent {

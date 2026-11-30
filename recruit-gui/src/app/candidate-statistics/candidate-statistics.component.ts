@@ -1,4 +1,4 @@
-import { Component } 										from '@angular/core';
+import { Component, ChangeDetectionStrategy } 										from '@angular/core';
 import { StatisticsService } 								from '../statistics.service';
 import { Chart } 											from 'chart.js';
 
@@ -6,6 +6,7 @@ import { Chart } 											from 'chart.js';
   selector: 'app-candidate-staistics',
   standalone: false,
   templateUrl: './candidate-statistics.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./candidate-statistics.component.css','./candidate-statistics.component-mob.css']
 })
 export class CandidateStatisticsComponent {

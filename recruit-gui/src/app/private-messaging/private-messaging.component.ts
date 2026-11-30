@@ -1,4 +1,4 @@
-import { Component } 																			from '@angular/core';
+import { Component, ChangeDetectionStrategy } 																			from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } 												from '@angular/forms';
 import { AppComponent } 																		from 'src/app/app.component';
 import { PrivateChatAPIOutbound, ChatMessageAPIOutbound, PrivateMessagingService } 				from '../private-messaging.service';
@@ -11,6 +11,7 @@ import { CurrentUserAuth }																		from '../current-user-auth';
   selector: 'app-private-messaging',
   styleUrls: ['./private-messaging.component.css','./private-messaging.component-mob.css'],
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './private-messaging.component.html',
   
 })

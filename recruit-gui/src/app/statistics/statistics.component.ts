@@ -1,4 +1,4 @@
-import { Component, OnInit } 								from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } 								from '@angular/core';
 import { StatisticsService } 								from '../statistics.service';
 import { NewCandidateSummaryItem } 							from '../new-candidate';
 import { NewCandidateStatItem } 							from '../new-candidate-stat';
@@ -15,6 +15,7 @@ import { SupportedCountry } 								from '../supported-candidate';
     selector: 'app-statistics',
     templateUrl: './statistics.component.html',
     styleUrls: ['./statistics.component.css','./statistics.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class StatisticsComponent implements OnInit {

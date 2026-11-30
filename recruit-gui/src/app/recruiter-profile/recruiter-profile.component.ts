@@ -1,4 +1,4 @@
-import { Component, ViewChild } 									from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } 									from '@angular/core';
 import { PhotoAPIOutbound, RecruiterProfile } 						from './recruiter-profile';
 import { RecruiterProfileService} 									from '../recruiter-profile.service';
 import { AddRecruiterProfileRequest }								from './add-recruiter-profile'
@@ -16,6 +16,7 @@ import { TranslateService } 										from '@ngx-translate/core';
     selector: 'app-recruiter-profile',
     templateUrl: './recruiter-profile.component.html',
     styleUrls: ['./recruiter-profile.component.css','./recruiter-profile.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RecruiterProfileComponent {

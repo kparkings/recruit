@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output } 							from '@angular/core';
+import { Component, EventEmitter, Output, ChangeDetectionStrategy } 							from '@angular/core';
 import { Subscription } 											from 'rxjs';
 import { debounceTime } 											from "rxjs/operators";
 import { UntypedFormGroup,UntypedFormControl } 						from '@angular/forms';
@@ -16,6 +16,7 @@ import { ActivatedRoute } 											from '@angular/router';
   selector: 'app-searchbarlisting',
   standalone: false,
   templateUrl: './searchbar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./searchbar.component.css','./searchbar.component-mob.css']
 })
 export class SearchbarComponentListing {

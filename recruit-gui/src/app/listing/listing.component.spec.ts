@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ListingComponent } from './listing.component';
 import { TranslateModule} 					from '@ngx-translate/core';
-import { provideHttpClient } 				from '@angular/common/http';
+import { provideHttpClient, withXhr } 				from '@angular/common/http';
 import { provideHttpClientTesting } 		from '@angular/common/http/testing';
 import { ActivatedRoute, provideRouter, RouterModule } 								from '@angular/router';
 import { SearchbarComponentListing } from './searchbar/searchbar.component';
@@ -16,7 +16,7 @@ describe('ListingComponent', () => {
     await TestBed.configureTestingModule({
 		imports: [TranslateModule.forRoot() ],
       	declarations: [ ListingComponent, SearchbarComponentListing ],
-	   providers: [ provideHttpClient(), provideHttpClientTesting(), provideRouter([
+	   providers: [ provideHttpClient(withXhr()), provideHttpClientTesting(), provideRouter([
 		          { path: 'listing', component: ListingComponent }
 		        ])],
     })

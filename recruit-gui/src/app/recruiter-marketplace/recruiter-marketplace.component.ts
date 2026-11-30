@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } 				from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } 				from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl }			from '@angular/forms';
 import { NgbModal}										from '@ng-bootstrap/ng-bootstrap';
 import { RecruiterMarketplaceService }					from '../recruiter-marketplace.service';
@@ -26,6 +26,7 @@ import { ListingService }								from '../listing.service';
     selector: 'app-recruiter-marketplace',
     templateUrl: './recruiter-marketplace.component.html',
     styleUrls: ['./recruiter-marketplace.component.css','./recruiter-marketplace.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RecruiterMarketplaceComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild }					from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy }					from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl }			from '@angular/forms';
 import { CandidateServiceService }						from '../candidate-service.service';
 import { CurriculumService }							from '../curriculum.service';
@@ -22,6 +22,7 @@ import { Industry } 									from '../industry';
     selector: 'app-new-candidate',
     templateUrl: './new-candidate.component.html',
     styleUrls: ['./new-candidate.component.css','./new-candidate.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class NewCandidateComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } 							from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } 							from '@angular/core';
 import { RecruiterListingStatistics } 					from '../recruiter-listing-statistics';
 import { StatisticsService } 							from '../statistics.service';
 import { ChartData}										from './chart-data';
@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
     selector: 'app-recruiter-stats',
     templateUrl: './recruiter-stats.component.html',
     styleUrls: ['./recruiter-stats.component.css','./recruiter-stats.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RecruiterStatsComponent implements OnInit{

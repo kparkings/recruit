@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { CandidateServiceService } from './candidate-service.service';
 import { TranslateModule} 					from '@ngx-translate/core';
-import { provideHttpClient } 				from '@angular/common/http';
+import { provideHttpClient, withXhr } 				from '@angular/common/http';
 import { provideHttpClientTesting } 		from '@angular/common/http/testing';
 
 describe('CandidateServiceService', () => {
@@ -11,7 +11,7 @@ describe('CandidateServiceService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
 		imports: [TranslateModule.forRoot()],
-		providers: [ provideHttpClient(), provideHttpClientTesting(), ],
+		providers: [ provideHttpClient(withXhr()), provideHttpClientTesting(), ],
 	});
     service = TestBed.inject(CandidateServiceService);
   });

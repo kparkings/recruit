@@ -1,4 +1,4 @@
-import { Component, OnInit } 					from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } 					from '@angular/core';
 import { StatisticsService } 					from '../statistics.service';
 import { CandidateServiceService } 				from '../candidate-service.service';
 import { CandidateTotals } 						from '../candidate-totals';
@@ -8,6 +8,7 @@ import { Chart } 								from 'chart.js';
     selector: 'app-home',
     templateUrl: './home.component.html',
     styleUrls: ['./home.component.css','./home.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class HomeComponent implements OnInit {

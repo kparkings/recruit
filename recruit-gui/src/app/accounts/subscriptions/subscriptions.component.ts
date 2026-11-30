@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } 	from '@angular/core';
+import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } 	from '@angular/core';
 import { Router } 								from '@angular/router';
 import { RecruiterService } 					from 'src/app/recruiter.service';
 import { SubscriptionAction } 					from '../subscription-action';
@@ -14,6 +14,7 @@ import { TranslateService } 					from '@ngx-translate/core';
   selector: 'app-subscriptions',
   standalone: false,
   templateUrl: './subscriptions.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './subscriptions.component.css'
 })
 export class SubscriptionsComponent {

@@ -1,4 +1,4 @@
-import { Component, OnInit } 					from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } 					from '@angular/core';
 import { Router}								from '@angular/router';
 import { RecruiterService }						from '../recruiter.service';
 import { Recruiter }							from './recruiter';
@@ -17,6 +17,7 @@ import { INVOICE_TYPE } from './subscription-api-inbound';
     selector: 'app-recruiter-account',
     templateUrl: './recruiter-account.component.html',
     styleUrls: ['./recruiter-account.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RecruiterAccountComponent implements OnInit {

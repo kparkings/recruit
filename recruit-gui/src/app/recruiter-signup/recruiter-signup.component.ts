@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } 				from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } 				from '@angular/core';
 import { NgbModal, NgbModalOptions}						from '@ng-bootstrap/ng-bootstrap';
 import { UntypedFormGroup, UntypedFormControl }			from '@angular/forms';
 import { RecruiterService }								from '../recruiter.service';
@@ -11,6 +11,7 @@ import { TranslateService } 							from '@ngx-translate/core';
     selector: 'app-recruiter-signup',
     templateUrl: './recruiter-signup.component.html',
     styleUrls: ['./recruiter-signup.component.css','./recruiter-signup.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class RecruiterSignupComponent implements OnInit {

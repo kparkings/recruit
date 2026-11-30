@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SavedCandidatesComponent } from './saved-candidates.component';
 import { TranslateModule } from '@ngx-translate/core';
-import { provideHttpClient } 				from '@angular/common/http';
+import { provideHttpClient, withXhr } 				from '@angular/common/http';
 import { provideHttpClientTesting } 		from '@angular/common/http/testing';
 import { SuggestionsComponent} 				from '../suggestions.component';
 import { AppComponent} 						from '../../app.component';
@@ -15,7 +15,7 @@ describe('SavedCandidatesComponent', () => {
     await TestBed.configureTestingModule({
 		imports: [TranslateModule.forRoot()],
 		declarations: [SavedCandidatesComponent],
-		providers: [ provideHttpClient(), provideHttpClientTesting(), SuggestionsComponent, AppComponent],
+		providers: [ provideHttpClient(withXhr()), provideHttpClientTesting(), SuggestionsComponent, AppComponent],
     })
     .compileComponents();
     

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AccountsComponent } from './accounts.component';
 import { TranslateModule} 					from '@ngx-translate/core';
-import { provideHttpClient } 				from '@angular/common/http';
+import { provideHttpClient, withXhr } 				from '@angular/common/http';
 import { provideHttpClientTesting } 		from '@angular/common/http/testing';
 import { AppComponent} 						from '../app.component';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -17,7 +17,7 @@ describe('AccountsComponent', () => {
     await TestBed.configureTestingModule({
 		imports: [TranslateModule.forRoot(),ReactiveFormsModule],
       	declarations: [ AccountsComponent ],
-	  	providers: [ provideHttpClient(), provideHttpClientTesting(), AppComponent, RecruitersComponent],
+	  	providers: [ provideHttpClient(withXhr()), provideHttpClientTesting(), AppComponent, RecruitersComponent],
 		schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
     })
     .compileComponents();

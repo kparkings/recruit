@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild, HostListener } 				from '@angular/core';
+import { Component, ElementRef, ViewChild, HostListener, ChangeDetectionStrategy } 				from '@angular/core';
 import { PublicMessagingService}										from '../public-messaging.service';
 import { UntypedFormGroup, UntypedFormControl }							from '@angular/forms';
 import { PublicChat, ChatParticipant, PublicChatNotification}			from './public-chat';
@@ -10,6 +10,7 @@ import { Photo } from '../private-messaging.service';
   selector: 'app-newsfeed',
   standalone: false,
   templateUrl: './newsfeed.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './newsfeed.component.css'
 })
 export class NewsfeedComponent {

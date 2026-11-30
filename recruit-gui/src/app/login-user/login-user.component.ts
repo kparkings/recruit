@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild }							from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy }							from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl }					from '@angular/forms';
 import { AuthService }                                          from '../auth.service';
 import { RecruiterService }                                     from '../recruiter.service';
@@ -13,6 +13,7 @@ import { AppComponent} 											from '../app.component';
     selector: 'app-login-user',
     templateUrl: './login-user.component.html',
     styleUrls: ['./login-user.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 /**

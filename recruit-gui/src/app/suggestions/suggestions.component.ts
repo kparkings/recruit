@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } 	from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, ChangeDetectionStrategy } 	from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl }										from '@angular/forms';
 import { TranslateService } 														from '@ngx-translate/core';
 import { NgbModal }																	from '@ng-bootstrap/ng-bootstrap';
@@ -34,6 +34,7 @@ import { ViewportScroller } 														from '@angular/common';
   selector: 'app-suggestions',
   standalone: false,
   templateUrl: './suggestions.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./suggestions.component.css','./suggestions.component.two.css','./suggestions.component-mob.css']
 })
 export class SuggestionsComponent implements OnInit {

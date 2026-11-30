@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, Input }																				from '@angular/core';
+import { Component, ViewChild, ElementRef, Input, ChangeDetectionStrategy }																				from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } 																						from '@angular/platform-browser';
 import { SelectionboxComponent} 																								from '../campaigns/selectionbox/selectionbox.component'
 import { CampaingsService, Campaign, Role, Participation, Candidate, Note, Document, CampaignEmail, CampaignEmailAttachment}	from 'src/app/campaings.service';
@@ -12,6 +12,7 @@ import { SupportedCountry } 																									from '../supported-candidat
   selector: 'app-campaigns',
   templateUrl: './campaigns.component.html',
   styleUrl: './campaigns.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone:false
 })
 export class CampaignsComponent {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, Input } 							from '@angular/core';
+import { Component, EventEmitter, Output, Input, ChangeDetectionStrategy } 							from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl }								from '@angular/forms';
 import { CampaingsService, Campaign, Role, CampaignOverview}				from 'src/app/campaings.service';
 import { CurriculumService } 												from 'src/app/curriculum.service';
@@ -7,6 +7,7 @@ import { CurriculumService } 												from 'src/app/curriculum.service';
   selector: 'app-selectionbox',
   standalone: false,
   templateUrl: './selectionbox.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './selectionbox.component.css'
 })
 export class SelectionboxComponent {

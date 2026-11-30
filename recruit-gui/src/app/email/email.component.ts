@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } 	from '@angular/core';
+import { Component, ElementRef, ViewChild, ChangeDetectionStrategy } 	from '@angular/core';
 import { EmailService} 							from '../email.service';
 import { Email} 								from './email';
 import { EmailAttachment} 						from './email-attachment';
@@ -14,6 +14,7 @@ import { Observable, Observer }                 from 'rxjs';
     selector: 'app-email',
     templateUrl: './email.component.html',
     styleUrls: ['./email.component.css','./email.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class EmailComponent {

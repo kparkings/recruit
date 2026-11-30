@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } 				from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } 				from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl }			from '@angular/forms';
 import { CurriculumService }							from '../curriculum.service';
 import { CandidateServiceService }						from '../candidate-service.service';
@@ -14,6 +14,7 @@ import { TranslateService } from '@ngx-translate/core';
     selector: 'app-create-candidate',
     templateUrl: './create-candidate.component.html',
     styleUrls: ['./create-candidate.component.css','./create-candidate.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class CreateCandidateComponent implements OnInit {

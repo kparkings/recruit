@@ -702,7 +702,7 @@
       <div class="modal-body">
         <table style="width:100%;" class="campaign-email-table">
           <tr>
-            <th>Date:</th><td>{{currentEmail?.created | date: 'dd / MM / yyyy'}}</td>
+            <th>Date:</th><td>{{$safeNavigationMigration(currentEmail?.created) | date: 'dd / MM / yyyy'}}</td>
           </tr>
           <tr>
             <th>Email:</th><td>{{currentEmail?.senderEmail}}</td>

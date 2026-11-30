@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
 import { TranslateModule} 					from '@ngx-translate/core';
-import { provideHttpClient } 				from '@angular/common/http';
+import { provideHttpClient, withXhr } 				from '@angular/common/http';
 import { provideHttpClientTesting } 		from '@angular/common/http/testing';
 
 describe('AppComponent', () => {
@@ -12,7 +12,7 @@ describe('AppComponent', () => {
 		TranslateModule.forRoot(),
         RouterTestingModule
       ],
-	  providers: [ provideHttpClient(), provideHttpClientTesting()],
+	  providers: [ provideHttpClient(withXhr()), provideHttpClientTesting()],
       declarations: [
         AppComponent
       ],

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } 	from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } 	from '@angular/core';
 import { InfoItemConfig } 							from './info-item';
 import { AppComponent } 							from 'src/app/app.component';
 import { PrivateMessagingService } 					from '../private-messaging.service';
@@ -7,6 +7,7 @@ import { PrivateMessagingService } 					from '../private-messaging.service';
   selector: 'app-candidate-info-box',
   standalone: false,
   templateUrl: './candidate-info-box.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./candidate-info-box.component.css','./candidate-info-box.component-mob.css']
 })
 export class CandidateInfoBoxComponent {

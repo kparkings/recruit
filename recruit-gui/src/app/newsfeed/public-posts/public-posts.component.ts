@@ -1,4 +1,4 @@
-import { Component, Input, Output, ViewChild, ElementRef, EventEmitter } from '@angular/core';
+import { Component, Input, Output, ViewChild, ElementRef, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormGroup, UntypedFormControl }							from '@angular/forms';
 import { PublicChat, ChatParticipant}									from '../public-chat';
 
@@ -11,6 +11,7 @@ import { ViewportScroller } 										from '@angular/common';
   selector: 'app-public-posts',
   standalone: false,
   templateUrl: './public-posts.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./public-posts.component.css', './public-posts.component-mob.css']
 })
 export class PublicPostsComponent {

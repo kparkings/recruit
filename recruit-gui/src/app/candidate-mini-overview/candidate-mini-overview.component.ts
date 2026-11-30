@@ -1,4 +1,4 @@
-import { Component, Input } 								from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } 								from '@angular/core';
 import { InfoItemConfig } 							from 'src/app/candidate-info-box/info-item';
 import { CandidateProfile } 						from 'src/app/candidate-profile';
 import { CandidateServiceService}					from '../candidate-service.service';
@@ -11,6 +11,7 @@ import { TranslateService} 							from "@ngx-translate/core";
   selector: 'app-candidate-mini-overview',
   standalone:false,
   templateUrl: './candidate-mini-overview.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./candidate-mini-overview.component.css','./candidate-mini-overview.component-mob.css']
 })
 export class CandidateMiniOverviewComponent {

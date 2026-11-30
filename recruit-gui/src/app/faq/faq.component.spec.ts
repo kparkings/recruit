@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FaqComponent } from './faq.component';
 import { TranslateModule} 					from '@ngx-translate/core';
-import { provideHttpClient } 				from '@angular/common/http';
+import { provideHttpClient, withXhr } 				from '@angular/common/http';
 import { provideHttpClientTesting } 		from '@angular/common/http/testing';
 
 describe('FaqComponent', () => {
@@ -13,7 +13,7 @@ describe('FaqComponent', () => {
     await TestBed.configureTestingModule({
 		imports: [TranslateModule.forRoot()],
       declarations: [ FaqComponent ],
-	  providers: [ provideHttpClient(), provideHttpClientTesting(), ],
+	  providers: [ provideHttpClient(withXhr()), provideHttpClientTesting(), ],
     })
     .compileComponents();
 

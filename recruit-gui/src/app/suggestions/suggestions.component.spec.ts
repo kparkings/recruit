@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SuggestionsComponent } from './suggestions.component';
 import { TranslateModule} 					from '@ngx-translate/core';
-import { provideHttpClient } 				from '@angular/common/http';
+import { provideHttpClient, withXhr } 				from '@angular/common/http';
 import { provideHttpClientTesting } 		from '@angular/common/http/testing';
 import { AppComponent } from '../app.component';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -16,7 +16,7 @@ describe('SuggestionsComponent', () => {
     await TestBed.configureTestingModule({
 		imports: [TranslateModule.forRoot(),ReactiveFormsModule],
       declarations: [ SuggestionsComponent ],
-	  providers: [ provideHttpClient(), provideHttpClientTesting(), AppComponent],
+	  providers: [ provideHttpClient(withXhr()), provideHttpClientTesting(), AppComponent],
 	  schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
     })
     .compileComponents();

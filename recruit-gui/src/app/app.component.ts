@@ -1,4 +1,4 @@
-import { Component, ViewChild, Input }		from '@angular/core';
+import { Component, ViewChild, Input, ChangeDetectionStrategy }		from '@angular/core';
 import { Router}							from '@angular/router';
 import { CookieService } 					from 'ngx-cookie-service';
 import { NgbModal}							from '@ng-bootstrap/ng-bootstrap'
@@ -21,6 +21,7 @@ import { PublicMessagingService }			from './public-messaging.service';
     selector: 'app-root',
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css','./app.component-mob.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 }) 
 export class AppComponent {

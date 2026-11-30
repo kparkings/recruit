@@ -1,4 +1,4 @@
-import { Component } 							from '@angular/core';
+import { Component, ChangeDetectionStrategy } 							from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { CandidateServiceService } 				from 'src/app/candidate-service.service';
 import { City } 								from './../../city';
@@ -10,6 +10,7 @@ import { City } 								from './../../city';
   selector: 'app-cities',
   standalone: false,
   templateUrl: './cities.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './cities.component.css'
 })
 export class CitiesComponent {
