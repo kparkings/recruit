@@ -18,12 +18,15 @@
       "prefix": "app",
       "architect": {
 		"build": {
-		          "builder": "@angular-devkit/build-angular:browser",
+		          "builder": "@angular-devkit/build-angular:application",
 		          "options": {
-		            "outputPath": "dist/recruit-ui",
-		            "index": "src/index.html",
-		            "main": "src/main.ts",
-		            "polyfills": "src/polyfills.ts",
+		            "outputPath": {
+                  "base": "dist/recruit-ui"
+                },
+                "index": "src/index.html",
+		            "polyfills": [
+                  "src/polyfills.ts"
+                ],
 		            "tsConfig": "tsconfig.app.json",
 		            "assets": [
 		              "src/favicon.ico",
@@ -41,13 +44,13 @@
 		            "scripts": [
 		              "node_modules/popper.js/dist/umd/popper.min.js",
 		              "node_modules/bootstrap/dist/js/bootstrap.min.js"
-		            ],
-		            "vendorChunk": true,
-		            "extractLicenses": false,
-		            "buildOptimizer": false,
+                ],
+                "outputHashing": "media",
+                "extractLicenses": false,
 		            "sourceMap": true,
 		            "optimization": false,
-		            "namedChunks": true
+                "namedChunks": true,
+                "browser": "src/main.ts"
 		          },
           "configurations": {
             "production": {
@@ -103,7 +106,6 @@
             "main": "src/test.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.spec.json",
-            "karmaConfig": "karma.conf.js",
             "assets": [
               "src/favicon.ico",
               "src/assets"
