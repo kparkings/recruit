@@ -31,7 +31,6 @@
     "jquery": "^3.6.0",
     "material-symbols": "^0.17.1",
     "ng2-charts": "^5.0.3",
-    "ngx-cookie-service": "^17.0.0",
     "popper.js": "^1.16.1",
     "rxjs": "~6.6.0",
     "tslib": "^2.0.0",
