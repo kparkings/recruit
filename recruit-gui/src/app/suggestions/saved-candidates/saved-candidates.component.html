@@ -6,11 +6,11 @@
     <br>
       <div style="margin-top:0px;">
         @for (savedCandidate of savedCandidates; track savedCandidate) {
-          <div class="suggestion-icon" >
+          <div class="suggestion-icon">
             <!--  Standard -->
             @if (!isNoLongerAvailableSC(savedCandidate)) {
               <div (click)="showSuggestedCandidateOverviewSavedCandidate(savedCandidate)">
-                <div class="saved-candidate-icon-header">
+                <div class="suggestion-icon-header">
                   C{{savedCandidate.candidate.candidateId}}
                 </div>
                 <div class="suggestion-icon-body">
@@ -24,10 +24,10 @@
               </div>
             }
             <!--  Unavailable -->
-            <div style="cursor:default">
+            <div style="cursor:default"  class="suggestion-icon-unavailable">
               @if (isNoLongerAvailableSC(savedCandidate)) {
                 <div style="cursor:default">
-                  <div class="saved-candidate-icon-header-disabled">
+                  <div class="suggestion-icon-header">
                     C{{savedCandidate.candidate.candidateId}}
                   </div>
                   <div class="suggestion-icon-body-disabled">
