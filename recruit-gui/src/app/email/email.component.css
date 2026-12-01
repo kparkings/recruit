@@ -4,6 +4,15 @@
 	margin-right:30px;
 }
 
+.page{
+	width:100%;
+}
+
+.page-body{
+	width:90%;
+	margin:auto;
+}
+
 .email-buttons{
 	margin-bottom:20px;
 	padding-bottom:20px;
@@ -18,45 +27,25 @@
 	cursor:pointer;
 }
 
-th{
-	border: 1px black solid;
-    background: #6c757d;
-    color: #ffffff;
-    font-size: x-small;
-    padding: 5px;
-    margin: 5px;
-    text-align: center;
-    padding-left: 5px;
-    padding-right: 5px;
-    min-width: 50px;
-}
-
-td{
-	border: 1px black solid;
-    font-size: x-small;
-    padding: 5px;
-    margin: 5px;
-    text-align: center;
-    padding-left: 5px;
-    padding-right: 5px;
-    min-width: 50px;
-    word-wrap: break-word;
-}
-
 tr:nth-child(odd){
-  background-color: #ffffff;
+  background-color: #090909;
 }
 
 tr:nth-child(even){
-  background-color: #e8e8e8;
+  background-color: #222527;
 }
 
 .tab-nav{
 	cursor:pointer;
 }
 
+.email{
+	margin-top:20px;
+	border:var(--boder-box);	
+}
+
 .email-header{
-	background:#6A5ACD;
+	background:var(--background-reversed);
 	padding-top:15px;
 	color:white;	
 	min-height:90px;
@@ -74,10 +63,12 @@ tr:nth-child(even){
 .attachment-title{
 	margin-right:50px;	
 }
+
 .email-body{
-	background:#e8e8e8;
 	padding:20px;
-	margin-bottom:20px;
+	margin-bottom:20px;	
+	background:var(--navbar-background);
+	min-height:350px;
 }
 
 .email-footer{
@@ -124,6 +115,7 @@ tr:nth-child(even){
 
 .email_viewed_true{
 	font-weight:normal;
+	opacity:.25;
 }
 
 .email_viewed_false{
