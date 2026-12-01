@@ -1,10 +1,10 @@
-import { Component, OnInit, ChangeDetectionStrategy } 							from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } 	from '@angular/core';
 import { RecruiterListingStatistics } 					from '../recruiter-listing-statistics';
 import { StatisticsService } 							from '../statistics.service';
 import { ChartData}										from './chart-data';
 import { Router}										from '@angular/router';
-import { Chart, ChartType } from 'chart.js';
-import { TranslateService } from '@ngx-translate/core';
+import { Chart, ChartType } 							from 'chart.js';
+import { TranslateService } 							from '@ngx-translate/core';
 
 @Component({
     selector: 'app-recruiter-stats',
@@ -18,8 +18,6 @@ export class RecruiterStatsComponent implements OnInit{
 	private recruiterId:string 									= "";
 	public  listingStatistics:RecruiterListingStatistics 		= new RecruiterListingStatistics();
 	public  listingViewsChart:ChartData 						= new ChartData(this.translate.instant('stat-post-views'));
-	public  availabilityChart:ChartData 						= new ChartData(this.translate.instant('stat-candidate-availability'));
-	public  jobboardChart:ChartData 							= new ChartData(this.translate.instant('stat-jobboard-views'));
 	public	selectedListing:string								= "all";
 	public	currentTab:string									= "general-stats";
 	public 	totalNumberActiveCandidates:number 					= 0;
@@ -29,11 +27,9 @@ export class RecruiterStatsComponent implements OnInit{
 
 	listingViewsWeekKeys:string[] 			= new Array<string>();
 	listingViewWeekValues:string[] 			= new Array<string>();
-	
 
 	/** Charts */
 	public chartColor:string = 'grey';
-	
 	
 	/**
 	* Constructor
@@ -73,7 +69,7 @@ export class RecruiterStatsComponent implements OnInit{
 			
 			this.availabilityChartData = [
 	           	{label: "Candidates available by function", data: functionStatCount, backgroundColor: this.chartColor},
-				{label: "Candidates unavailable by function", data: unavailableFunctionStatCount, backgroundColor:"purple"}
+				{label: "Candidates unavailable by function", data: unavailableFunctionStatCount, backgroundColor:"white"}
 	        	];
 			this.availabilityChartLabels = functionStatName; 
 			
@@ -91,7 +87,9 @@ export class RecruiterStatsComponent implements OnInit{
 			           	{
 			            label: this.translate.instant('stat-job-board-views'),
 			       	    data: this.listingViewWeekValues,
-			            backgroundColor: this.chartColor
+						backgroundColor: this.chartColor,
+						borderColor: 'red',
+						pointBorderColor: 'lightgrey'
 			          },
 			        	];
 					this.listingsChartLabels = this.listingViewsWeekKeys; 
@@ -164,11 +162,13 @@ export class RecruiterStatsComponent implements OnInit{
 			           	{
 			            label: this.translate.instant('stat-listing-views'),
 			       	    data: stats.map(s => ''+s.count),
-			            backgroundColor: this.chartColor
+						backgroundColor: this.chartColor,
+						borderColor: 'red',
+						pointBorderColor: 'lightgrey'
 			          },
 			        	];
 		
-		this.createTopChart(labels, values);
+		this.createTopChart(labels, values, 'line');
 		
 	}
 	
@@ -189,12 +189,12 @@ export class RecruiterStatsComponent implements OnInit{
 		}
 		
 		if(this.currentTab == 'general-stats'){
-			this.createTopChart(this.availabilityChartLabels, this.availabilityChartData);	
+			this.createTopChart(this.availabilityChartLabels, this.availabilityChartData, 'bar');	
 			this.createBottomChart(this.listingsChartLabels, this.listingsChartData);
 			
 		}else {
 			this.selectedListing = '';
-			this.createTopChart(this.availabilityChartLabels, this.availabilityChartData);	
+			this.createTopChart(this.availabilityChartLabels, this.availabilityChartData, 'line');	
 			if(this.topChart){
 				this.topChart.destroy();
 			}
@@ -207,7 +207,7 @@ export class RecruiterStatsComponent implements OnInit{
             label: "Sales",
             data: ['467','576', '572', '79', '92',
 								 '574', '573', '576'],
-            backgroundColor: 'blue'
+            backgroundColor: 'yellow'
           },
         	];
 	availabilityChartLabels = ['2022-05-10', '2022-05-11', '2022-05-12','2022-05-13','2022-05-14', '2022-05-15', '2022-05-16','2022-05-17', ];
@@ -217,7 +217,7 @@ export class RecruiterStatsComponent implements OnInit{
 	            label: "Sales",
 	            data: ['467','576', '572', '79', '92',
 									 '574', '573', '576'],
-	            backgroundColor: 'blue'
+	            backgroundColor: '', borderColor: 'rgba(54, 162, 235, 1)',pointBorderColor: 'red'
 	          },
 	        	];
 	listingsChartLabels = ['2022-05-10', '2022-05-11', '2022-05-12','2022-05-13','2022-05-14', '2022-05-15', '2022-05-16','2022-05-17', ];
@@ -227,20 +227,21 @@ export class RecruiterStatsComponent implements OnInit{
 	            label: "Sales",
 	            data: ['467','576', '572', '79', '92',
 									 '574', '573', '576'],
-	            backgroundColor: 'blue'
+	            backgroundColor: '', borderColor: 'rgba(54, 162, 235, 1)',pointBorderColor: 'red'
+				
 	          },
 	        	];
 	selectedListingsChartLabels = ['2022-05-10', '2022-05-11', '2022-05-12','2022-05-13','2022-05-14', '2022-05-15', '2022-05-16','2022-05-17', ];
 	
 	
-	createTopChart(leftChartLabels:string[], topChartData:any){
+	createTopChart(leftChartLabels:string[], topChartData:any, chartType:ChartType){
 		
   		if(this.topChart){
   			this.topChart.destroy();
   		}
   		
 	    this.topChart = new Chart("topChart", {
-	      type: 'bar', //this denotes tha type of chart
+	      type: chartType, //this denotes tha type of chart
 	
 	      data: {// values on X-Axis
 	        labels: leftChartLabels, 
@@ -266,7 +267,7 @@ export class RecruiterStatsComponent implements OnInit{
   		}
   		
 	    this.bottomChart = new Chart("bottomChart", {
-	      type: 'bar', //this denotes tha type of chart
+	      type: 'line', //this denotes tha type of chart
 	
 	      data: {// values on X-Axis
 	        labels: chartLabels, 
