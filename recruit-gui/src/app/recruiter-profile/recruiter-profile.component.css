@@ -1,6 +1,8 @@
-
+.page{
+	width:98%;
+	margin:auto;
+}
 .recruiter-profile-buttons{
-	border-bottom:1px solid grey;
 	margin-bottom:20px;
 	padding-bottom:20px;
 	min-height:75px;
@@ -11,13 +13,27 @@
 }
 
 table {
-	width:100%;	
+	width:98%;	
+	margin:auto;
 }
 
+.recruiter-profile-table{
+	width:100%;
+}
+
+.rec-prof-view{
+	width:98%;
+	margin-left:20px;
+}
+
+table tr th{
+	width:350px;	
+}
+/*
 table tr td{
 	padding-bottom:10px;	
 }
-
+*/
 input{
 	min-width:50%;
 }
@@ -30,15 +46,21 @@ textarea{
 	height:200px;
 }
 
+.right-body-pane{
+	min-width:62%;
+}
+
+/*
 table tr th{
-	width:200px;
+	width:350px;
 	padding-right:0px;
 	padding-bottom:10px;
 	vertical-align:top;
-}
+}*/
 
-#view-create-table{
-	padding-bottom:50px;
+.rec-prof-edit-tbl{
+	width:80%;
+	margin:auto;
 }
 
 .selected-items{	
@@ -82,8 +104,6 @@ table tr th{
 	margin-left:20px;
 	cursor:pointer;
 	margin-bottom:10px;
-	border-radius: 20px 20px 20px 20px;
-	background:#e8e8e8;
 }
 
 .overview{
@@ -123,6 +143,8 @@ table tr th{
 	margin-left:5px;
 	width:40px;
 	height:30px;
+	float:left;
+	margin-right:10px;
 }
 
 .flag-icon-we{
@@ -146,10 +168,9 @@ table tr th{
 	list-style-type:none;
 }
 .details-left-collections h5{
-	background:#e8e8e8;
+	color:var(--primary-color);
 	padding:2px;
 }
-
 
 .filter-close-box{
 	padding:10px;
@@ -177,6 +198,13 @@ textarea {
     padding-left: 20px;
     min-width: 72%;
     max-width: 72%;
+}
+
+.skill{
+	background:var(--skill-recruiter);
+	border:1px solid grey;
+	opacity:0.5;
+	cursor:default;
 }
 
 

@@ -13,8 +13,11 @@
           @if (!isOwnAccountExists() && currentView != 'view-create' && currentView != 'view-details') {
             <button class="btn btn-secondary arenella-btn"  	(click)="showViewCreate()">{{'arenella-recruiter-prof-btn-create' | translate}}</button>
           }
+          @if (currentView === 'view-create') {
+          	<button class="btn btn-secondary arenella-btn" (click)="saveProfile()">{{'arenella-recruiter-prof-btn-save' | translate}}</button>
+          }
           @if (currentView != 'view-main') {
-            <button class="btn btn-secondary arenella-btn"  																(click)="showViewMain()">{{'arenella-recruiter-prof-btn-back' | translate}}</button>
+            <button class="btn btn-secondary arenella-btn" (click)="showViewMain()">{{'arenella-recruiter-prof-btn-back' | translate}}</button>
           }
         </div>
       </div>
@@ -35,7 +38,7 @@
                 }
                 @if (!profile?.profilePhoto?.imageBytes) {
                   <div class="profile-photo-overview material-icons person ">
-                    <span style="font-size:100px;color:green;">person</span>
+                    <span style="font-size:100px;color:grey;">person</span>
                   </div>
                 }
                 <span class="profile-photo-name">
@@ -58,81 +61,79 @@
         }
 
         @if (currentView === 'view-details') {
-          <div>
+        <div  class="rec-prof-view">
+        
             <!-- Left Pane -->
             <app-candidate-info-box [config]="infoItemConfig" (openContactBoxEvent)="contactRecruiter()"></app-candidate-info-box>
             <div class="right-body-pane">
-              <div style="float:center">
-                <h1>{{selectedRecruiterProfile.recruiterFirstName | enumToHumanReadableValue}} {{selectedRecruiterProfile.recruiterSurname | enumToHumanReadableValue}}</h1>
-                <br>
-                  <pre style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;">{{selectedRecruiterProfile.introduction}}</pre>
-                </div>
-                <div>
-                  <div  class="details-left-collections">
-                    <h5>{{'arenella-recruiter-prof-recruits-in' | translate}}</h5>
-                    <ul>
-                      @for (country of selectedRecruiterProfile.recruitsIn; track country) {
-                        <li>
-                          <span class="flag-icon flag-icon-{{getCountryFlagClass(country)}} profile-country-flag"></span>
-                        </li>
-                      }
-                    </ul>
-                  </div>
-                  <div  class="details-left-collections">
-                    <h5>{{'arenella-recruiter-prof-laguages' | translate}}</h5>
-                    <ul>
-                      @for (language of selectedRecruiterProfile.languagesSpoken; track language) {
-                        <li>
-                          <!--  {{language | enumToHumanReadableValue}}-->
-                          {{getLang(language)}}
-                        </li>
-                      }
-                    </ul>
-                  </div>
-                  <div  class="details-left-collections">
-                    <h5>{{'arenella-recruiter-prof-sectors' | translate}}</h5>
-                    <ul>
-                      @for (sector of selectedRecruiterProfile.sectors; track sector) {
-                        <li>
-                          <!--  {{sector | enumToHumanReadableValue}}-->
-                          {{getSector(sector)}}
-                        </li>
-                      }
-                    </ul>
-                  </div>
-                  <div  class="details-left-collections">
-                    <h5>{{'arenella-recruiter-prof-markets' | translate}}</h5>
-                    <ul>
-                      @for (tech of selectedRecruiterProfile.coreTech; track tech) {
-                        <li>
-                          <!--  {{tech | enumToHumanReadableValue}}-->
-                          {{getTech(tech)}}
-                        </li>
-                      }
-                    </ul>
-                  </div>
-                  <div  class="details-left-collections">
-                    <h5>{{'arenella-recruiter-prof-contract-types' | translate}}</h5>
-                    <ul>
-                      @for (contractType of selectedRecruiterProfile.recruitsContractTypes; track contractType) {
-                        <li>
-                          <!-- {{contractType | enumToHumanReadableValue}}-->
-                          {{getContractType(contractType)}}
-                        </li>
-                      }
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div class="action-buttons" style="padding-bottom:50px;">
-              </div>
-            </div>
+				<div style="float:center">
+				
+                	<table class="table recruiter-profile-table">
+               			<tr>
+               				<th colspan="2">
+               					<h1>{{selectedRecruiterProfile.recruiterFirstName | enumToHumanReadableValue}} {{selectedRecruiterProfile.recruiterSurname | enumToHumanReadableValue}}</h1>
+               				</th>
+               			</tr>
+               			<tr>
+               				<th>{{'arenella-recruiter-prof-recruits-in' | translate}}</th>
+               				<td>
+               					@for (country of selectedRecruiterProfile.recruitsIn; track country) {
+                        			<span class="flag-icon flag-icon-{{getCountryFlagClass(country)}} profile-country-flag"></span>
+                        		}
+               				</td>
+               			</tr>
+              			<tr>
+               				<th>{{'arenella-recruiter-prof-laguages' | translate}}</th>
+               				<td>
+               					@for (language of selectedRecruiterProfile.languagesSpoken; track language) {
+                        			<span class="skill">{{getLang(language)}}</span>
+                        		}
+                   		 	</td>
+               			</tr>
+               			<tr>
+               				<th>{{'arenella-recruiter-prof-sectors' | translate}}</th>
+               				<td>
+               					@for (sector of selectedRecruiterProfile.sectors; track sector) {
+                        			<span class="skill">{{getSector(sector)}}</span>
+                      			}
+                   		 	</td>
+               			</tr>
+               			<tr>
+               				<th>{{'arenella-recruiter-prof-markets' | translate}}</th>
+               				<td>
+               					@for (tech of selectedRecruiterProfile.coreTech; track tech) {
+                        			 <span class="skill">{{getTech(tech)}}</span>
+                      			}
+                   				
+               				</td>
+               			</tr>
+               			<tr>
+               				<th>{{'arenella-recruiter-prof-contract-types' | translate}}</th>
+               				<td>
+               					@for (contractType of selectedRecruiterProfile.recruitsContractTypes; track contractType) {
+                          			<span class="skill">{{getContractType(contractType)}}</span>
+                        		}
+               				</td>
+               			</tr>
+               			<tr>
+               				<td colspan="2">
+               					<pre style="color:var(--primary-color);white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;">{{selectedRecruiterProfile.introduction}}</pre>
+               				</td>
+               			</tr>
+					</table>
+				</div>
+			</div>
+			<div style="clear:both"></div>
+		</div>
+               
+          
           }
 
           @if (currentView === 'view-create') {
             <div class="view-create-table">
               <form [formGroup]="newProfileFormBean">
-                <table class="rec-prof-edit-tbl">
+              
+                <table class="table rec-prof-edit-tbl">
                   <tr>
                     <th>{{'arenella-recruiter-prof-image' | translate}}</th>
                     <td>
@@ -283,12 +284,6 @@
                         </form>
                       </div>
                     }
-                    <div class="action-buttons" style="padding-bottom:50px;">
-                      @if (currentView === 'view-create') {
-                        <button class="btn btn-secondary arenella-btn" (click)="saveProfile()">{{'arenella-recruiter-prof-btn-save' | translate}}</button>
-                      }
-                    </div>
-
                   </div>
                 </div>
               </div>
