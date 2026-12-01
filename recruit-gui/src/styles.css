@@ -47,8 +47,9 @@
 		color:var(--primary-color);
 	}
 	
-	:is(.dropdown-item){
+	:is(.dropdown-item, .dropdown-item:focus){
 		color: var(--menu-items);
+		background:var(--navbar-background);
 	}
 	
 	:is(h1, h2, h3, h4, h5, h6, a){

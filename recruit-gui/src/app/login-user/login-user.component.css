@@ -69,7 +69,7 @@ input{
 }
 
 .new-subscription h2{
-	color: green;
+	color:var(--headers);
 	
 }
 

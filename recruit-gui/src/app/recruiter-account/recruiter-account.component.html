@@ -31,51 +31,51 @@
         </div>
         <div id="account-details-input">
           <form [formGroup]="accoundDetailsForm">
-            <table class="table center">
+            <table class="table center rec-account-table">
               <tr>
-                <td class="table-left-hdr" ><label>UserId</label></td>
-                <td class="table-cell">{{recruiter.userId}}</td>
+                <th><label>UserId</label></th>
+                <td>{{recruiter.userId}}</td>
               </tr>
               <tr>
-                <td class="table-left-hdr">{{'arenella-recruiter-account-firstname' | translate}}</td>
+                <th>{{'arenella-recruiter-account-firstname' | translate}}</th>
                 @if (!isInEditMode) {
-                  <td class="table-cell"><label>{{recruiter.firstName}}</label></td>
+                  <td><label>{{recruiter.firstName}}</label></td>
                 }
                 @if (isInEditMode) {
-                  <td class="table-cell">
+                  <td>
                     <input type="text" formControlName="firstName"/>
                   </td>
                 }
               </tr>
               <tr>
-                <td class="table-left-hdr">{{'arenella-recruiter-account-surname' | translate}}</td>
+                <th>{{'arenella-recruiter-account-surname' | translate}}</th>
                 @if (!isInEditMode) {
-                  <td class="table-cell"><label>{{recruiter.surname}}</label></td>
+                  <td><label>{{recruiter.surname}}</label></td>
                 }
                 @if (isInEditMode) {
-                  <td class="table-cell">
+                  <td>
                     <input type="text" formControlName="surname"/>
                   </td>
                 }
               </tr>
               <tr>
-                <td class="table-left-hdr">{{'arenella-recruiter-account-email' | translate}}</td>
+                <th>{{'arenella-recruiter-account-email' | translate}}</th>
                 @if (!isInEditMode) {
-                  <td class="table-cell"><label>{{recruiter.email}}</label></td>
+                  <td><label>{{recruiter.email}}</label></td>
                 }
                 @if (isInEditMode) {
-                  <td class="table-cell">
+                  <td>
                     <input type="text" formControlName="email"/>
                   </td>
                 }
               </tr>
               <tr>
-                <td class="table-left-hdr">{{'arenella-recruiter-account-lang' | translate}}</td>
+                <th class="table-left-hdr">{{'arenella-recruiter-account-lang' | translate}}</th>
                 @if (!isInEditMode) {
-                  <td class="table-cell"><label>{{getLang(recruiter.language)}}</label></td>
+                  <td><label>{{getLang(recruiter.language)}}</label></td>
                 }
                 @if (isInEditMode) {
-                  <td class="table-cell">
+                  <td>
                     <select  formControlName="language">
                       <option value="ENGLISH" >{{'arenella-recruiter-account-english' | translate}}</option>
                       <option value="DUTCH"	>{{'arenella-recruiter-account-dutch' | translate}}</option>
@@ -85,56 +85,56 @@
                 }
               </tr>
               <tr>
-                <td class="table-left-hdr">{{'arenella-recruiter-account-company-name' | translate}}</td>
+                <th>{{'arenella-recruiter-account-company-name' | translate}}</th>
                 @if (!isInEditMode) {
-                  <td class="table-cell"><label>{{recruiter.companyName}}</label></td>
+                  <td><label>{{recruiter.companyName}}</label></td>
                 }
                 @if (isInEditMode) {
-                  <td class="table-cell">
+                  <td>
                     <input type="text" formControlName="companyName"/>
                   </td>
                 }
               </tr>
               <tr>
-                <td class="table-left-hdr">{{'arenella-recruiter-account-details-company-address' | translate}}</td>
+                <th>{{'arenella-recruiter-account-details-company-address' | translate}}</th>
                 @if (!isInEditMode) {
-                  <td class="table-cell"><label>{{recruiter.companyAddress}}</label></td>
+                  <td><label>{{recruiter.companyAddress}}</label></td>
                 }
                 @if (isInEditMode) {
-                  <td class="table-cell">
+                  <td>
                     <textarea formControlName="companyAddress"></textarea>
                   </td>
                 }
               </tr>
               <tr>
-                <td class="table-left-hdr">{{'arenella-recruiter-account-details-company-country' | translate}}</td>
+                <th>{{'arenella-recruiter-account-details-company-country' | translate}}</th>
                 @if (!isInEditMode) {
-                  <td class="table-cell"><label>{{recruiter.companyCountry}}</label></td>
+                  <td><label>{{recruiter.companyCountry}}</label></td>
                 }
                 @if (isInEditMode) {
-                  <td class="table-cell">
+                  <td>
                     <input type="text" formControlName="companyCountry"/>
                   </td>
                 }
               </tr>
               <tr>
-                <td class="table-left-hdr">{{'arenella-recruiter-account-details-company-vat-num' | translate}}</td>
+                <th>{{'arenella-recruiter-account-details-company-vat-num' | translate}}</th>
                 @if (!isInEditMode) {
-                  <td class="table-cell"><label>{{recruiter.companyVatNumber}}</label></td>
+                  <td><label>{{recruiter.companyVatNumber}}</label></td>
                 }
                 @if (isInEditMode) {
-                  <td class="table-cell">
+                  <td>
                     <input type="text" formControlName="companyVatNumber"/>
                   </td>
                 }
               </tr>
               <tr>
-                <td class="table-left-hdr">{{'arenella-recruiter-account-details-company-reg-num' | translate}}</td>
+                <th>{{'arenella-recruiter-account-details-company-reg-num' | translate}}</th>
                 @if (!isInEditMode) {
-                  <td class="table-cell"><label>{{recruiter.companyRegistrationNumber}}</label></td>
+                  <td><label>{{recruiter.companyRegistrationNumber}}</label></td>
                 }
                 @if (isInEditMode) {
-                  <td class="table-cell">
+                  <td>
                     <input type="text" formControlName="companyRegistrationNumber"/>
                   </td>
                 }
@@ -159,7 +159,7 @@
                 </div>
               }
               @if (isCreditBasedSubscription) {
-                <div class="subs-opt-box {{subscriptionSelectionMobCss}}" style="background:grey;cursor:unset;border:none">
+                <div class="subs-opt-box {{subscriptionSelectionMobCss}}" style="opacity:0.25;cursor:default;">
                   <h3>{{'arenella-recruiter-account-details-sub-credit' | translate}}</h3>
                   <p>{{'arenella-recruiter-account-details-sub-credit-cost' | translate}}</p>
                 </div>
@@ -190,10 +190,10 @@
               <h3>{{'arenella-recruiter-account-detail-payment-invoice-type-header' | translate}}</h3>
               <p>{{'arenella-recruiter-account-detail-payment-invoice-type-message' | translate}}</p>
               <div>
-                <div class="subs-opt-box invoice-type-option" (click)="doShowBillingDetails()">
+                <div class="btn btn-secondary arenella-btn subs-opt-box" (click)="doShowBillingDetails()">
                   <b>{{'arenella-recruiter-account-detail-payment-invoice-type-business' | translate}}</b>
                 </div>
-                <div class="subs-opt-box invoice-type-option" (click)="doShowBillingDetailsPrivatePerson()">
+                <div class="btn btn-secondary arenella-btn subs-opt-box" (click)="doShowBillingDetailsPrivatePerson()">
                   <b>{{'arenella-recruiter-account-detail-payment-invoice-type-private-person' | translate}}</b>
                 </div>
               </div>
@@ -268,11 +268,11 @@
                   <ul>
                     <li>{{'arenella-recruiter-account-detail-trial-ended-credit-cv' | translate}}</li>
                     <li>{{'arenella-recruiter-account-detail-trial-ended-credit-jobs' | translate}}</li>
-                    <li>{{'arenella-recruiter-account-detail-trial-ended-credit-mp' | translate}}</li>
                     <li>{{'arenella-recruiter-account-detail-trial-ended-credit-period' | translate}}</li>
                     <li>{{'arenella-recruiter-account-detail-trial-ended-credit-lost' | translate}}</li>
+                    <li>{{'arenella-recruiter-account-detail-trial-ended-newsfeed' | translate}}</li>
                   </ul>
-                  <button class="btn btn-secondary" (click)="selectCreditBasedSubscription()">Select</button>
+                  <button class="btn btn-secondary arenella-btn" (click)="selectCreditBasedSubscription()">Select</button>
                 </div>
               </div>
               <div class="sub-opt-div {{mobCss}}">
@@ -282,9 +282,11 @@
                   <ul>
                     <li>{{'arenella-recruiter-account-detail-trial-ended-paid-dowloads' | translate}}</li>
                     <li>{{'arenella-recruiter-account-detail-trial-ended-paid-jobs' | translate}}</li>
-                    <li>{{'arenella-recruiter-account-detail-trial-ended-paid-mp' | translate}}</li>
+                    <li>{{'arenella-recruiter-account-detail-trial-ended-newsfeed' | translate}}</li>
+                    <li>{{'arenella-recruiter-account-detail-trial-ended-campaigns' | translate}}</li>
+                    <li>{{'arenella-recruiter-account-detail-trial-ended-im' | translate}}</li>
                   </ul>
-                  <button class="btn btn-secondary" (click)="showSubscriptionOptions()">{{'arenella-recruiter-account-detail-trial-ended-btn-select' | translate}}</button>
+                  <button class="btn btn-secondary arenella-btn" (click)="showSubscriptionOptions()">{{'arenella-recruiter-account-detail-trial-ended-btn-select' | translate}}</button>
                 </div>
               </div>
               <div class="spacer"></div>
@@ -302,20 +304,20 @@
             <table class="table">
               <thead>
                 <tr>
-                  <th class="bg-tab-hdr">{{'arenella-recruiter-account-detail-subs-id' | translate}}</th>
-                  <th class="bg-tab-hdr">{{'arenella-recruiter-account-detail-subs-type' | translate}}</th>
-                  <th class="bg-tab-hdr">{{'arenella-recruiter-account-detail-subs-created' | translate}}</th>
-                  <th class="bg-tab-hdr">{{'arenella-recruiter-account-detail-subs-active' | translate}}</th>
-                  <th class="bg-tab-hdr">{{'arenella-recruiter-account-detail-subs-status' | translate}}</th>
+                  <th>{{'arenella-recruiter-account-detail-subs-id' | translate}}</th>
+                  <th>{{'arenella-recruiter-account-detail-subs-type' | translate}}</th>
+                  <th>{{'arenella-recruiter-account-detail-subs-created' | translate}}</th>
+                  <th>{{'arenella-recruiter-account-detail-subs-active' | translate}}</th>
+                  <th>{{'arenella-recruiter-account-detail-subs-status' | translate}}</th>
                 </tr>
               </thead>
               @for (subscription of getOrderedRecruiterSubscriptions(); track subscription) {
                 <tr>
-                  <td class="subscription-tab-col">{{subscription.subscriptionId}}</td>
-                  <td class="subscription-tab-col">{{subscription.type | translate}}</td>
-                  <td class="subscription-tab-col">{{subscription.created | date:'yyyy-MM-dd'}}</td>
-                  <td class="subscription-tab-col">{{subscription.activatedDate | date:'yyyy-MM-dd'}}</td>
-                  <td class="subscription-tab-col">{{subscription.status}}</td>
+                  <td>{{subscription.subscriptionId}}</td>
+                  <td>{{subscription.type | translate}}</td>
+                  <td>{{subscription.created | date:'yyyy-MM-dd'}}</td>
+                  <td>{{subscription.activatedDate | date:'yyyy-MM-dd'}}</td>
+                  <td>{{subscription.status}}</td>
                 </tr>
               }
             </table>

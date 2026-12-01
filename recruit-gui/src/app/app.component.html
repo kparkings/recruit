@@ -203,11 +203,12 @@
         <a  class="dropdown-item" routerLink="/accounts">{{'arenella-app-menu-accounts' | translate}}</a>
       </li>
     }
-    @if (isAuthenticated() && !isAuthenticatedAsAdmin() && !isCandidate()) {
+    @if (isAuthenticated() && !isAuthenticatedAsAdmin() && !isCandidate() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
       <li class="li-arenella-nav {{menuItemMobileCss}}" (click)="refreschUnreadAlerts()">
         <a class="dropdown-item recruiter-account " routerLink="/recruiter-account">{{'arenella-app-menu-account' | translate}}</a>
       </li>
     }
+    
     @if (isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
       <li  class="li-arenella-nav li-arenella-nav-icon {{menuItemMobileCss}} non-mobile-only-element" (click)="refreschUnreadAlerts()">
         @if (emailService.unseenEmails > 0) {
@@ -222,7 +223,7 @@
         }
       </li>
     }
-    @if (isAuthenticated()) {
+    @if (isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
       <li  class="li-arenella-nav li-arenella-nav-icon {{menuItemMobileCss}} non-mobile-only-element" (click)="openChat()">
         <a class="dropdown-item dropdown-item-icon unread-chats-{{hasUnreadMessages()}}" title="Instant Messanger">
           <span class="chat-icon material-icons">chat</span>

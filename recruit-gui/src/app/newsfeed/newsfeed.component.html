@@ -6,7 +6,7 @@
 
   <div class="newsfeed-notification-panel{{showNotificationForMobile()}}" >
     <div class="header">
-      {{'NOTIFICATIONS' | translate }}
+      <span class="header-title">{{'NOTIFICATIONS' | translate }}</span>
       <span class="notification-mobile-close-btn mobile-only-element" (click)="hideNotificationsForMobile()">X</span>
       @if (usersOwnChatParticipant.disableNotificationEmails == true) {
         <span class="material-icons notification-type-icon email-notifications email-notifications-disabled" title="Email notifications are currently disabled" (click)="toggleReceiveNotificationEmails()">mail_outline</span>

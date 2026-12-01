@@ -1,12 +1,6 @@
 .table-left-hdr {
 	font-weight: bold;
-	background: #6c757d;
-	color:white;
 	max-width:150px;
-}
-
-.table-cell{
-	background:#E8E8E8;
 }
 
 .center {
@@ -14,6 +8,14 @@
   width: 95%;
   padding-left: 5%;
   padding-right: 5%;
+}
+
+.rec-account-table tr th{
+	width:350px;
+}
+
+.action-buttons{
+	margin-bottom:20px;
 }
 
 .container-div{
@@ -29,9 +31,6 @@
 }
 
 .bg-tab-hdr{
-	border:1px black solid;
-	background: #6c757d;
-    color: #ffffff;
     font-size: x-small;
     white-space:nowrap;
     padding:5px;
@@ -60,14 +59,6 @@
 	margin-left:5px;
 }
 
-.subscription-tab-col{
-    border:1px black solid;
-    background-color: #ffffff;
-    font-size: x-small;
-    text-align: center;
-    padding: 5px;
-}
-
 .subscriptions-options-div{
 	margin-top:50px;
 	margin-bottom:20px;
@@ -94,12 +85,17 @@
 	margin-top:0px;
 }
 
+#account-details-input{
+	width:80%;
+	margin:auto;
+}
+
 #account-details-input label{
 	width:100%;
 }
 
 #account-details-input input[type="text"]{
-	width:100%;
+	width:50%;
 }
 
 #account-details-input textarea{
@@ -180,6 +176,7 @@
 	height:20px;
 }
 
+
 .subs-opt-box{
 	width:45%;
 	border:2px solid grey;
@@ -188,12 +185,13 @@
 	float:left;
 	cursor:pointer;
 }
-
+/*
 .subs-opt-box:hover{
 	border:2px solid #6A5ACD;
 	background:lightgrey;
 	
 }
+*/
 
 .label{
 	font-weight:bold;
