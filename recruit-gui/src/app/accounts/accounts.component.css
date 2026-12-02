@@ -34,26 +34,26 @@ h3{
     font-size:12px;
     font-weight:bold;
 }
-
+/*
 .recruiter-firstgen{
 	color:brown;
-}
+}*/
 
 .recruiter-credit-based-subscription{
-	color:purple;
+	color:var(--primary-color);
 }
 
 .recruiter-active-subscription{
-	color:green;
+	color:white;
 }
-
+/*
 .recruiter-expired-subscription{
 	color:red;
-}
-
+}*/
+/*
 .recruiter-trial-subscription{
 	color:blue;
-}
+}*/
 
 .medicol{
 	word-break: break-word;
@@ -69,11 +69,11 @@ h3{
 }
 
 .available{
-	color:darkgreen;	
+	color:red;	
 }
 
 .unavailable{
-	color:red;	
+	color:lightgrey;	
 }
 
 .skillAccepted{

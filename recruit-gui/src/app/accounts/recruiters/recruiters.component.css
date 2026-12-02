@@ -34,28 +34,28 @@ h3{
     font-size:12px;
     font-weight:bold;
 }
-
+/*
 .recruiter-firstgen{
 	color:brown;
-}
+}*/
 
 .recruiter-credit-based-subscription{
-	color:purple;
+	color:lightgrey;
 	cursor:pointer;
 }
 
 .recruiter-active-subscription{
-	color:green;
+	color:red;
 	cursor:pointer;
 }
-
+/*
 .recruiter-expired-subscription{
 	color:red;
 }
 
 .recruiter-trial-subscription{
 	color:blue;
-}
+}*/
 
 .medicol{
 	word-break: break-word;
@@ -171,7 +171,7 @@ h3{
 }
 
 .subscriptionACTIVE:before{
-	color:yellow;
+	color:red;
 	content: '* ';
 	font-size:25px;
 	padding-left:10px;

@@ -22,8 +22,7 @@
 	cursor:pointer;
 	margin:20px;
 	float:left;
-	background:#e8e8e8;
-	border:darkgrey 2px solid;
+	border:var(--boder-box);
 }
 
 .account-subscription-panel h1{
@@ -47,7 +46,7 @@
 }
 
 .subscriptions-invoice-unpaid{
-	color:brown;
+	color:lightgrey;
 }
 
 
@@ -81,13 +80,12 @@
 .subscription-details table{
 	margin:0 auto;
 	width:80%;
-	border:green solid 1px;
+	border:var(--boder-box);
 }
 
 .subscription-details table th{
 	width:350px;
 	font-weight:bold;
-	background:grey;
 	padding:5px;
 }
 
