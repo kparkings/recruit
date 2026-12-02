@@ -17,9 +17,6 @@
           <span class="nav-link" (click)="switchTab('listings')">{{'arenella-stats-listings' | translate}}</span>
         </li>
         <li class="nav-item statsChartTab">
-          <span class="nav-link" (click)="switchTab('marketplace')">{{'arenella-stats-mp' | translate}}</span>
-        </li>
-        <li class="nav-item statsChartTab">
           <span class="nav-link" (click)="switchTab('availability')">{{'arenella-stats-availability' | translate}}</span>
         </li>
         <li class="nav-item statsChartTab">
@@ -47,8 +44,8 @@
           <!-- Logins -->
           <div>
             <h5><span class="statChartTotalHdr">{{'arenella-stats-logins-recruiters' | translate}}:</span> {{loginCountRecruiter}} <span class="statChartTotalHdr">{{'arenella-stats-logins-candidates' | translate}}:</span> {{loginCountCandidate}}</h5>
-            <button (click)="switchSearchStats('week')">{{'arenella-stats-logins-btn-this-week' | translate}}</button>
-            <button (click)="switchSearchStats('today')">{{'arenella-stats-logins-btn-today' | translate}}</button>
+            <button (click)="switchSearchStats('week')" class="btn btn-secondary arenella-btn">{{'arenella-stats-logins-btn-this-week' | translate}}</button>
+            <button (click)="switchSearchStats('today')" class="btn btn-secondary arenella-btn">{{'arenella-stats-logins-btn-today' | translate}}</button>
           </div>
           <div class="chart-wrapper-page">
             <div class="chart-wrapper">
@@ -126,14 +123,6 @@
           @if (showStatsViews) {
             <div>
               <h5>{{'arenella-stats-views' | translate}}</h5>
-            </div>
-          }
-          <!-- Marketplace -->
-          @if (showMarketplaceStats) {
-            <div class="chart-wrapper">
-              <h5>{{'arenella-stats-candidate-views' | translate}}: {{requestedCandidateViewsTotal}}</h5>
-              <button (click)="switchMarketplaceRequestedCandidatesChartData('week')">{{'arenella-stats-candidate-views-btn-week' | translate}}</button>
-              <button (click)="switchMarketplaceRequestedCandidatesChartData('day')">{{'arenella-stats-candidate-views-btn-today' | translate}}</button>
             </div>
           }
           <!-- Availability -->
@@ -234,7 +223,7 @@
                           <td class="sugg-srch-bdy geo-zone-filters">
                             <p class="toggle-filter-option" (click)="switchGeoZoneFilterView('')">{{'Hide' | translate}}..</p>
                             @for (geoZone of geoZones; track geoZone) {
-                              <div class="geo-code-filter geo-code-selected-{{includeResultsForGeoZone(geoZone)}}" (click)="toggleGeoZoneSelection(geoZone)">
+                              <div class="geo-code-selected-{{includeResultsForGeoZone(geoZone)}} selectable-option" (click)="toggleGeoZoneSelection(geoZone)">
                                 {{geoZone.geoZoneId | translate}}
                               </div>
                             }
@@ -271,7 +260,7 @@
             @if (showStatsAvailabilityByFunction) {
               <div class="chart-wrapper">
                 @for (functionType of candidateFunctions; track functionType) {
-                  <span class="function-selectable function-selected-{{isSelectedFunction(functionType)}}" (click)="setFunctionType(functionType)">{{functionType.id | translate}}</span>
+                  <span class="function-selected-{{isSelectedFunction(functionType)}} selectable-option" (click)="setFunctionType(functionType)">{{functionType.id | translate}}</span>
                 }
               </div>
             }

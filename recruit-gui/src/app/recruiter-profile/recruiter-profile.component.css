@@ -29,11 +29,7 @@ table {
 table tr th{
 	width:350px;	
 }
-/*
-table tr td{
-	padding-bottom:10px;	
-}
-*/
+
 input{
 	min-width:50%;
 }
@@ -49,14 +45,6 @@ textarea{
 .right-body-pane{
 	min-width:62%;
 }
-
-/*
-table tr th{
-	width:350px;
-	padding-right:0px;
-	padding-bottom:10px;
-	vertical-align:top;
-}*/
 
 .rec-prof-edit-tbl{
 	width:80%;

@@ -21,8 +21,8 @@ import { SupportedCountry } 								from '../supported-candidate';
 export class StatisticsComponent implements OnInit {
 
 	public chartColor:string = 'grey';
-	public chartColor2:string = 'purple';
-	public unavailableChartColor:string = 'purple';
+	public chartColor2:string = 'white';
+	public unavailableChartColor:string = 'white';
 	public totalNumberActiveCandidates:number 			= 0;
 	public candidatesByFunction:Map<string,number> 		= new Map<string,number>();
 	public currentTab:string 							= "downloads";
@@ -33,7 +33,7 @@ export class StatisticsComponent implements OnInit {
 	public showStatsAvailabilityByFunction				=false;
 	public showStatsListings:boolean					= false;
 	public showNewCandidates:boolean					= false;
-	public showMarketplaceStats:boolean					= false;
+	//public showMarketplaceStats:boolean					= false;
 	public showSearches:boolean							= false;
 	public recruiterDownloads:string[] 					= [];
 	public recruiterDownloadsDaily:string[] 			= [];
@@ -62,7 +62,7 @@ export class StatisticsComponent implements OnInit {
 	public candidateFunctions:Array<CandidateFunction> 	= new Array<CandidateFunction>();
 	public leftChart: any;
 	public rightChart: any;
-	public marketplaceChartLabels 						= [''];
+	//public marketplaceChartLabels 						= [''];
 	public listingsChartLabels 							= [''];
 	public availabilityChartLabels 						= [''];
 	public availabilityByFunctionChartLabels				= [''];
@@ -75,12 +75,12 @@ export class StatisticsComponent implements OnInit {
 	private listingViewsWeekKeys:string[] 						= new Array<string>();
 	private listingViewWeekValues:string[] 						= new Array<string>();
 	private listingContactRequestsWeekValues:string[]			= new Array<string>();
-	private marketplaceViewsKeys:string[] 						= new Array<string>();
-	private marketpalceViewsValues:string[] 					= new Array<string>();
-	private marketplaceViewsWeekKeys:string[] 					= new Array<string>();
-	private marketpalceViewsWeekValues:string[] 				= new Array<string>();
-	private marketplaceViewsDayKeys:string[] 					= new Array<string>();
-	private marketpalceViewsDayValues:string[] 					= new Array<string>();
+	//private marketplaceViewsKeys:string[] 						= new Array<string>();
+	//private marketpalceViewsValues:string[] 					= new Array<string>();
+	//private marketplaceViewsWeekKeys:string[] 					= new Array<string>();
+	//private marketpalceViewsWeekValues:string[] 				= new Array<string>();
+	//private marketplaceViewsDayKeys:string[] 					= new Array<string>();
+	//private marketpalceViewsDayValues:string[] 					= new Array<string>();
 	private yearKeys:string[] 									= new Array<string>();
 	private yearValues:string[] 								= new Array<string>();
 	private downloads:string[] 									= new Array<string>();
@@ -96,15 +96,15 @@ export class StatisticsComponent implements OnInit {
 	private loginsWeek:string[] 								= new Array<string>();
 	
 	public supportedCountries:Array<SupportedCountry>			= new Array<SupportedCountry>();
-	private marketplaceChartData 								= [{label: "",data: [''],backgroundColor: ''}];
-	private listingsChartData 									= [{label: "",data: [''],backgroundColor: ''}];
-	private availabilityChartData 								= [{label: "",data: [''],backgroundColor: ''}];
-	private availabilityByFunctionChartData 					= [{label: "",data: [''],backgroundColor: ''}];
-	private recruiterLoginsChartData 							= [{label: "",data: [''],backgroundColor: ''}];
-	private downloadsChartData 									= [{label: "",data: [''], backgroundColor: ''}];
-	private viewsChartData 										= [{label: "",data: [''], backgroundColor: ''}];
-	private contactRequestsChartData 							= [{label: "",data: [''], backgroundColor: ''}];
-	private recruiterDownloadsChartData 						= [{label: "", data: [''], backgroundColor: ''}];
+	//private marketplaceChartData 								= [{label: "",data: [''],backgroundColor: ''}];
+	private listingsChartData 									= [{label: "",data: [''],backgroundColor: '', borderColor: 'red',pointBorderColor: 'lightgrey'}];
+	private availabilityChartData 								= [{label: "",data: [''],backgroundColor: '', borderColor: 'red',pointBorderColor: 'lightgrey'}];
+	private availabilityByFunctionChartData 					= [{label: "",data: [''],backgroundColor: '', borderColor: 'red',pointBorderColor: 'lightgrey'}];
+	private recruiterLoginsChartData 							= [{label: "",data: [''],backgroundColor: '', borderColor: 'red',pointBorderColor: 'lightgrey'}];
+	private downloadsChartData 									= [{label: "",data: [''], backgroundColor: '', borderColor: 'red',pointBorderColor: 'lightgrey'}];
+	private viewsChartData 										= [{label: "",data: [''], backgroundColor: '', borderColor: 'red',pointBorderColor: 'lightgrey'}];
+	private contactRequestsChartData 							= [{label: "",data: [''], backgroundColor: '', borderColor: 'red',pointBorderColor: 'lightgrey'}];
+	private recruiterDownloadsChartData 						= [{label: "", data: [''], backgroundColor: '', borderColor: 'red',pointBorderColor: 'lightgrey'}];
 
 	public statChartDivMobile:string 							= '';
 	public isMobile:boolean 									= false;
@@ -118,10 +118,10 @@ export class StatisticsComponent implements OnInit {
 		return this.candidateFunctions.filter(f => f.id == type)[0].desc;
 	}
 	
-  	public marketPlaceEventsChartOptions = {
-    	responsive: true,
-		maintainAspectRatio:false
-  	};
+  	//public marketPlaceEventsChartOptions = {
+  //  	responsive: true,
+	//	maintainAspectRatio:false
+  	//};
 
   	/**
 	* Toggles between the chart 
@@ -134,8 +134,8 @@ export class StatisticsComponent implements OnInit {
 		  this.fetchReruiterSearchStats();
 	}
 
-  	public marketPlaceEventsChartLegend 					= true;
-  	public marketPlaceEventsChartPlugins 					= [];
+  	//public marketPlaceEventsChartLegend 					= true;
+  	//public marketPlaceEventsChartPlugins 					= [];
 	
 		
 	/**
@@ -146,7 +146,7 @@ export class StatisticsComponent implements OnInit {
 					private readonly router:Router) {
 
 		this.fetchStatus();
-		this.fetchMarketplaceStats();
+		//this.fetchMarketplaceStats();
 		
 		this.showNewCandidateStatsDiv 				= false;
 		this.showNewCandidatesDiv 					= false;
@@ -176,85 +176,85 @@ export class StatisticsComponent implements OnInit {
 	* Switches between the Daily and Weeklt for Requested Candidates
 	* @oaram: type - which data set to show 
 	*/
-	public switchMarketplaceRequestedCandidatesChartData(type:string):void{
+	//public switchMarketplaceRequestedCandidatesChartData(type:string):void{
 		
-		switch (type) {
-			case "day":{
-				this.marketplaceChartLabels = this.marketplaceViewsDayKeys;
-				this.marketpalceViewsValues = this.marketpalceViewsDayValues;
-				this.requestedCandidateViewsTotal 			= this.requestedCandidateViewsTotalDaily;
-				this.createLeftChart(this.marketplaceChartLabels, this.marketplaceChartData);
-				return;
-			}
-			case "week":{
-				this.marketplaceChartLabels = this.marketplaceViewsWeekKeys;
-				this.marketpalceViewsValues = this.marketpalceViewsWeekValues;
-				this.requestedCandidateViewsTotal 			= this.requestedCandidateViewsTotalWeekly;
-				this.createLeftChart(this.marketplaceChartLabels, this.marketplaceChartData);
-				return;
-			}
-				
-		}
-	}
+	//	switch (type) {
+	//		case "day":{
+	//			this.marketplaceChartLabels = this.marketplaceViewsDayKeys;
+	//			this.marketpalceViewsValues = this.marketpalceViewsDayValues;
+	//			this.requestedCandidateViewsTotal 			= this.requestedCandidateViewsTotalDaily;
+	//			this.createLeftChart(this.marketplaceChartLabels, this.marketplaceChartData);
+	//			return;
+	//		}
+	//		case "week":{
+	//			this.marketplaceChartLabels = this.marketplaceViewsWeekKeys;
+	//			this.marketpalceViewsValues = this.marketpalceViewsWeekValues;
+	//			this.requestedCandidateViewsTotal 			= this.requestedCandidateViewsTotalWeekly;
+	//			this.createLeftChart(this.marketplaceChartLabels, this.marketplaceChartData);
+	//			return;
+	//		}
+	//			
+	//	}
+	//}
 	
-	public fetchMarketplaceStats():void{
+	//public fetchMarketplaceStats():void{
 		
-		this.requestedCandidateViewsTotal						= 0;
-		this.requestedCandidateViewsTotalDaily					= 0;	
-		this.requestedCandidateViewsTotalWeekly					= 0;	
+	//	this.requestedCandidateViewsTotal						= 0;
+	//	this.requestedCandidateViewsTotalDaily					= 0;	
+	//	this.requestedCandidateViewsTotalWeekly					= 0;	
 	
-		this.statisticsService.getMarketPlaceRequestedCandidateViewStats().subscribe(mpStats => {
+	//	this.statisticsService.getMarketPlaceRequestedCandidateViewStats().subscribe(mpStats => {
 					
-			let viewsByRecruiterDaily:string[] 		= new Array<string>();
-			let viewsByRecruiterWeekly:string[] 	= new Array<string>();
-			let recruiterIdsDaily:string[] 			= new Array<string>();			
-			let recruiterIdsWeekly:string[]			= new Array<string>();
+	//		let viewsByRecruiterDaily:string[] 		= new Array<string>();
+	//		let viewsByRecruiterWeekly:string[] 	= new Array<string>();
+	//		let recruiterIdsDaily:string[] 			= new Array<string>();			
+	//		let recruiterIdsWeekly:string[]			= new Array<string>();
 			
-			mpStats.stats.forEach(recruiterStat => {
+	//		mpStats.stats.forEach(recruiterStat => {
 	
-				if (recruiterStat.viewsToday && recruiterStat.viewsToday > 0){
-					viewsByRecruiterDaily.push(''+recruiterStat.viewsToday);
-					recruiterIdsDaily.push(recruiterStat.recruiterId);
-				}
+	//			if (recruiterStat.viewsToday && recruiterStat.viewsToday > 0){
+	//				viewsByRecruiterDaily.push(''+recruiterStat.viewsToday);
+	//				recruiterIdsDaily.push(recruiterStat.recruiterId);
+	//			}
 				
-				if (recruiterStat.viewsThisWeek && recruiterStat.viewsThisWeek > 0){
-					viewsByRecruiterWeekly.push(''+recruiterStat.viewsThisWeek);
-					recruiterIdsWeekly.push(recruiterStat.recruiterId);
-				}
+	//			if (recruiterStat.viewsThisWeek && recruiterStat.viewsThisWeek > 0){
+	//				viewsByRecruiterWeekly.push(''+recruiterStat.viewsThisWeek);
+	//				recruiterIdsWeekly.push(recruiterStat.recruiterId);
+	//			}
 				
-				this.requestedCandidateViewsTotalDaily  = this.requestedCandidateViewsTotalDaily + recruiterStat.viewsToday;
-				this.requestedCandidateViewsTotalWeekly = this.requestedCandidateViewsTotalWeekly + recruiterStat.viewsThisWeek;
+	//			this.requestedCandidateViewsTotalDaily  = this.requestedCandidateViewsTotalDaily + recruiterStat.viewsToday;
+	//			this.requestedCandidateViewsTotalWeekly = this.requestedCandidateViewsTotalWeekly + recruiterStat.viewsThisWeek;
 				
-			});
+	//		});
 			
-			this.marketplaceViewsWeekKeys 		= recruiterIdsWeekly;
-			this.marketpalceViewsWeekValues 	= viewsByRecruiterWeekly;
-			this.marketplaceViewsDayKeys 		= recruiterIdsDaily;
-			this.marketpalceViewsDayValues 		= viewsByRecruiterDaily;
-			this.marketplaceViewsKeys			= this.marketplaceViewsDayKeys
-			this.marketpalceViewsValues 		= this.marketpalceViewsDayValues;
+	//		this.marketplaceViewsWeekKeys 		= recruiterIdsWeekly;
+	//		this.marketpalceViewsWeekValues 	= viewsByRecruiterWeekly;
+	//		this.marketplaceViewsDayKeys 		= recruiterIdsDaily;
+	//		this.marketpalceViewsDayValues 		= viewsByRecruiterDaily;
+	//		this.marketplaceViewsKeys			= this.marketplaceViewsDayKeys
+	//		this.marketpalceViewsValues 		= this.marketpalceViewsDayValues;
 				
-			this.marketplaceChartData = [{label: "Marketplace Views", data: this.marketpalceViewsValues, backgroundColor: this.chartColor}];
-			this.marketplaceChartLabels = this.marketplaceViewsKeys; 
-			this.requestedCandidateViewsTotal 	= this.requestedCandidateViewsTotalWeekly;
+	//		this.marketplaceChartData = [{label: "Marketplace Views", data: this.marketpalceViewsValues, backgroundColor: this.chartColor}];
+	//		this.marketplaceChartLabels = this.marketplaceViewsKeys; 
+	//		this.requestedCandidateViewsTotal 	= this.requestedCandidateViewsTotalWeekly;
 				
-		}, 
-		err => {
-			console.log("Error retrieving Marketplace stats" + JSON.stringify(err));			
-		});
+	//	}, 
+	//	err => {
+	//		console.log("Error retrieving Marketplace stats" + JSON.stringify(err));			
+	//	});
 		
-	}
+	//}
 	
 	public refreshData():void{
 		this.fetchStatus();
-		this.fetchMarketplaceStats();
+		//this.fetchMarketplaceStats();
 		this.switchTab('logins');
 	}
 
 	public switchUserStats(period:string):void{
 		
 		if(period === 'today') {
-			this.recruiterLoginsChartData = [{ data: this.loginsToday, label: 'Todays logins', backgroundColor: this.chartColor  }]; 
+			this.recruiterLoginsChartData = [{ data: this.loginsToday, label: 'Todays logins', backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}]; 
 	        this.recruiterLoginsChartLabels  = this.loginsUserIdsToday; 
 	        this.loginCountRecruiter = this.loginCountRecruiterToday;
 			this.loginCountCandidate = this.loginCountCandidateToday;
@@ -263,7 +263,7 @@ export class StatisticsComponent implements OnInit {
 		}
 		
 		if(period === 'week') {
-			this.recruiterLoginsChartData = [{ data: this.loginsWeek, label: 'Weeks logins' ,backgroundColor: this.chartColor  }]; 
+			this.recruiterLoginsChartData = [{ data: this.loginsWeek, label: 'Weeks logins' ,backgroundColor: this.chartColor , borderColor: 'red',pointBorderColor: 'lightgrey'}]; 
 	        this.recruiterLoginsChartLabels  = this.loginsUserIdsWeek; 	
 	        this.loginCountRecruiter = this.loginCountRecruiterWeek;
 			this.loginCountCandidate = this.loginCountCandidateWeek;
@@ -278,7 +278,7 @@ export class StatisticsComponent implements OnInit {
 		this.searchsSelectedUser = "";
 	
 		if (period === 'today') {
-			this.recruiterLoginsChartData = [{ data: this.loginsToday, label: 'Todays logins', backgroundColor: this.chartColor  }]; 
+			this.recruiterLoginsChartData = [{ data: this.loginsToday, label: 'Todays logins', backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}]; 
 	        this.recruiterLoginsChartLabels  = this.loginsUserIdsToday; 
 	        this.loginCountRecruiter = this.loginCountRecruiterToday;
 			this.loginCountCandidate = this.loginCountCandidateToday;
@@ -286,7 +286,7 @@ export class StatisticsComponent implements OnInit {
 		}
 		
 		if (period === 'week') {
-			this.recruiterLoginsChartData = [{ data: this.loginsWeek, label: 'Weeks logins' ,backgroundColor: this.chartColor  }]; 
+			this.recruiterLoginsChartData = [{ data: this.loginsWeek, label: 'Weeks logins' ,backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}]; 
 	        this.recruiterLoginsChartLabels  = this.loginsUserIdsWeek; 	
 	        this.loginCountRecruiter = this.loginCountRecruiterWeek;
 			this.loginCountCandidate = this.loginCountCandidateWeek;
@@ -314,8 +314,8 @@ export class StatisticsComponent implements OnInit {
 					this.listingContactRequestsWeekValues 	= listingData.contactRequestsPerWeek.map(aa => aa.count);
 					
 					this.listingsChartData = [
-						{label: "Views", data: this.listingViewWeekValues, backgroundColor: this.chartColor},
-						{label: "Contact Requests", data: this.listingContactRequestsWeekValues, backgroundColor: this.chartColor2}
+						{label: "Views", data: this.listingViewWeekValues, backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'},
+						{label: "Contact Requests", data: this.listingContactRequestsWeekValues, backgroundColor: this.chartColor2, borderColor: 'lightgrey',pointBorderColor: 'red'}
 					];
 					this.listingsChartLabels = this.listingViewsWeekKeys; 
 					
@@ -347,7 +347,7 @@ export class StatisticsComponent implements OnInit {
 			this.weekKeys 					= Array.from(statsObj.getWeekStatsKeysAsStrings());
 			this.weekValues 				= statsObj.getWeekStatsValues();
 			
-			this.recruiterLoginsChartData = [{label: "Todays Logins", data: this.loginsToday, backgroundColor: this.chartColor}];
+			this.recruiterLoginsChartData = [{label: "Todays Logins", data: this.loginsToday, backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}];
 			this.recruiterLoginsChartLabels = this.loginsUserIdsToday; 
 			
 			this.createLeftChart(this.recruiterLoginsChartLabels, this.recruiterLoginsChartData);
@@ -376,10 +376,10 @@ export class StatisticsComponent implements OnInit {
 			this.recruiterDownloadsDailyCols 		= Object.keys(stat.recruiterDownloadsDaily);
 			this.recruiterDownloadsWeeklyCols 		= Object.keys(stat.recruiterDownloadsWeekly);
 			
-			this.downloadsChartData = [{label: "Downloads", data: this.downloads, backgroundColor: this.chartColor}];
+			this.downloadsChartData = [{label: "Downloads", data: this.downloads, backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}];
 			this.downloadsChartLabels = this.downloadKeys;
 			
-			this.recruiterDownloadsChartData = [{label: "Todays Downloads", data: this.recruiterDownloadsDaily, backgroundColor: this.chartColor}];
+			this.recruiterDownloadsChartData = [{label: "Todays Downloads", data: this.recruiterDownloadsDaily, backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}];
 			this.recruiterDownloadsChartLabels = this.recruiterDownloadsDailyCols; 
 			
 			this.chartDownloadsTotal 				= this.recruiterDownloadsDaily.length;
@@ -405,7 +405,7 @@ export class StatisticsComponent implements OnInit {
 		
 			this.profileViewChartLabels 		= labels;
 			this.profileViews 			= data;
-			this.viewsChartData = [{label: "Candidate Profile Views", data: this.profileViews, backgroundColor: this.chartColor}];
+			this.viewsChartData = [{label: "Candidate Profile Views", data: this.profileViews, backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}];
 		});
 		//END
 
@@ -429,7 +429,7 @@ export class StatisticsComponent implements OnInit {
 						unavailablefunctionStatCount.push(functonStat.unavailableCandidates);
 					});
 					
-					this.availabilityChartData = [{label: "Candidates available by function", data: functionStatCount, backgroundColor: this.chartColor}, {label: "Candidates unavailable by function", data: unavailablefunctionStatCount, backgroundColor: this.unavailableChartColor}];
+					this.availabilityChartData = [{label: "Candidates available by function", data: functionStatCount, backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}, {label: "Candidates unavailable by function", data: unavailablefunctionStatCount, backgroundColor: this.unavailableChartColor, borderColor: 'rgba(54, 162, 235, 1)',pointBorderColor: 'red'}];
 					this.availabilityChartLabels = functionStatName; 
 					
 					if (this.currentTab == "availability") {
@@ -465,7 +465,7 @@ export class StatisticsComponent implements OnInit {
 						unavailableCountryStatCount.push(countryStat.unavailable);
 					});
 					
-					this.availabilityByFunctionChartData = [{label: "Candidates available by country", data: countryStatCount, backgroundColor: this.chartColor}, {label: "Candidates unavailable by country", data: unavailableCountryStatCount, backgroundColor: this.unavailableChartColor}];
+					this.availabilityByFunctionChartData = [{label: "Candidates available by country", data: countryStatCount, backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}, {label: "Candidates unavailable by country", data: unavailableCountryStatCount, backgroundColor: this.unavailableChartColor, borderColor: 'rgba(54, 162, 235, 1)',pointBorderColor: 'red'}];
 					this.availabilityByFunctionChartLabels = countryStatName; 
 				
 						if (this.currentTab == "availability-by-function") {
@@ -487,14 +487,14 @@ export class StatisticsComponent implements OnInit {
 		
 		switch (type) {
 			case "day":{
-				this.recruiterDownloadsChartData = [{ data: this.recruiterDownloadsDaily, label: 'Todays downloads' ,backgroundColor: this.chartColor   }];
+				this.recruiterDownloadsChartData = [{ data: this.recruiterDownloadsDaily, label: 'Todays downloads' ,backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}];
 				this.recruiterDownloadsChartLabels = this.recruiterDownloadsDailyCols;
 				this.chartDownloadsTotal = this.recruiterDownloadsDaily.length;
 				this.createLeftChart(this.recruiterDownloadsChartLabels, this.recruiterDownloadsChartData);
 				return;
 			}
 			case "week":{
-				this.recruiterDownloadsChartData = [{ data: this.recruiterDownloadsWeekly, label: 'This Weeks downloads' ,backgroundColor: this.chartColor   }];
+				this.recruiterDownloadsChartData = [{ data: this.recruiterDownloadsWeekly, label: 'This Weeks downloads' ,backgroundColor: this.chartColor, borderColor: 'red',pointBorderColor: 'lightgrey'}];
 				this.recruiterDownloadsChartLabels = this.recruiterDownloadsWeeklyCols;
 				this.chartDownloadsTotal = this.recruiterDownloadsWeekly.length;
 				this.createLeftChart(this.recruiterDownloadsChartLabels, this.recruiterDownloadsChartData);
@@ -518,7 +518,7 @@ export class StatisticsComponent implements OnInit {
 				this.showStatsAvailabilityByFunction=false;
 				this.showStatsListings=false;
 				this.showNewCandidates=false;
-				this.showMarketplaceStats=false;
+				//this.showMarketplaceStats=false;
 				this.showSearches=false;
 				this.createLeftChart(this.recruiterLoginsChartLabels, this.recruiterLoginsChartData);
 				if (this.rightChart){
@@ -534,7 +534,7 @@ export class StatisticsComponent implements OnInit {
 				this.showStatsAvailabilityByFunction=false;
 				this.showStatsListings=false;
 				this.showNewCandidates=false;
-				this.showMarketplaceStats=false;
+				//this.showMarketplaceStats=false;
 				this.showSearches=false;
 				this.createLeftChart(this.recruiterDownloadsChartLabels, this.recruiterDownloadsChartData);
 				this.createRightChartAsLine(this.downloadsChartLabels, this.downloadsChartData);
@@ -549,7 +549,7 @@ export class StatisticsComponent implements OnInit {
 							this.showStatsAvailabilityByFunction=false;
 							this.showStatsListings=false;
 							this.showNewCandidates=false;
-							this.showMarketplaceStats=false;
+							//this.showMarketplaceStats=false;
 							this.showSearches=false;
 							this.createLeftChartAsLine(this.profileViewChartLabels, this.viewsChartData);
 							if (this.rightChart){
@@ -566,7 +566,7 @@ export class StatisticsComponent implements OnInit {
 				this.showStatsAvailabilityByFunction=false;
 				this.showStatsListings=true;
 				this.showNewCandidates=false;
-				this.showMarketplaceStats=false;
+				//this.showMarketplaceStats=false;
 				this.showSearches=false;
 				this.createLeftChartAsLine(this.listingsChartLabels, this.listingsChartData);
 				
@@ -583,7 +583,7 @@ export class StatisticsComponent implements OnInit {
 				this.showStatsAvailability=true;
 				this.showStatsAvailabilityByFunction=false;
 				this.showNewCandidates=false;
-				this.showMarketplaceStats=false;
+				//this.showMarketplaceStats=false;
 				this.createLeftChart(this.availabilityChartLabels, this.availabilityChartData);
 				
 				if(this.rightChart){
@@ -599,7 +599,7 @@ export class StatisticsComponent implements OnInit {
 				this.showStatsAvailability=false;
 				this.showStatsAvailabilityByFunction=true;
 				this.showNewCandidates=false;
-				this.showMarketplaceStats=false;
+				//this.showMarketplaceStats=false;
 				this.createLeftChartHorizontal(this.availabilityByFunctionChartLabels, this.availabilityByFunctionChartData);
 				
 				if(this.rightChart){
@@ -615,7 +615,7 @@ export class StatisticsComponent implements OnInit {
 				this.showStatsAvailability=false;
 				this.showStatsAvailabilityByFunction=false;
 				this.showNewCandidates=false;
-				this.showMarketplaceStats=false;
+				//this.showMarketplaceStats=false;
 				this.showSearches=false;
 				break;
 			}
@@ -627,7 +627,7 @@ export class StatisticsComponent implements OnInit {
 				this.showStatsAvailability=false;
 				this.showStatsAvailabilityByFunction=false;
 				this.showNewCandidates=true;
-				this.showMarketplaceStats=false;
+				//this.showMarketplaceStats=false;
 				this.showSearches=false;
 				if(this.leftChart){
   					this.leftChart.destroy();
@@ -637,23 +637,23 @@ export class StatisticsComponent implements OnInit {
   				}
 				break;
 			}
-			case "marketplace":{
-				this.showStatsLogins=false;
-				this.showStatsDownloads=false;
-				this.showStatsViews=false;
-				this.showStatsListings=false;
-				this.showStatsAvailability=false;
-				this.showStatsAvailabilityByFunction=false;
-				this.showNewCandidates=false;
-				this.showMarketplaceStats=true;
-				this.showSearches=false;
-				this.createLeftChart(this.marketplaceChartLabels, this.marketplaceChartData);
+			//case "marketplace":{
+			//	this.showStatsLogins=false;
+			//	this.showStatsDownloads=false;
+			//	this.showStatsViews=false;
+			//	this.showStatsListings=false;
+			//	this.showStatsAvailability=false;
+			//	this.showStatsAvailabilityByFunction=false;
+			//	this.showNewCandidates=false;
+			//	this.showMarketplaceStats=true;
+			//	this.showSearches=false;
+			//	this.createLeftChart(this.marketplaceChartLabels, this.marketplaceChartData);
 				
-				if(this.rightChart){
-  					this.rightChart.destroy();
-  				}
-				break;
-			}
+			//	if(this.rightChart){
+  			//		this.rightChart.destroy();
+  			//	}
+			//	break;
+			//}
 			case "searches":{
 				this.showStatsLogins=false;
 				this.showStatsDownloads=false;
@@ -662,7 +662,7 @@ export class StatisticsComponent implements OnInit {
 				this.showStatsAvailability=false;
 				this.showStatsAvailabilityByFunction=false;
 				this.showNewCandidates=false;
-				this.showMarketplaceStats=false;
+			//	this.showMarketplaceStats=false;
 				this.showSearches=true;
 				if(this.leftChart){
   					this.leftChart.destroy();

@@ -169,13 +169,13 @@ export class StatisticsService {
 	/**
 	* Returns stats relating to Views of Requested Candidates in the Marketplace
 	*/
-	public getMarketPlaceRequestedCandidateViewStats():Observable<MarketplaceRecruiterViewStatResponse>{
+	//public getMarketPlaceRequestedCandidateViewStats():Observable<MarketplaceRecruiterViewStatResponse>{
 		
-		const backendUrl:string = environment.backendUrl +'v1/open-position/stats/week/';
+	//	const backendUrl:string = environment.backendUrl +'v1/open-position/stats/week/';
   
-		return this.httpClient.get<any>(backendUrl, this.httpOptions);
+	//	return this.httpClient.get<any>(backendUrl, this.httpOptions);
 		
-	}
+	//}
 	
 	public fetchLoginStats(): Observable<LoginStats>{
 		

@@ -17,17 +17,17 @@ import com.arenella.recruit.recruiters.services.SupplyAndDemandService;
 @RestController
 public class SupplyAndDemandStatisticsContoller {
 
-	@Autowired
-	private SupplyAndDemandService supplyAndDemandService;
+	//@Autowired
+	//private SupplyAndDemandService supplyAndDemandService;
 	
 	/**
 	* Returns stats for Open Positions viewed by Recruiter for the current week
 	* @return Stats for current week
 	*/
-	@GetMapping(value="/v1/open-position/stats/week/")
-	@PreAuthorize("hasRole('ROLE_ADMIN')")
-	public ResponseEntity<RecruiterMarketplaceViewStatsAPIOutput> getOpenPositionsWeeklyStats(){
-		return ResponseEntity.status(HttpStatus.OK).body(new RecruiterMarketplaceViewStatsAPIOutput(supplyAndDemandService.fetchOpenPositionViewStats()));
-	}
+	//@GetMapping(value="/v1/open-position/stats/week/")
+	//@PreAuthorize("hasRole('ROLE_ADMIN')")
+	//public ResponseEntity<RecruiterMarketplaceViewStatsAPIOutput> getOpenPositionsWeeklyStats(){
+	//	return ResponseEntity.status(HttpStatus.OK).body(new RecruiterMarketplaceViewStatsAPIOutput(supplyAndDemandService.fetchOpenPositionViewStats()));
+	//}
 
 }
