@@ -18,7 +18,7 @@
 	}
 	
 	.arenella-primary-background{
-		background:#002549;	
+		background: black;	
 	}
 	
 	.arenella-primary-colour{
@@ -105,10 +105,10 @@
 		font-size:12px;
 		color:white;
 	}
-	
+	/*
 	.filter-close-box{
 		cursor:pointer;
-	}
+	}*/
 	
 	.modal-feedback{
 		margin-top:50px;
@@ -169,7 +169,6 @@
 	}
 	
 	.quick-actions-btn{
-		float:right;
 		width:100%;
 		background:darkgrey;
 		
@@ -190,4 +189,8 @@
 	.unread-notifications-true{
 		color:green;
 	}*/
+	
+	.arenella-attention-btn{
+		width:100%;
+	}
 }

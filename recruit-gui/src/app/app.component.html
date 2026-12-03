@@ -4,37 +4,38 @@
 <div class="mobile-only-element">
   <span class="material-icons" style="width:100%;">
 
-    <a class="mobile-menu-bar-icon" style="text-decoration:none; cursor:pointer; color:#002549;float:left;margin-left:10px;margin-top:5px;" (click)="toggleMobileMenuOpt()">
+	@if (isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
+    <a class="mobile-menu-bar-icon" style="text-decoration:none; cursor:pointer; color:var(--primary-colour);float:left;margin-left:10px;margin-top:5px;" (click)="toggleMobileMenuOpt()">
       menu
     </a>
-
-    @if (!isAuthenticated()) {
-      <a class="mobile-menu-bar-icon" style="text-decoration:none; cursor:pointer; color:#002549;float:right;margin-top:5px;" (click)="toggleMobileAuthMenuOpt()">
+	}
+    @if (!isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
+      <a class="mobile-menu-bar-icon" style="text-decoration:none; cursor:pointer; color:var(--primary-colour);float:right;margin-top:5px;" (click)="toggleMobileAuthMenuOpt()">
         account_box
       </a>
     }
-    @if (isAuthenticated()) {
+    @if (isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
       <a class="mobile-menu-bar-icon unread-notifications-{{getUnreadNewsFeedNotifications() > 0 }}" style="text-decoration:none; margin-top:2px; padding-right:0px; cursor:pointer; float:right;margin-top:5px;"  (click)="openNewsFeedNotifications()">
         notifications
       </a>
     }
-    @if (isAuthenticated()) {
+    @if (isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
       <a class="mobile-menu-bar-icon unread-notifications-{{unreadNewFeedItems}}" style="text-decoration:none; margin-top:2px; padding-right:0px; cursor:pointer; float:right;"  (click)="openNewsFeed()">
         bubble_chart
       </a>
     }
-    @if (isAuthenticated()) {
+    @if (isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
       <a class="mobile-menu-bar-icon unread-chats-{{hasUnreadMessages()}}" style="text-decoration:none; margin-top:2px; padding-right:0px; cursor:pointer; float:right;margin-top:5px;"  (click)="openChat()">
         chat
       </a>
     }
-    @if (emailService.unseenEmails > 0 && isAuthenticated()) {
-      <a 	class="mobile-menu-bar-icon unread-chats-{{hasUnreadMessages()}}" style="text-decoration:none; margin-top:2px; padding-right:0px; cursor:pointer; float:right;color:green" routerLink="/email">
+    @if (emailService.unseenEmails > 0 && isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
+      <a 	class="mobile-menu-bar-icon unread-emails-{{unseenEmails == 0}}" style="text-decoration:none; margin-top:2px; padding-right:0px; cursor:pointer; float:right;" routerLink="/email">
         email
       </a>
     }
-    @if (emailService.unseenEmails <= 0 && isAuthenticated()) {
-      <a	class="mobile-menu-bar-icon unread-chats-{{hasUnreadMessages()}}" style="text-decoration:none; margin-top:2px; padding-right:0px; cursor:pointer; float:right;" routerLink="/email">
+    @if (emailService.unseenEmails <= 0 && isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
+      <a	class="mobile-menu-bar-icon unread-emails-{{unseenEmails != 0}}" style="text-decoration:none; margin-top:2px; padding-right:0px; cursor:pointer; float:right;" routerLink="/email">
         email
       </a>
     }
@@ -45,7 +46,7 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-arenella-primary nav-primary arenella-primary-background arenella-primary-colour" id="page-top" style="scrollbar-gutter: stable;">
   <h1 class="main-app-header" style="width:100%;font-family:allessa">Arenella ICT</h1>
   @if (isShowQuickActionButton()) {
-    <button class="btn btn btn-secondary arenella-btn listing-main-action-button arenella-attention-btn no-quick-actions-for-mobile " (click)="openQuickActions()">Quick Actions</button>
+    <button class="btn btn btn-secondary arenella-btn listing-main-action-button arenella-attention-btn no-quick-actions-for-mobile quick-action-mob " (click)="openQuickActions()">Quick Actions</button>
   }
 </nav>
 
@@ -180,7 +181,7 @@
     }
 
     @if (isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
-      <li  class="li-arenella-nav li-arenella-nav-icon li-arenella-nav-icon {{menuItemMobileCss}}" (click)="openNewsFeed()">
+      <li  class="li-arenella-nav li-arenella-nav-icon li-arenella-nav-icon {{menuItemMobileCss}} non-mobile-only-element" (click)="openNewsFeed()">
         <span class="material-icons" style="float:left;margin:0px;padding:0px;">
           @if (isAuthenticated()) {
             <a title="news feed notifications" class="mobile-menu-bar-icon  unread-notifications-{{getUnreadNewsFeedNotifications() > 0 }} non-mobile-only-element" style="text-decoration:none; margin-top:2px; padding-right:0px; cursor:pointer; float:right;"  (click)="openNewsFeedNotifications()">
@@ -194,7 +195,7 @@
           }
         </span>
         <span style="float:left;margin:0px;padding:0px;min-width:0px;">
-          <a	class="dropdown-item " style="min-width:0px;" >{{'arenella-app-menu-news-feed' | translate}}</a>
+          <a class="dropdown-item " style="min-width:0px;" >{{'arenella-app-menu-news-feed' | translate}}</a>
         </span>
       </li>
     }
@@ -232,6 +233,17 @@
     }
   </ul>
 </div>
+
+
+
+
+
+
+
+
+
+
+
 
 <router-outlet></router-outlet>
 
@@ -290,6 +302,7 @@
   </div>
 </dialog>
 <dialog #noCreditsBox>
+
   <div class="modal-header">
     <h4 class="modal-title">{{'arenella-app-no-credits-title' | translate}}</h4>
     <div class="filter-close-box" (click)="noCreditsBox.close()">X</div>

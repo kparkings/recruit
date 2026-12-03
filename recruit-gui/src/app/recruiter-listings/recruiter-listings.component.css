@@ -33,7 +33,7 @@
     list-style-type: none;
     text-align:left;
 }
-
+/*
 .filter-close-box{
 	padding:10px;
     cursor:pointer;
@@ -41,6 +41,7 @@
     font-weight: bold;
     text-align: right;    
 }
+*/
 
 .listing-table{
 	margin-top:20px;

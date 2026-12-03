@@ -26,7 +26,7 @@
 	.new-candidate-lang-options{
 		width:50%;
 	}
-	
+	/*
 	.function-selectable{
 		float:left;
 		border-radius: 0.25rem;
@@ -37,7 +37,7 @@
 		width:100%;	
 		cursor:pointer;
 		text-align:center;
-	}
+	}*/
 	
 	.industry-selectable{
 		float:left;
@@ -68,5 +68,11 @@
 	.hdr-label{
  		width:250px;
  	}
+ 	
+ 	.new-candidate-options{
+		min-height:35px;
+		width:100%;
+		margin-left:0px;
+	}
  	
 }

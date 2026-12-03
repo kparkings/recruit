@@ -207,7 +207,7 @@ export class RecruiterStatsComponent implements OnInit{
             label: "Sales",
             data: ['467','576', '572', '79', '92',
 								 '574', '573', '576'],
-            backgroundColor: 'yellow'
+            backgroundColor: 'grey'
           },
         	];
 	availabilityChartLabels = ['2022-05-10', '2022-05-11', '2022-05-12','2022-05-13','2022-05-14', '2022-05-15', '2022-05-16','2022-05-17', ];

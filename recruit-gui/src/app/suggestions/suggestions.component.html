@@ -98,7 +98,7 @@
       <div class="modal-body">
         <input type="file" (change)="setJobSepecFile($event)">
         <br><br>
-        <button class="btn btn-secondary" (click)="extractFiltersFromJobSpec()">{{'arenella-suggestions-box-spec-extraction' | translate}}</button>
+        <button class="btn btn-secondary arenella-btn suggestion-extract-btn" (click)="extractFiltersFromJobSpec()">{{'arenella-suggestions-box-spec-extraction' | translate}}</button>
         <br><br>
         <p>{{'arenella-suggestions-box-spec-file-types' | translate}}</p>
         <br><br>
@@ -110,8 +110,8 @@
           <textarea formControlName="specAsText" (click)="clearSpecAsText()">
           </textarea>
           <br><br>
-          <button class="btn btn-secondary suggestion-extract-btn" (click)="doReset()">{{'arenella-suggestions-btn-reset' | translate}}</button>
-          <button class="btn btn-secondary suggestion-extract-btn" (click)="extractFiltersFromJobSpecText()">{{'arenella-suggestions-box-spec-extraction' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn suggestion-extract-btn" (click)="doReset()">{{'arenella-suggestions-btn-reset' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn suggestion-extract-btn" (click)="extractFiltersFromJobSpecText()">{{'arenella-suggestions-box-spec-extraction' | translate}}</button>
           <br><br>
           <br><br>
         </form>

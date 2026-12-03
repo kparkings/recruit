@@ -240,7 +240,7 @@
       <div class="modal-body">
         <input type="file" (change)="setJobSepecFile($event)">
         <br><br>
-        <button class="btn btn-secondary" (click)="extractFiltersFromJobSpec()">{{'arenella-recruiter-listing-box-upld-extract-filters-btn-extract' | translate}}</button>
+        <button class="btn btn-secondary arenella-btn" (click)="extractFiltersFromJobSpec()">{{'arenella-recruiter-listing-box-upld-extract-filters-btn-extract' | translate}}</button>
         <br><br>
         <p>{{'arenella-recruiter-listing-box-upld-extract-filters-file-type' | translate}}</p>
         <br><br>
@@ -252,7 +252,7 @@
           <textarea formControlName="specAsText" (click)="clearSpecAsText()">
           </textarea>
           <br><br>
-          <button class="btn btn-secondary" (click)="extractFiltersFromJobSpecText()">{{'arenella-recruiter-listing-box-upld-extract-filters-extract' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn" (click)="extractFiltersFromJobSpecText()">{{'arenella-recruiter-listing-box-upld-extract-filters-extract' | translate}}</button>
           <br><br>
           <br><br>
         </form>

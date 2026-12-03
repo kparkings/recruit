@@ -1,12 +1,12 @@
 @media ( max-width :700px) {
 
     h1 {
-    	color: #002549;
-    	background: #d2d2d2;
+    	/*color: #002549;*/
+    	/*background: #d2d2d2;*/
     	padding: 10px;
-    	border: none;
+    	/*border: none;*/
      	text-align: center;
-     	background:none;
+     	/*background:none;*/
 	}
 	
 	.candidate-signup-panel{

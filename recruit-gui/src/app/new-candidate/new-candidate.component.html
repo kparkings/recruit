@@ -74,9 +74,9 @@
               </tr>
             </table>
           </div>
-          <div class="new-candidate-group">
+          <div class="new-candidate-group" style="margin:0ox;padding:0px;">
             <h2>{{'arenella-new-candidate-introduction' | translate}}</h2>
-            <table class="table new-user-table">
+            <table class="table new-user-table" >
               <tr>
                 <td colspan="2">
                   <textarea formControlName="introduction"></textarea>
@@ -105,7 +105,7 @@
                   <tr>
                     <td colspan="2">
                       @if (showFunctionOptions) {
-                        <div style="min-height:35px;width:90%;margin:auto;">
+                        <div class="new-candidate-options">
                           @for (function of functionTypes; track function) {
                             <div class="selectable-option function-selected-{{isSelectedFunction(function)}}" (click)="toggleSelectedFunction(function)">
                               {{function.id | translate}}
@@ -206,9 +206,9 @@
                       <tr>
                         <td colspan="2" align="center">
                           @if (showIndustryOptions) {
-                            <div style="min-height:35px;width:90%;">
+                            <div class="new-candidate-options">
                               @for (industry of industries; track industry) {
-                                <div class="selectable-option industry-selectable industry-selected-{{isSelectedIndustry(industry)}}" (click)="toggleSelectedIndustry(industry)">
+                                <div class="selectable-option industry-selected-{{isSelectedIndustry(industry)}}" (click)="toggleSelectedIndustry(industry)">
                                   {{industry | translate}}
                                 </div>
                               }

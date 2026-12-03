@@ -79,14 +79,14 @@
 	overflow: auto;
 	min-height:130px;
 }
-
+/*
 .filter-close-box{
 	padding:10px;
 	cursor:pointer;
 	font-size:20px;
 	font-weight: bold;
 	text-align: right;
-}
+}*/
 
 .sugg-srch-job-title-name{
 	margin-right:20px;
@@ -102,14 +102,6 @@ textarea {
 	text-align:left;
 	font-size:16px;
 	overflow: auto;
-}
-
-.filter-close-box{
-	padding:10px;
-	cursor:pointer;
-	font-size:20px;
-	font-weight: bold;
-	text-align: right;
 }
 
 .button-panel-mobile{

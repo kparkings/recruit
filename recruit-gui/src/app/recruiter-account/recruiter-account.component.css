@@ -322,4 +322,22 @@
 		text-align:left;
 		height:200px;
 	}
+	
+	#account-details-input{
+		width:100%;
+		margin:auto;
+	}
+	
+	.rec-account-table tr th{
+		width:50%;
+	}
+	
+	#account-details-input input[type="text"]{
+		width:100%;
+	}
+
+	#account-details-input textarea{
+		width:100%;
+		height:100px;
+	}
 }

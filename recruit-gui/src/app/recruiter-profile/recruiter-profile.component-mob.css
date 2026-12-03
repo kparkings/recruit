@@ -4,4 +4,13 @@
 		width:90%;
 	}
 	
+	.arenella-btn {
+        width: 155px;
+        margin-right: 5px;
+        margin-bottom: 0px;
+        margin-top: 5px;
+        border-radius: 12px;
+        background: var(--background);
+    }
+	
 }

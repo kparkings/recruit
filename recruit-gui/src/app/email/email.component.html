@@ -35,7 +35,7 @@
               @for (email of emails; track email) {
                 <tr class="email_viewed_{{email.viewed}}" (click)="viewEmail(email)">
                   <td>{{email.sender.senderName}}</td>
-                  <td>{{email.title}}</td>
+                  <td class="main-list-name">{{email.title}}</td>
                   <td>{{email.created | date: 'dd / MM'}}</td>
                 </tr>
               }

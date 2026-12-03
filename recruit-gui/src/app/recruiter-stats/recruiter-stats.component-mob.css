@@ -51,6 +51,7 @@
 	.chart-data-panel-page{
 		width:100%;
 		min-width:100%;
+		margin-left:10px;
 	}
 
 }

@@ -135,10 +135,10 @@ tr:nth-child(even){
 	height:310px;
 	margin:5px;
 }
-
+/*
 .filter-close-box{
 	cursor:pointer;
-}
+}*/
 
 .modal-feedback{
 	min-height:200px;

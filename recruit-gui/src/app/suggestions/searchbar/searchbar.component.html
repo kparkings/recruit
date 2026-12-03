@@ -318,8 +318,8 @@
 			<tr>
 				<th>{{'arenella-suggestions-contract' | translate}}</th>
 				<td>
-					<span *ngIf="extractedFilters.freelance == 'TRUE'" 	class="function-selectable function-selected-true">{{'arenella-suggestions-contract' | translate}}</span>
-					<span *ngIf="extractedFilters.perm 		== 'TRUE'" 	class="function-selectable function-selected-true">{{'arenella-suggestions-permanent' | translate}}</span>
+					<span *ngIf="extractedFilters.freelance == 'TRUE'" 	class="skill function-selected-true">{{'arenella-suggestions-contract' | translate}}</span>
+					<span *ngIf="extractedFilters.perm 		== 'TRUE'" 	class="skill function-selected-true">{{'arenella-suggestions-permanent' | translate}}</span>
 					<span *ngIf="extractedFilters.perm == 'FALSE' && extractedFilters.freelance == 'FALSE'" style="text-align:center;">-</span>
 				</td>	
 			</tr>
@@ -345,7 +345,7 @@
 			<tr>
 				<th>{{'arenella-suggestions-language' | translate}}</th>
 				<td>
-					<span *ngFor="let language of extractedFilters.languages.slice(0,3)" class="function-selectable function-selected-true">{{language | translate}}</span>
+					<span *ngFor="let language of extractedFilters.languages.slice(0,3)" class="skill function-selected-true">{{language | translate}}</span>
 					<span *ngIf="extractedFilters.languages.length >= 4 " style="font-weight:bold">....</span>
 				</td>	
 			</tr>
@@ -361,7 +361,7 @@
 			<tr>
 				<th>{{'arenella-suggestions-skills' | translate}}</th>
 				<td>
-					<span *ngFor="let skill of extractedFilters.skills.slice(0,3) " class="function-selectable function-selected-true">{{skill}}</span>
+					<span *ngFor="let skill of extractedFilters.skills.slice(0,3) " class="skill function-selected-true">{{skill}}</span>
 					<span class="extra-option-count" *ngIf="extractedFilters.skills.length >= 4 " style="font-weight:bold">+ {{extractedFilters.skills.length - 4}}</span>
 				</td>
 			</tr>

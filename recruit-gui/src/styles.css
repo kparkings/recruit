@@ -1,8 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 @import 'https://fonts.googleapis.com/icon?family=Material+Icons';
 
-@media (min-width:701px)  {
- 
 :root {
 
   --background:linear-gradient(90deg, #090909 0%, #222527 100%);
@@ -18,7 +16,7 @@
   --charts-background:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
   --charts-background-secondary:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
   --filter-color:darkgrey;
-  --filter-border:solid 1px white;
+  --filter-border:solid 2px darkgrey;
   --filter-color-unselected:linear-gradient(90deg, #090909 0%, #222527 100%);
   --filter-color-selected:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
   --underline-border:2px solid grey;
@@ -29,78 +27,188 @@
   --accuracy-bar-background:linear-gradient(90deg, #505050 0%, #787878 100%);
 }
 
+body{
+	background: var(--background);
+	color:var(--primary-color);
+}
 
-    .table{
-    	color:var(--primary-color);
-    }
-    
-	body{
-		background: var(--background);
-		color:var(--primary-color);
-	}
+.table{
+	color:var(--primary-color);
+}
 	
-	th{
-		color:var(--label-color);
-	}
+th{
+	color:var(--label-color);
+}
 	
-	.dropdown-item:hover{
-		background:var(--navbar-background);
-		color:var(--primary-color);
-	}
+.filter-close-box{
+     cursor:pointer;
+     margin-right:10px;
+     margin-top:10px;  
+}
+
+.dropdown-item:hover{
+	background:var(--navbar-background);
+	color:var(--primary-color);
+}
 	
-	:is(.dropdown-item, .dropdown-item:focus){
-		color: var(--menu-items);
-		background:var(--navbar-background);
-	}
+:is(.dropdown-item, .dropdown-item:focus){
+	color: var(--menu-items);
+	background:var(--navbar-background);
+}
 	
-	:is(h1, h2, h3, h4, h5, h6, a){
-		color: var(--headers);
-	}
+:is(h1, h2, h3, h4, h5, h6, a){
+	color: var(--headers);
+}
 	
-	a:hover{
-		color: var(--headers);
-		opacity: 0.25;
-		text-decoration: none;
-	}
+a:hover{
+	color: var(--headers);
+	opacity: 0.25;
+	text-decoration: none;
+}
 	
-	:is(unread-chats-true, unread-notifications-true, campaign-unread-messages-true) {
-	 color:var(--unread-alert);
-	}
+:is(unread-chats-true, unread-notifications-true, campaign-unread-messages-true, unread-emails-true) {
+	color:var(--unread-alert);
+}
 	
-	.unread-chats-true{
-		color:var(--unread-alert);
-	}
+.unread-chats-true{
+	color:var(--unread-alert);
+}
+
+.unread-chats-false{
+	color:var(--menu-items);
+}
 	
-	.unread-notifications-false{
-		color:var(--menu-items);
-	}
 	
-	.unread-notifications-true{
-		color:var(--unread-alert);
-	}
+.unread-notifications-false{
+	color:var(--menu-items);
+}
 	
-	.campaign-unread-messages-false{
-		color:var(--menu-items);
-	}
+.unread-notifications-true{
+	color:var(--unread-alert);
+}
 	
-	.campaign-unread-messages-true{
-		color:var(--unread-alert);
-	}
+.campaign-unread-messages-false{
+	color:var(--menu-items);
+}
 	
-	.mobile-header-bar{
-		width:100%;
-		height:20px;
-		background:black;
-		text-decoration: none;
-	}
-	/*
-	.header-bar-empty{
-		height:25px;
-		background:white;
-		width:100%;
-	}
-	*/
-		
+.campaign-unread-messages-true{
+	color:var(--unread-alert);
+}
+
+.unread-emails-false{
+	color:var(--menu-items);
+}
+
+.modal-header{
+     background:var(--modal-background);
+     color:var(--modal-color);
+     font-weight:bold;
+     border-top-left-radius:0;
+     border-top-right-radius:0;
+}
+
+.mobile-header-bar{
+	width:100%;
+	height:20px;
+	background:black;
+	text-decoration: none;
+}
+	 
+.modal-title{
+	color:var(--modal-color);
+}
+
+.selectable-option {
+    float: left;
+    border-radius: 0.5rem;
+    margin: 5px;
+    opacity:.25;
+    background: var(--filter-color-unselected);
+    border: var(--filter-border);
+    color: white;
+    padding: 5px;
+    width: 260px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.skills{
+	width:470px;
+	height:130px;
+	text-align: top;
+	margin-bottom:20px;
+}
+
+.skill {
+   	margin: 2px;
+   	padding: 5px;
+   	border-radius: 5px;
+   	display: inline-block;
+   	background: var(--skill);
+   	color: white;
+}
+
+.selected-skill{
+		display:inline-block;
+}
+
+.selected-skill:hover{
+		background:darkred;
+		cursor:pointer;
+}
+
+textarea {
+	width: 100%;
+	height: 200px;
+}
+	
+.arenella-btn{
+	width: 165px;
+	margin-right: 5px;
+	margin-bottom: 0px;
+	margin-top: 5px;
+	background:linear-gradient(90deg, #090909 0%, #222527 100%);
+}
+	
+.arenella-attention-btn{
+	 color:#e8000d;
+	 float:right;
+}
+	
+.arenella-attention-btn:hover{
+	 color:#e8000d;
+}
+	
+.arenella-btn:disabled{
+	opacity:20%;
+}
+	
+.right-body-pane{
+	float:left;
+	padding:5px;
+	padding-left:20px;
+	max-width:72%;
+	padding-top:0px;
+}
+	
+.action-buttons{
+	text-align:right;
+}
+	
+.unseen-posts{
+	border-radius:10%;
+	background:var(--unread-alert);
+	color:black;
+	padding:5px;
+	margin-right:10px;
+}
+	
+.unseen-emails{
+	color:var(--unread-alert);
+}	
+	 
+@media (min-width:701px)  {
+	
 	.mobile-only-element{
 		display:none !important;
 	}	
@@ -113,30 +221,7 @@
 		margin-top:20px;
 	}
 	
-	/*
-	.modal-header-text{
-	    text-align:center;
-	    margin-top:10px;
-	    width:500px;
-	}
-	*/
-	 .modal-header{
-	     background:var(--modal-background);
-	     color:var(--modal-color);
-	     font-weight:bold;
-	     border-top-left-radius:0;
-	     border-top-right-radius:0;
-	 }
-	 
-	 .modal-title{
-	 	color:var(--modal-color);
-	 }
-	
-	 .filter-close-box{
-	     cursor:pointer;
-	     margin-right:10px;
-	     margin-top:10px;  
-	}
+
 	
 	.bg-arenella-primary {
 		background: #181414;
@@ -166,20 +251,7 @@
 	.dropdown-item-preauth{
 		min-width:20px;
 	}
-	
-	/*
-	.nav-secondary{
-		color:#F5F5F5;
-	}
-	*/
-	
-	/*
-	.centerdiv{
-	    margin: 0 auto;
-	}*/
-	
-	
-	
+
 	.bg-tab-hdr{
 		color: #000000;
 		border-bottom: 2px solid black;
@@ -189,66 +261,10 @@
 		
 	}
 	
-	/*
-	.col-fixed-width{
-		width:250px;
-	}*/
-	
-	/*
-	.row-section{
-		margin-top:15px;
-	}*/
-	/*
-	.row-section-body{
-		padding-top:5px;
-		padding-bottom: 2px;
-	}*/
-	
 	.inpt-tab-std{
 		width:350px;
 	}
 	
-	.skills{
-		width:470px;
-		height:130px;
-		text-align: top;
-		margin-bottom:20px;
-	}
-	
-	/*
-	.rowadduser{
-		margin-top:5px;
-	}*/
-	
-	/*
-	.halpagecol{
-		margin-left:10px;
-		margin-right:10px;
-		max-width: 500px;
-	}*/
-	
-	.skill {
-    	margin: 2px;
-    	padding: 5px;
-    	border-radius: 5px;
-    	display: inline-block;
-    	background: var(--skill);
-    	color: white;
-	}
-	
-	.selected-skill{
- 		display:inline-block;
-	}
- 
-	.selected-skill:hover{
- 		background:darkred;
- 		cursor:pointer;
-	}
-	
-
-	
-
-
 	.arenella-navbar{
 		list-style-type:none;
 		margin: 0;
@@ -260,19 +276,6 @@
 	
 	html, body { height: 100%; }
 	body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-	
-	.unseen-posts{
-		border-radius:10%;
-		background:var(--unread-alert);
-		color:black;
-		padding:5px;
-		margin-right:10px;
-	}
-	
-	.unseen-emails{
-		color:var(--unread-alert);
-	}
-	
 	
 	/*START DIALOG CSS*/
 	.modal-title{
@@ -323,31 +326,7 @@
 		background:grey;
 	}
 	
-	/*END DIALOG CSS*/
-	
-	/* Buttons START*/
-	/*
-	.btn-main-bar{
-	 	margin-top:15px;
-		min-width:160px;
-		margin-left:5px;
-		margin-right:5px;
-	}*/
-	/*
-	.buttons-icon-mobile {
-	    width: 49%;
-	    margin-top: 10px;
-	    margin-left: 1%;
-	    margin-bottom: 0px;
-	}*/
-	/*
-	.left-info-box table tr td {
-		padding-left:20px;
-	}*/
-	
-	.action-buttons{
-		text-align:right;
-	}
+
 	
 	.page{
 		padding: 0px;
@@ -369,80 +348,20 @@
 		margin-top:10px;
 	}
 	
-	textarea {
-	    width: 100%;
-	    height: 200px;
-	}
-	
-	.arenella-btn{
-	    width: 165px;
-	    margin-right: 5px;
-	    margin-bottom: 0px;
-	    margin-top: 5px;
-	    background:linear-gradient(90deg, #090909 0%, #222527 100%);
-	}
-	
-	.arenella-attention-btn{
-		 color:#e8000d;
-	}
-	
-	.arenella-attention-btn:hover{
-		 color:#e8000d;
-	}
-	
-	.arenella-btn:disabled{
-		opacity:20%;
-	}
-	
-	.right-body-pane{
-		float:left;
-		padding:5px;
-		padding-left:20px;
-		max-width:72%;
-		padding-top:0px;
-	}
-	
-	.selectable-option {
-	    float: left;
-	    border-radius: 0.25rem;
-	    margin: 5px;
-	    background: var(--filter-color-unselected);
-	    border: var(--filter-border);
-	    color: white;
-	    padding: 5px;
-	    width: 300px;
-	    cursor: pointer;
-	    text-align: center;
-	}
-
 }
 
 @media (max-width:700px)  {
 	
-	h5{
-		color:#002549;
-	}
-	
 	body{
 		font-family:veranda;
+		background: var(--background);
+		color:var(--primary-color);
 	}
 	
-	.modal-header{
-		width:100%;
-		font-family:allessa;
-		text-align:center;
-		background:#002549;
-    	color:white;
-	}
-	
-	.modal-title{
-		width:100%;
-		font-family:allessa;
-		text-align:center;
-		background:#002549;
-    	color:white;
-	}
-	
+	.selectable-option {
+  	  width: unset;
+ 	}
+ 	 	
 	select{
 		border-radius:3px;
 	}
@@ -458,8 +377,7 @@
     	margin-bottom: 0px;
     	margin-top: 5px;
     	border-radius:12px;
-    	background:#dee2e6;
-    	color:black;
+    	background:var(--background);
     	
 	}
 	
@@ -469,8 +387,6 @@
     	margin-bottom: 0px;
     	margin-top: 5px;
     	border-radius:12px;
-    	background:#24629e;
-    	color:white;
 	}
 	
 	.mobile-only-element{
@@ -480,34 +396,14 @@
 	.non-mobile-only-element{
 		display:none;
 	}
-	
-	.mobile-header-bar{
-		width:100%;
-		height:20px;
-		background:black;
-		text-decoration: none;
-	}
-	
-	.mobile-menu-bar{
-		width:100%;
-		background:white;
-		
-	}
-	
+
 	.mobile-menu-bar-icon{
-		color:#002549;
 		margin-right:10px;
 		font-size:36px;
 		text-decoration: none;
 	}
-	
-	.unread-chats-true{
-		color:green;
-	}
 
-	.unread-chats-false{
-		color:#002549;
-	}
+	
 	
 	
 	dialog {
@@ -538,7 +434,7 @@
 		text-align: center;
 		width:100%;
 	}
-	
+
 	.job-spec-upld-opt{
 		margin:2%;
 		border:2px green solid;
@@ -550,18 +446,29 @@
 	.job-spec-upld-opt:hover{
 		background:grey;
 	}
-	
+	/*
 	.unseen-posts{
 		border-radius:10%;
 		background:blue;
 		color:white;
 		padding:5px;
 		margin-right:10px;
-	}
+	}*/
+	
+	.unseen-emails{
+		color:var(--unread-alert);
+	}	
 	
 	.action-buttons{
 		text-align:right;
 		margin-bottom:20px;
 	}
+	/*
+	.filters-collapse-options{
+		margin-left:5px;
+		color:#6A5ACD;
+		font-weight:bold;
+		cursor:pointer;
+	}*/
 	
 }
