@@ -29,11 +29,13 @@
 
 .pendingCandidateBox-td{
     font-size:12px;
+    color:black;
 }
 
 .pendingCandidateBox-th{
     font-size:12px;
     font-weight:bold;
+    color:black;
 }
 /*
  .filter-close-box{
