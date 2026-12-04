@@ -61,7 +61,9 @@
  	font-size:36px;
  	font-weight:bold;
  	text-align:center;
- 	background:#694F90;
+ 	background:var(--background-reversed);
+ 	border:var(--filter-border);
+ 	color:var(--primary-color);	
  	cursor:pointer;
  	line-height:80px;
  }
@@ -72,23 +74,23 @@
  }
  
  .role-selection{
- 	background:#2AAA8A;
+ 	background:var(--backround-secondary);
  }
  
  .campaign-selected-true{
- 	border:3px solid black;
+ 	border:var(--filter-border-selected);
  }
 
  .campaign-selected-false{
- 	border:3px solid #694F90;
+ 	border:var(--filter-border);
  }
  
  .role-selected-true{
- 	border:3px solid black;
+ 	border:var(--filter-border-selected);
  }
 
  .role-selected-false{
- 	border:3px solid #2AAA8A;
+ 	border:var(--filter-border);
  }
   
  .role-selected{
@@ -99,6 +101,3 @@
  	color:green;
  }
  
-.campaigns-notifications-false{
- 	color:black;
- }

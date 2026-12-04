@@ -10,7 +10,7 @@
   @if (campaign !== undefined && role == undefined && !showInlineCVView) {
     <div class="campaign-box">
       <div class="campaign-box-header">
-        <button class="btn btn-secondary campaign-btn" (click)="showConfirmDeleteModal()">{{'campaign-delete-campaign' | translate}}</button>
+        <button class="btn btn-secondary arenella-btn campaign-btn" (click)="showConfirmDeleteModal()">{{'campaign-delete-campaign' | translate}}</button>
         <h3>{{campaign.name}}</h3>
         <pre style="color:white;white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;">{{campaign.description}}</pre>
       </div>
@@ -26,9 +26,9 @@
         </div>
         @if (showParticipants) {
           <div style="clear:both;margin-top:20px;">
-            <button class="btn btn-secondary campaign-btn" (click)="showAddParticipantBox()">{{'campaign-add-participant' | translate}}</button>
+            <button class="btn btn-secondary arenella-btn campaign-btn" (click)="showAddParticipantBox()">{{'campaign-add-participant' | translate}}</button>
             @if (currentUserAdminForSelectedObject()) {
-              <button class="btn btn-secondary campaign-btn" (click)="deleteParticipation()">{{'campaign-delete-participant' | translate}}</button>
+              <button class="btn btn-secondary arenella-btn campaign-btn" (click)="deleteParticipation()">{{'campaign-delete-participant' | translate}}</button>
             }
             @for (participation of getCampaignLevelParticipation(); track participation) {
               <div class="participant-block {{getSelectedParticipantCSSClass(participation)}}" (click)="selectParticipation(participation)">
@@ -52,8 +52,8 @@
           </div>
           @if (showCandidates) {
             <div style="clear:both;margin-top:20px;">
-              <button class="btn btn-secondary campaign-btn campaing_candidate_btn_selectall" (click)="selectAllCandidates()">{{'campaign-select-all' | translate}}</button>
-              <button class="btn btn-secondary campaign-btn campaing_candidate_btn_selectall" (click)="deselectAllCandidates()">{{'campaign-deselect-all' | translate}}</button>
+              <button class="btn btn-secondary arenella-btn campaign-btn campaing_candidate_btn_selectall" (click)="selectAllCandidates()">{{'campaign-select-all' | translate}}</button>
+              <button class="btn btn-secondary arenella-btn campaign-btn campaing_candidate_btn_selectall" (click)="deselectAllCandidates()">{{'campaign-deselect-all' | translate}}</button>
               <div class="candidate-table">
                 <table class="campaign-table">
                   <tr>
@@ -83,11 +83,11 @@
               </div>
               <div style="margin-bottom:10px;">
                 @if (currentUserAdminForSelectedObject()) {
-                  <button class="btn btn-secondary campaign-btn" (click)="deleteCandidates()">{{'campaign-remove-candidates' | translate}}</button>
+                  <button class="btn btn-secondary arenella-btn campaign-btn" style="width:revert;" (click)="deleteCandidates()">{{'campaign-remove-candidates' | translate}}</button>
                 }
-                <button class="btn btn-secondary campaign-btn" (click)="showMassMessageBox()">{{'campaign-message-candidates' | translate}}</button>
-                <button class="btn btn-secondary campaign-btn" (click)="showAddExternalCandidateBox()">{{'campaign-add-external-candidate' | translate}}</button>
-                <button class="btn btn-secondary campaign-btn campaign-btn-small" (click)="showCandidateGroupSelectionBox()"> Group</button>
+                <button class="btn btn-secondary arenella-btn campaign-btn" style="width:revert;" (click)="showMassMessageBox()">{{'campaign-message-candidates' | translate}}</button>
+                <button class="btn btn-secondary arenella-btn campaign-btn" style="width:revert;" (click)="showAddExternalCandidateBox()">{{'campaign-add-external-candidate' | translate}}</button>
+                <button class="btn btn-secondary arenella-btn campaign-btn campaign-btn-small" (click)="showCandidateGroupSelectionBox()"> Group</button>
               </div>
               <div style="clear:both;margin-bottom:10px;"></div>
             </div>
@@ -143,7 +143,7 @@
                   </tr>
                 }
               </table>
-              <button class="btn btn-secondary campaign-btn" (click)="showAddNotModal()">{{'campaign-add-note' | translate}}</button>
+              <button class="btn btn-secondary arenella-btn campaign-btn" (click)="showAddNotModal()">{{'campaign-add-note' | translate}}</button>
             </div>
           }
           <div style="clear:both;"></div>
@@ -168,7 +168,7 @@
                   </tr>
                 }
               </table>
-              <button class="btn btn-secondary campaign-btn" (click)="showAddDocumentModal()" style="float:right;">{{'campaign-add-document' | translate}}</button>
+              <button class="btn btn-secondary arenella-btn" (click)="showAddDocumentModal()" style="float:right;">{{'campaign-add-document' | translate}}</button>
               <div style="clear:both;"></div>
             </div>
           }
@@ -180,7 +180,7 @@
       <div class="campaign-box">
         <div class="role-box-header">
           @if (currentUserAdminForSelectedObject()) {
-            <button class="btn btn-secondary campaign-btn" (click)="showConfirmDeleteModal()" style="float:right;">{{'campaign-delete-role' | translate}}</button>
+            <button class="btn btn-secondary arenella-btn" (click)="showConfirmDeleteModal()" style="float:right;">{{'campaign-delete-role' | translate}}</button>
           }
           <h3>{{role.name}}</h3>
           <pre style="white-space:pre-line;font-family: Roboto, 'Helvetica Neue', sans-serif;">{{role.description}}</pre>
@@ -197,8 +197,8 @@
           </div>
           @if (showParticipants) {
             <div style="clear:both;margin-top:20px;">
-              <button class="btn btn-secondary campaign-btn" (click)="showAddParticipantBox()">{{'campaign-add-participant' | translate}}</button>
-              <button class="btn btn-secondary campaign-btn" (click)="deleteParticipation()">{{'campaign-delete-participant' | translate}}</button>
+              <button class="btn btn-secondary arenella-btn  campaign-btn" (click)="showAddParticipantBox()">{{'campaign-add-participant' | translate}}</button>
+              <button class="btn btn-secondary arenella-btn  campaign-btn" (click)="deleteParticipation()">{{'campaign-delete-participant' | translate}}</button>
               @for (participation of role.participations; track participation) {
                 <div class="participant-block {{getSelectedParticipantCSSClass(participation)}}" (click)="selectParticipation(participation)">
                   {{getParticipationNameFormatted(participation)}}
@@ -221,8 +221,8 @@
             </div>
             @if (showCandidates) {
               <div style="clear:both;margin-top:20px;">
-                <button class="btn btn-secondary campaign-btn campaing_candidate_btn_selectall" (click)="selectAllCandidates()">{{'campaign-select-all' | translate}}</button>
-                <button class="btn btn-secondary campaign-btn campaing_candidate_btn_selectall" (click)="deselectAllCandidates()">{{'campaign-deselect-all' | translate}}</button>
+                <button class="btn btn-secondary arenella-btn campaing_candidate_btn_selectall" (click)="selectAllCandidates()">{{'campaign-select-all' | translate}}</button>
+                <button class="btn btn-secondary arenella-btn campaign-btn campaing_candidate_btn_selectall" (click)="deselectAllCandidates()">{{'campaign-deselect-all' | translate}}</button>
                 <div class="candidate-table">
                   <table class="campaign-table">
                     <tr>
@@ -252,11 +252,11 @@
                 </div>
                 <div style="margin-bottom:10px;">
                   @if (currentUserAdminForSelectedObject()) {
-                    <button class="btn btn-secondary campaign-btn" (click)="deleteCandidates()">{{'campaign-remove-candidates' | translate}}</button>
+                    <button class="btn btn-secondary arenella-btn campaign-btn" style="width:revert;" (click)="deleteCandidates()">{{'campaign-remove-candidates' | translate}}</button>
                   }
-                  <button class="btn btn-secondary campaign-btn" (click)="showMassMessageBox()">{{'campaign-message-candidates' | translate}}</button>
-                  <button class="btn btn-secondary campaign-btn" (click)="showAddExternalCandidateBox()">{{'campaign-add-external-candidate' | translate}}</button>
-                  <button class="btn btn-secondary campaign-btn campaign-btn-small" (click)="showCandidateGroupSelectionBox()"> Group</button>
+                  <button class="btn btn-secondary arenella-btn campaign-btn" style="width:revert;" (click)="showMassMessageBox()">{{'campaign-message-candidates' | translate}}</button>
+                  <button class="btn btn-secondary arenella-btn campaign-btn" style="width:revert;" (click)="showAddExternalCandidateBox()">{{'campaign-add-external-candidate' | translate}}</button>
+                  <button class="btn btn-secondary arenella-btn campaign-btn campaign-btn-small" (click)="showCandidateGroupSelectionBox()"> Group</button>
                 </div>
                 <div style="clear:both;margin-bottom:10px;"></div>
               </div>
@@ -311,7 +311,7 @@
                       </tr>
                     }
                   </table>
-                  <button class="btn btn-secondary campaign-btn" (click)="showAddNotModal()">{{'campaign-add-note' | translate}}</button>
+                  <button class="btn btn-secondary arenella-btn campaign-btn" (click)="showAddNotModal()">{{'campaign-add-note' | translate}}</button>
                   <div style="clear:both;"></div>
                 </div>
               }
@@ -336,7 +336,7 @@
                       </tr>
                     }
                   </table>
-                  <button class="btn btn-secondary campaign-btn" (click)="showAddDocumentModal()">{{'campaign-add-document' | translate}}</button>
+                  <button class="btn btn-secondary arenella-btn campaign-btn" (click)="showAddDocumentModal()">{{'campaign-add-document' | translate}}</button>
                   <div style="clear:both;"></div>
                 </div>
               }
@@ -369,8 +369,8 @@
         <p>{{'campaign-please-confirm-delete' | translate}}.</p>
         <p>{{'campaign-actions-cannot-be-undone' | translate}}</p>
         <div class="campaign-popup-buttons">
-          <button class="btn btn-secondary campaign-popup-button" (click)="handleCancelDelete()">{{'cancel-btn' | translate}}</button>
-          <button class="btn btn-secondary campaign-popup-button" (click)="handleConfirmDelete()">{{'confirm-btn' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="handleCancelDelete()">{{'cancel-btn' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="handleConfirmDelete()">{{'confirm-btn' | translate}}</button>
         </div>
       </div>
     </dialog>
@@ -422,16 +422,16 @@
             }
             <div class="campaign-popup-buttons" style="margin-left:0px;	">
               @if (currentUserAdminForSelectedObject()) {
-                <button class="btn btn-secondary campaign-popup-button" (click)="addNote.close()" >{{'CLOSE' | translate}}</button>
+                <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="addNote.close()" >{{'CLOSE' | translate}}</button>
               }
               @if (currentUserAdminForSelectedObject()) {
-                <button class="btn btn-secondary campaign-popup-button" (click)="deleteNote()" 	 >{{'delete' | translate}}</button>
+                <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="deleteNote()" 	 >{{'delete' | translate}}</button>
               }
               @if (currentUserAdminForSelectedObject() && !editNote) {
-                <button class="btn btn-secondary campaign-popup-button" (click)="toggleEditNote()" >{{'EDIT' | translate}}</button>
+                <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="toggleEditNote()" >{{'EDIT' | translate}}</button>
               }
               @if (currentUserAdminForSelectedObject() && editNote) {
-                <button class="btn btn-secondary campaign-popup-button" (click)="updateNote()" 	  >{{'UPDATE' | translate}}</button>
+                <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="updateNote()" 	  >{{'UPDATE' | translate}}</button>
               }
             </div>
             <div style="clear:both;margin-top:10px;margin-bottom:10px;">
@@ -462,8 +462,8 @@
               </form>
             </div>
             <div class="campaign-popup-buttons" style="margin-left:0px;">
-              <button class="btn btn-secondary campaign-popup-button" (click)="closeAddNotModal()">{{'cancel-btn' | translate}}</button>
-              <button class="btn btn-secondary campaign-popup-button" (click)="handleAddNote()">{{'confirm-btn' | translate}}</button>
+              <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="closeAddNotModal()">{{'cancel-btn' | translate}}</button>
+              <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="handleAddNote()">{{'confirm-btn' | translate}}</button>
             </div>
           </div>
         }
@@ -513,8 +513,8 @@
             </form>
           </div>
           <div class="campaign-popup-buttons">
-            <button class="btn btn-secondary campaign-popup-button" (click)="handleCancelAddParticipant()">{{'cancel-btn' | translate}}</button>
-            <button class="btn btn-secondary campaign-popup-button" (click)="handleAddParticipant()">{{'confirm-btn' | translate}}</button>
+            <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="handleCancelAddParticipant()">{{'cancel-btn' | translate}}</button>
+            <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="handleAddParticipant()">{{'confirm-btn' | translate}}</button>
           </div>
         </div>
       }
@@ -547,8 +547,8 @@
           </form>
         </div>
         <div class="campaign-popup-buttons" style="margin-top:30px;">
-          <button class="btn btn-secondary campaign-popup-button" (click)="closeAddDocumentModal()">{{'cancel-btn' | translate}}</button>
-          <button class="btn btn-secondary campaign-popup-button" (click)="handleAddDocument()">{{'confirm-btn' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="closeAddDocumentModal()">{{'cancel-btn' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="handleAddDocument()">{{'confirm-btn' | translate}}</button>
         </div>
       </div>
     </dialog>
@@ -569,8 +569,8 @@
           </div>
         </div>
         <div class="campaign-popup-buttons">
-          <button class="btn btn-secondary campaign-popup-button" (click)="handleCancelMassMessageBox()">{{'cancel-btn' | translate}}</button>
-          <button class="btn btn-secondary campaign-popup-button" (click)="messageCandidates()">{{'SEND' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="handleCancelMassMessageBox()">{{'cancel-btn' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="messageCandidates()">{{'SEND' | translate}}</button>
         </div>
       </div>
     </dialog>
@@ -652,8 +652,8 @@
           </form>
         </div>
         <div class="modal-buttons" class="campaign-box-external-message-body-buttons">
-          <button class="btn btn-secondary campaign-btn" (click)="closeExternalMessageBox()">{{'cancel-btn' | translate}}</button>
-          <button class="btn btn-secondary campaign-btn" (click)="handleMessageExternalCandidate()">>{{'SEND' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn campaign-btn" (click)="closeExternalMessageBox()">{{'cancel-btn' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn campaign-btn" (click)="handleMessageExternalCandidate()">>{{'SEND' | translate}}</button>
         </div>
       </div>
     </dialog>

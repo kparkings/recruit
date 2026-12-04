@@ -8,12 +8,12 @@
       </div>
       <div class="campaign-selection-panel">
         @for (campaign of campaigns; track campaign) {
-          <div (click)="selectCampaign(campaign)" class="campaigns-notifications-{{campaign.hasUnreadNotifications}}">
+          <div (click)="selectCampaign(campaign)">
             @if (getCampaignNameFormatted(campaign.name).length <= 25) {
-              <div class="campaign-selection">{{getCampaignNameFormatted(campaign.name)}}</div>
+              <div class="campaign-selection campaigns-notifications-{{campaign.hasUnreadNotifications}}">{{getCampaignNameFormatted(campaign.name)}}</div>
             }
             @if (getCampaignNameFormatted(campaign.name).length > 25) {
-              <div class="campaign-selection campaign-selection-small-text">{{getCampaignNameFormatted(campaign.name)}}</div>
+              <div class="campaign-selection campaign-selection-small-text campaigns-notifications-{{campaign.hasUnreadNotifications}}">{{getCampaignNameFormatted(campaign.name)}}</div>
             }
           </div>
         }
@@ -31,27 +31,27 @@
       <div class="campaign-selection-panel">
         @if (selectedCampaign !== undefined) {
           <div>
-            <div class="campaigns-notifications-{{selectedCampaign.hasUnreadNotifications}}" class="campaigns-notifications-{{selectedCampaign.hasUnreadNotifications}}">
+            <div>
               @if (getCampaignNameFormatted(selectedCampaign.name).length <= 25) {
-                <div class="campaign-selection campaign-selected-{{selectedRole == undefined}}" (click)="selectCampaign(selectedCampaign)">{{getCampaignNameFormatted(selectedCampaign.name)}}</div>
+                <div class="campaign-selection campaign-selected-{{selectedRole == undefined}} campaigns-notifications-{{selectedCampaign.hasUnreadNotifications}}" (click)="selectCampaign(selectedCampaign)">{{getCampaignNameFormatted(selectedCampaign.name)}}</div>
               }
               @if (getCampaignNameFormatted(selectedCampaign.name).length > 25) {
-                <div  class="campaign-selection campaign-selection-small-text campaign-selected-{{selectedRole == undefined}}" (click)="selectCampaign(selectedCampaign)">{{getCampaignNameFormatted(selectedCampaign.name)}}</div>
+                <div  class="campaign-selection campaign-selection-small-text campaign-selected-{{selectedRole == undefined}} campaigns-notifications-{{selectedCampaign.hasUnreadNotifications}}" (click)="selectCampaign(selectedCampaign)">{{getCampaignNameFormatted(selectedCampaign.name)}}</div>
               }
             </div>
             @for (role of selectedCampaign.roles; track role) {
-              <div class="campaigns-notifications-{{role.hasUnreadNotifications}}">
+              <div>
                 @if (getCampaignNameFormatted(role.name).length <= 25) {
-                  <div class="campaign-selection role-selection role-selected-{{selectedRole && role.id == selectedRole.id}}" (click)="selectRole(role)">{{getCampaignNameFormatted(role.name)}}</div>
+                  <div class="campaign-selection role-selection role-selected-{{selectedRole && role.id == selectedRole.id}} campaigns-notifications-{{role.hasUnreadNotifications}}" (click)="selectRole(role)">{{getCampaignNameFormatted(role.name)}}</div>
                 }
                 @if (getCampaignNameFormatted(role.name).length > 25) {
-                  <div  class="campaign-selection campaign-selection-small-text role-selection role-selected-{{selectedRole && role.id == selectedRole.id}}" (click)="selectRole(role)">{{getCampaignNameFormatted(role.name)}}</div>
+                  <div  class="campaign-selection campaign-selection-small-text role-selection role-selected-{{selectedRole && role.id == selectedRole.id}} campaigns-notifications-{{role.hasUnreadNotifications}}" (click)="selectRole(role)">{{getCampaignNameFormatted(role.name)}}</div>
                 }
               </div>
             }
             @if (showAddCandidateButton) {
               <div style="width:510px;">
-                <button class="btn btn-secondary" style="float:right;" (click)="addCandidateToCampaign()">{{'campaign-select-add-candidate' | translate}}</button>
+                <button class="btn btn-secondary arenella-btn" style="float:right;" (click)="addCandidateToCampaign()">{{'campaign-select-add-candidate' | translate}}</button>
               </div>
             }
           </div>
@@ -85,8 +85,8 @@
         </form>
       </div>
       <div>
-        <button class="btn btn-secondary campaign-selectionbox-btn" (click)="addNewCampaign()">{{'SAVE' | translate}}</button>
-        <button class="btn btn-secondary campaign-selectionbox-btn" (click)="listCampaigns()">{{'cancel-btn' | translate}}</button>
+        <button class="btn btn-secondary arenella-btn campaign-selectionbox-btn" (click)="addNewCampaign()">{{'SAVE' | translate}}</button>
+        <button class="btn btn-secondary arenella-btn campaign-selectionbox-btn" (click)="listCampaigns()">{{'cancel-btn' | translate}}</button>
       </div>
     </div>
   }
@@ -112,8 +112,8 @@
         </form>
       </div>
       <div>
-        <button class="btn btn-secondary campaign-selectionbox-btn" (click)="addNewRole()">{{'SAVE' | translate}}</button>
-        <button class="btn btn-secondary campaign-selectionbox-btn" (click)="showRoleList()">{{'cancel-btn' | translate}}</button>
+        <button class="btn btn-secondary arenella-btn  campaign-selectionbox-btn" (click)="addNewRole()">{{'SAVE' | translate}}</button>
+        <button class="btn btn-secondary arenella-btn campaign-selectionbox-btn" (click)="showRoleList()">{{'cancel-btn' | translate}}</button>
       </div>
     </div>
   }

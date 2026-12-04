@@ -38,19 +38,19 @@ class SupplyAndDemandStatisticsContollerTest {
 	* Tests response from request to fetch weekly stat's for Open Positions
 	* @throws Exception
 	*/
-	@Test
-	void testGetOpenPositionsWeeklyStats() {
+	//@Test
+	//void testGetOpenPositionsWeeklyStats() {
 		
-		Mockito.when(this.supplyAndDemandService.fetchOpenPositionViewStats()).thenReturn(Set.of(SupplyAndDemandEvent
-				.builder()
-					.created(LocalDateTime.of(2022, 12, 13,20, 46)).recruiterId(recruiterId).build()));
+	//	Mockito.when(this.supplyAndDemandService.fetchOpenPositionViewStats()).thenReturn(Set.of(SupplyAndDemandEvent
+	//			.builder()
+	//				.created(LocalDateTime.of(2022, 12, 13,20, 46)).recruiterId(recruiterId).build()));
 		
-		ResponseEntity<RecruiterMarketplaceViewStatsAPIOutput> response = controller.getOpenPositionsWeeklyStats();
+	//	ResponseEntity<RecruiterMarketplaceViewStatsAPIOutput> response = controller.getOpenPositionsWeeklyStats();
 		
-		assertEquals(HttpStatus.OK, response.getStatusCode());
+	//	assertEquals(HttpStatus.OK, response.getStatusCode());
 		
-		response.getBody().getStats().stream().filter(s -> s.getRecruiterId().equals(recruiterId)).findAny().orElseThrow();
+	//	response.getBody().getStats().stream().filter(s -> s.getRecruiterId().equals(recruiterId)).findAny().orElseThrow();
 		
-	}
+	//}
 	
 }

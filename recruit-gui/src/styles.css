@@ -5,6 +5,7 @@
 
   --background:linear-gradient(90deg, #090909 0%, #222527 100%);
   --background-reversed:linear-gradient(90deg, #222527 0%, #090909 100%);
+  --backround-secondary:linear-gradient(90deg, #505050 0%, #787878 100%);
   --primary-color:lightgrey;
   --secondary-color:red;
   --navbar-background:black;
@@ -17,6 +18,7 @@
   --charts-background-secondary:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
   --filter-color:darkgrey;
   --filter-border:solid 2px darkgrey;
+  --filter-border-selected:solid 2px #ff0028;
   --filter-color-unselected:linear-gradient(90deg, #090909 0%, #222527 100%);
   --filter-color-selected:linear-gradient(90deg, #ff0028 0%, #ff004f 100%);
   --underline-border:2px solid grey;
