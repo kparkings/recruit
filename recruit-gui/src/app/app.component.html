@@ -4,7 +4,7 @@
 <div class="mobile-only-element">
   <span class="material-icons" style="width:100%;">
 
-	@if (isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
+	@if (!isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
     <a class="mobile-menu-bar-icon" style="text-decoration:none; cursor:pointer; color:var(--primary-colour);float:left;margin-left:10px;margin-top:5px;" (click)="toggleMobileMenuOpt()">
       menu
     </a>

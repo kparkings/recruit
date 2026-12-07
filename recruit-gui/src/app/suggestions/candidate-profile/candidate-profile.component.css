@@ -16,7 +16,7 @@
 	height:10px;
 }
 
-suggestion-perception-excellent{
+.suggestion-perception-excellent{
 	background:var(--accuracy-bar-background);
 	width:90%;
 	height:10px;
