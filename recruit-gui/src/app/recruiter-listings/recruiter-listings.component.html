@@ -9,6 +9,7 @@
         @case ('list') {
           <div>
             <div class="action-buttons">
+         
               @if (passedCreditCheck) {
                 <button 	(click)="showAdd()" 					class="btn btn-secondary arenella-btn">{{'arenella-recruiter-listing-btn-add-job' | translate}}</button>
               }
@@ -16,12 +17,12 @@
                 <button 	(click)="showNoCredits()" 				class="btn btn-secondary arenella-btn">{{'arenella-recruiter-listing-btn-add-job' | translate}}</button>
               }
               @if (passedCreditCheck) {
-                <button   (click)="showFilterByJobSpecDialog()"	class="btn btn-secondary arenella-btn">{{'arenella-recruiter-listing-btn-create-from-spec' | translate}}</button>
+                <button   (click)="showFilterByJobSpecDialog()"		class="btn btn-secondary arenella-btn">{{'arenella-recruiter-listing-btn-create-from-spec' | translate}}</button>
               }
               @if (!passedCreditCheck) {
-                <button  (click)="showNoCredits()"				class="btn btn-secondary arenella-btn">{{'arenella-recruiter-listing-btn-create-from-spec' | translate}}</button>
+                <button  (click)="showNoCredits()"					class="btn btn-secondary arenella-btn">{{'arenella-recruiter-listing-btn-create-from-spec' | translate}}</button>
               }
-              <button routerLink="/listing" 												class="btn btn-secondary arenella-btn">{{'arenella-recruiter-listing-btn-back' | translate}}</button>
+              <button routerLink="/listing" 						class="btn btn-secondary arenella-btn">{{'arenella-recruiter-listing-btn-back' | translate}}</button>
             </div>
             <div class="listing-pane">
               @for (listing of listings; track listing) {

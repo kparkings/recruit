@@ -102,6 +102,7 @@ export class AppComponent {
 		this.creditsService.hasTokens().subscribe(tokens => {
 			if (tokens == false) {
 				this.updateTokenCounts();
+				console.log("TOK - EE");
 				this.popupsService.openModal(this.noCreditsBox);
 				
 			}

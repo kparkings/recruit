@@ -230,8 +230,9 @@ export class RecruiterListingsComponent implements OnInit {
 			this.newListingFormBean.get("experienceYears")?.setValue(extractedFilters.experienceGTE);
 			this.newListingFormBean.get("country")?.setValue(country);
 			
+			
 			extractedFilters.languages.forEach(lang => {
-				this.newListingFormBean.get(lang)?.setValue(lang);
+				this.newListingFormBean.get(lang)?.setValue(true);
 			});
 			
 			this.newListingFormBean.get("description")?.setValue(extractedFilters.extractedText);
@@ -575,7 +576,9 @@ export class RecruiterListingsComponent implements OnInit {
 								rate, 			
 								currency, 		
 								false).subscribe( data => {
-									//this.showMPBox();
+									this.reset();
+									this.fetchListings();
+									this.showList();
 									this.inProcessOfPublishing = false;
 								}, err => {
 									this.inProcessOfPublishing = false;
