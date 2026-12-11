@@ -20,6 +20,7 @@ export class CampaignsComponent {
 	@ViewChild(SelectionboxComponent) 								public selectionBox!:SelectionboxComponent;
 	@ViewChild('confirmDelete', 				{static:true})		public confirmDeleteBox!: ElementRef<HTMLDialogElement>;
 	@ViewChild('addNote', 						{static:true})		public addNoteBox!: ElementRef<HTMLDialogElement>;
+	@ViewChild('addCandidateNote', 				{static:true})		public addCandidateNoteBox!: ElementRef<HTMLDialogElement>;
 	@ViewChild('addDocument', 					{static:true})		public addDocumentBox!: ElementRef<HTMLDialogElement>;
 	@ViewChild('addParticipant',				{static:true }) 	public participantDialogBox!: ElementRef<HTMLDialogElement>;
 	@ViewChild('massMessageBox',				{static:true}) 		public massMessageBox!: ElementRef<HTMLDialogElement>;
@@ -88,6 +89,10 @@ export class CampaignsComponent {
 		jobTitle: new UntypedFormControl(),
 		email: new UntypedFormControl(),
 	});
+	
+	public candidateNoteForm:UntypedFormGroup = new UntypedFormGroup({
+		notes: new UntypedFormControl(),
+	});	
 	
 	/**
 	* When a new Campaign is selected an event is emmited. This is the 
@@ -170,6 +175,16 @@ export class CampaignsComponent {
 		this.note = note;
 		this.editNote = false;
 		this.addNoteBox.nativeElement.showModal();
+	}
+	
+	/**
+	* Shows the CandidateNote  box 
+	*/
+	public showCandidateNote(candidate:SelectableCandidate):void {
+		this.candidateToUpdateForNotes = candidate; 
+		this.candidateNoteForm.get("notes")?.value;
+		this.addCandidateNoteBox.nativeElement.showModal();
+
 	}
 	
 	/**
@@ -295,6 +310,7 @@ export class CampaignsComponent {
 	
 	
 	public candidateToUpdateForGroup:SelectableCandidate | undefined;
+	public candidateToUpdateForNotes:SelectableCandidate | undefined;
 	
 	/**
 	* Sets the Candiadte whose Group is being changed. This is the version where a single 
@@ -935,7 +951,34 @@ export class CampaignsComponent {
 		return backendUrl;
 		
 	}
-
+	
+	/**
+	* Updates the notes for the candidate 
+	*/
+	public updateCandidateNote():void{
+		
+		if (this.campaign == undefined) {
+			return;
+		}
+				
+		let roleId = undefined;
+				
+		if (this.role) {
+			roleId = this.role.id;
+		}
+		
+		if (this.candidateToUpdateForNotes == undefined) {
+			return;
+		}
+				
+		let notes = this.candidateNoteForm.get("notes")?.value;
+		
+		
+		this.campaignService.updateCandidateNote(this.campaign.id, roleId, this.candidateToUpdateForNotes.candidate.id, notes).subscribe(res => {
+			this.addCandidateNoteBox.nativeElement.close();
+		});
+		
+	}
 	
 }
 

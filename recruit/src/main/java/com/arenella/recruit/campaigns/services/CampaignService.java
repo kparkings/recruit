@@ -298,5 +298,14 @@ public interface CampaignService {
 	* @param currentUser		- Id of authenticated user
 	*/
 	public void disassociateListingWithCampaign(UUID campaignListingId, UUID campaignId, UUID roleId, String currentUser);
+
+	/**
+	* Updates the Notes for a specific Candidate for a specific Campaign or Role
+	* @param campaignId 	- Id of the Campaign the Candidate is associated with
+	* @param roleId     	- If Role level the Id of the Role the Candidate is associated with
+	* @param notes			- Notes relating to the Candidate
+	* @param currentUser	- Id of authenticated User
+	*/
+	void updateCandidateNotes(UUID campaignId, UUID roleId, String notes, String currentUser);
 	
 } 

@@ -70,11 +70,12 @@
                       </td>
                       <td>{{candidate.candidate.jobTitle}}</td>
                       <td>
+                      	<div style="float:right" (click)="showCandidateNote(candidate)"><mat-icon>assignment</mat-icon></div>
                         @if (candidate.candidate.type != 'EXTERNAL') {
-                          <div class="chat-icon material-icons public-chat-option campaign-candidate-notification-{{candidate.candidate.hasUnreadIMmessage}}" (click)="openChat(candidate.candidate)">chat</div>
+                          <div style="float:right" class="chat-icon material-icons public-chat-option campaign-candidate-notification-{{candidate.candidate.hasUnreadIMmessage}}" (click)="openChat(candidate.candidate)">chat</div>
                         }
                         @if (candidate.candidate.type == 'EXTERNAL' && candidate.candidate.deletedFromSystem == false) {
-                          <div class="chat-icon material-icons public-chat-option" (click)="showExternalCandidateMessageBox(candidate.candidate)">email</div>
+                          <div style="float:right" class="chat-icon material-icons public-chat-option" (click)="showExternalCandidateMessageBox(candidate.candidate)">email</div>
                         }
                       </td>
                     </tr>
@@ -239,11 +240,12 @@
                         </td>
                         <td>{{candidate.candidate.jobTitle}}</td>
                         <td>
+                       	  <div style="float:right" (click)="showCandidateNote(candidate)"><mat-icon>assignment</mat-icon></div>
                           @if (candidate.candidate.type != 'EXTERNAL') {
-                            <div class="chat-icon material-icons public-chat-option campaign-candidate-notification-{{candidate.candidate.hasUnreadIMmessage}}" (click)="openChat(candidate.candidate)">chat</div>
+                            <div style="float:right" class="chat-icon material-icons public-chat-option campaign-candidate-notification-{{candidate.candidate.hasUnreadIMmessage}}" (click)="openChat(candidate.candidate)">chat</div>
                           }
                           @if (candidate.candidate.type == 'EXTERNAL' && candidate.candidate.deletedFromSystem == false) {
-                            <div class="chat-icon material-icons public-chat-option" (click)="showExternalCandidateMessageBox(candidate.candidate)">email</div>
+                            <div style="float:right" class="chat-icon material-icons public-chat-option" (click)="showExternalCandidateMessageBox(candidate.candidate)">email</div>
                           }
                         </td>
                       </tr>
@@ -653,7 +655,7 @@
         </div>
         <div class="modal-buttons" class="campaign-box-external-message-body-buttons">
           <button class="btn btn-secondary arenella-btn campaign-btn" (click)="closeExternalMessageBox()">{{'cancel-btn' | translate}}</button>
-          <button class="btn btn-secondary arenella-btn campaign-btn" (click)="handleMessageExternalCandidate()">>{{'SEND' | translate}}</button>
+          <button class="btn btn-secondary arenella-btn campaign-btn" (click)="handleMessageExternalCandidate()">{{'SEND' | translate}}</button>
         </div>
       </div>
     </dialog>
@@ -726,3 +728,44 @@
     </div>
 
   </dialog>
+  
+   <!-- Add Candidate Note Box -->
+    <dialog #addCandidateNote>
+      <!--  Options -->
+      <div class="modal-header">
+        @if (!note) {
+          <h4 class="modal-title">{{'campaign-add-note' | translate}}</h4>
+        }
+        @if (note) {
+          <h4 class="modal-title">{{note.title}}</h4>
+        }
+        <div class="filter-close-box" (click)="addCandidateNote.close()">X</div>
+      </div>
+      <div class="modal-body" style="width:700px;height:430px;">
+
+          <div style="text-align:left;">
+               <div>
+                <div style="width:650px;margin: 0 auto;text-align:left;">
+                  <form [formGroup]="candidateNoteForm">
+                    <table style="margin-top:20px;margin-bottom:20px;width:650px;">
+                      <tr>
+                        <td>
+                          <textarea formControlName="text" style="width:100%; height:290px;"></textarea>
+                        </td>
+                      </tr>
+                    </table>
+                  </form>
+                </div>
+              </div>
+           
+            <div class="campaign-popup-buttons" style="margin-left:0px;	">
+                <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="addCandidateNote.close()">{{'CLOSE' | translate}}</button>
+                <button class="btn btn-secondary arenella-btn campaign-popup-button" (click)="updateCandidateNote()">{{'UPDATE' | translate}}</button>
+             </div>
+            <div style="clear:both;margin-top:10px;margin-bottom:10px;">
+            </div>
+          </div>
+     
+
+      </div>
+    </dialog>

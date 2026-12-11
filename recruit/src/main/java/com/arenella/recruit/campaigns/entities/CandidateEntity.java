@@ -65,6 +65,9 @@ public class CandidateEntity {
 	@Column(name="ext_candidate_role_id")
 	private UUID roleId;
 	
+	@Column(name="notes")
+	private String notes;
+	
 	/**
 	* Default constructor 
 	*/
@@ -91,6 +94,7 @@ public class CandidateEntity {
 		this.createdBy 						= builder.createdBy;
 		this.campaignId 					= builder.campaignId;
 		this.roleId 						= builder.roleId;
+		this.notes							= builder.notes;
 	}
 	
 	/**
@@ -219,6 +223,15 @@ public class CandidateEntity {
 	}
 	
 	/**
+	* Returns any notes added by the recruiter relating to the 
+	* Candidate
+	* @return Note on the candidate
+	*/
+	public String getNotes() {
+		return this.notes;
+	}
+	
+	/**
 	* Returns a builder for the class
 	* @return Builder for the class
 	*/
@@ -245,6 +258,7 @@ public class CandidateEntity {
 		private String 				createdBy;
 		private UUID 				campaignId;
 		private UUID 				roleId;
+		private String				notes;
 		
 		/**
 		* Sets the Id of the Candidate
@@ -392,6 +406,16 @@ public class CandidateEntity {
 		}
 		
 		/**
+		* Sets any notes relating to the Candidate 
+		* @param notes - Notes on the Candidate
+		* @return Builder
+		*/
+		public CandidateEntityBuilder notes(String notes) {
+			this.notes = notes;
+			return this;
+		}
+		
+		/**
 		* Returns an initialized instance 
 		* @return initialized instance
 		*/
@@ -423,6 +447,7 @@ public class CandidateEntity {
 					.createdBy(entity.getCreatedBy())
 					.campaignId(entity.getCampaignId().orElse(null))
 					.roleId(entity.getRoleId().orElse(null))
+					.notes(entity.getNotes())
 				.build();
 	}
 	
@@ -448,6 +473,7 @@ public class CandidateEntity {
 					.createdBy(candidate.getCreatedBy())
 					.campaignId(candidate.getCampaignId().orElse(null))
 					.roleId(candidate.getRoleId().orElse(null))
+					.notes(candidate.getNotes())
 				.build();
 	}
 	

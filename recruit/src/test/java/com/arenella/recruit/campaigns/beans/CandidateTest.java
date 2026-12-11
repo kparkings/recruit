@@ -8,7 +8,6 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 import com.arenella.recruit.campaigns.beans.Candidate.Type;
-import com.arenella.recruit.campaigns.entities.CandidateEntity;
 
 /**
 * Unit tests for the Candidate class 
@@ -23,12 +22,13 @@ class CandidateTest {
 	private static final String 			JOB_TITLE 						= "Java Developer";
 	private static final String 			EMAIL 							= "kparkings@gmail.com";
 	private static final boolean 			DELETED_FROM_SYSTEM 			= false;
-	public static final LocalDateTime 		CREATED 						= LocalDateTime.of(2026, 9, 4, 18, 13, 01);
-	public static final LocalDateTime 		LAST_DATA_RETENTION_AGREEMENT 	= LocalDateTime.of(2026, 9, 4, 19, 13, 01);
-	public static final LocalDateTime 		LAST_DATA_RETENTION_EMAIL 		= LocalDateTime.of(2026, 9, 15, 12, 58, 01);
-	public static final String				CREATED_BY						= "rec1";
-	public static final UUID				CAMPAIGN_ID 					= UUID.randomUUID();
-	public static final UUID				ROLE_ID							= UUID.randomUUID();
+	private static final LocalDateTime 		CREATED 						= LocalDateTime.of(2026, 9, 4, 18, 13, 01);
+	private static final LocalDateTime 		LAST_DATA_RETENTION_AGREEMENT 	= LocalDateTime.of(2026, 9, 4, 19, 13, 01);
+	private static final LocalDateTime 		LAST_DATA_RETENTION_EMAIL 		= LocalDateTime.of(2026, 9, 15, 12, 58, 01);
+	private static final String				CREATED_BY						= "rec1";
+	private static final UUID				CAMPAIGN_ID 					= UUID.randomUUID();
+	private static final UUID				ROLE_ID							= UUID.randomUUID();
+	private static final String				NOTES							= "some notes";
 	
 	/**
 	* Tests Construction based upon a Builder 
@@ -52,6 +52,7 @@ class CandidateTest {
 					.dataRetentionRenewalEmailSent(LAST_DATA_RETENTION_EMAIL)
 					.campaignId(CAMPAIGN_ID)
 					.roleId(ROLE_ID)
+					.notes(NOTES)
 				.build();
 		
 		assertEquals(ID, 								candidate.getId());
@@ -68,122 +69,8 @@ class CandidateTest {
 		assertEquals(CREATED_BY, 						candidate.getCreatedBy());
 		assertEquals(CAMPAIGN_ID, 						candidate.getCampaignId().orElseThrow());
 		assertEquals(ROLE_ID, 							candidate.getRoleId().orElseThrow());
+		assertEquals(NOTES, 							candidate.getNotes());
 		
-	}
-	
-	/**
-	* Tests conversion from Entity to Domain representation
-	*/
-	@Test
-	void testFromEntity() {
-		
-		Candidate candidate = Candidate
-				.builder()
-					.id(ID)
-					.type(TYPE)
-					.firstName(FIRST_NAME)
-					.surname(SURNAME)
-					.countryCode(COUNTRY_CODE)
-					.jobTitle(JOB_TITLE)
-					.email(EMAIL)
-					.created(CREATED)
-					.createdBy(CREATED_BY)
-					.lastDataRetentionConfirmation(LAST_DATA_RETENTION_AGREEMENT)
-					.deletedFromSystem(DELETED_FROM_SYSTEM)
-					.dataRetentionRenewalEmailSent(LAST_DATA_RETENTION_EMAIL)
-					.campaignId(CAMPAIGN_ID)
-					.roleId(ROLE_ID)
-				.build();
-		
-		assertEquals(ID, 								candidate.getId());
-		assertEquals(TYPE, 								candidate.getType());
-		assertEquals(FIRST_NAME, 						candidate.getFirstName());
-		assertEquals(SURNAME, 							candidate.getSurname());
-		assertEquals(COUNTRY_CODE, 						candidate.getCountryCode());
-		assertEquals(JOB_TITLE, 						candidate.getJobTitle());
-		assertEquals(EMAIL, 							candidate.getEmail());
-		assertEquals(CREATED, 							candidate.getCreated());
-		assertEquals(LAST_DATA_RETENTION_AGREEMENT, 	candidate.getLastDataRetentionConfirmation().orElseThrow());
-		assertEquals(DELETED_FROM_SYSTEM, 				candidate.isDeleteFromSystem());
-		assertEquals(LAST_DATA_RETENTION_EMAIL, 		candidate.getDataRetentionRenewalEmailSent().orElseThrow());
-		assertEquals(CREATED_BY, 						candidate.getCreatedBy());
-		assertEquals(CAMPAIGN_ID, 						candidate.getCampaignId().orElseThrow());
-		assertEquals(ROLE_ID, 							candidate.getRoleId().orElseThrow());
-		
-		CandidateEntity entity = CandidateEntity.toEntity(candidate);
-		
-		assertEquals(ID, 								entity.getId());
-		assertEquals(TYPE, 								entity.getType());
-		assertEquals(FIRST_NAME, 						entity.getFirstName());
-		assertEquals(SURNAME, 							entity.getSurname());
-		assertEquals(COUNTRY_CODE, 						entity.getCountryCode());
-		assertEquals(JOB_TITLE, 						entity.getJobTitle());
-		assertEquals(EMAIL, 							entity.getEmail());
-		assertEquals(CREATED, 							entity.getCreated());
-		assertEquals(LAST_DATA_RETENTION_AGREEMENT, 	entity.getLastDataRetentionConfirmation().orElseThrow());
-		assertEquals(DELETED_FROM_SYSTEM, 				entity.isDeleteFromSystem());
-		assertEquals(LAST_DATA_RETENTION_EMAIL, 		entity.getDataRetentionRenewalEmailSent().orElseThrow());
-		assertEquals(CREATED_BY, 						entity.getCreatedBy());
-		assertEquals(CAMPAIGN_ID, 						entity.getCampaignId().orElseThrow());
-		assertEquals(ROLE_ID, 							entity.getRoleId().orElseThrow());
-		
-	}
-	
-	/**
-	* Tests conversion from Domain to Entity representation 
-	*/
-	@Test
-	void testToEntity() {
-	
-		CandidateEntity entity = CandidateEntity
-				.builder()
-					.id(ID)
-					.type(TYPE)
-					.firstName(FIRST_NAME)
-					.surname(SURNAME)
-					.countryCode(COUNTRY_CODE)
-					.jobTitle(JOB_TITLE)
-					.email(EMAIL)
-					.created(CREATED)
-					.createdBy(CREATED_BY)
-					.lastDataRetentionConfirmation(LAST_DATA_RETENTION_AGREEMENT)
-					.deletedFromSystem(DELETED_FROM_SYSTEM)
-					.dataRetentionRenewalEmailSent(LAST_DATA_RETENTION_EMAIL)
-					.campaignId(CAMPAIGN_ID)
-					.roleId(ROLE_ID)
-				.build();
-		
-		assertEquals(ID, 								entity.getId());
-		assertEquals(TYPE, 								entity.getType());
-		assertEquals(FIRST_NAME, 						entity.getFirstName());
-		assertEquals(SURNAME, 							entity.getSurname());
-		assertEquals(COUNTRY_CODE, 						entity.getCountryCode());
-		assertEquals(JOB_TITLE, 						entity.getJobTitle());
-		assertEquals(EMAIL, 							entity.getEmail());
-		assertEquals(CREATED, 							entity.getCreated());
-		assertEquals(LAST_DATA_RETENTION_AGREEMENT, 	entity.getLastDataRetentionConfirmation().orElseThrow());
-		assertEquals(DELETED_FROM_SYSTEM, 				entity.isDeleteFromSystem());
-		assertEquals(LAST_DATA_RETENTION_EMAIL, 		entity.getDataRetentionRenewalEmailSent().orElseThrow());
-		assertEquals(CREATED_BY, 						entity.getCreatedBy());
-		assertEquals(CAMPAIGN_ID, 						entity.getCampaignId().orElseThrow());
-		assertEquals(ROLE_ID, 							entity.getRoleId().orElseThrow());
-		
-		Candidate candidate = CandidateEntity.fromEntity(entity);
-		
-		assertEquals(ID, 								candidate.getId());
-		assertEquals(TYPE, 								candidate.getType());
-		assertEquals(FIRST_NAME, 						candidate.getFirstName());
-		assertEquals(SURNAME, 							candidate.getSurname());
-		assertEquals(COUNTRY_CODE, 						candidate.getCountryCode());
-		assertEquals(JOB_TITLE, 						candidate.getJobTitle());
-		assertEquals(EMAIL, 							candidate.getEmail());
-		assertEquals(CREATED, 							candidate.getCreated());
-		assertEquals(LAST_DATA_RETENTION_AGREEMENT, 	candidate.getLastDataRetentionConfirmation().orElseThrow());
-		assertEquals(DELETED_FROM_SYSTEM, 				candidate.isDeleteFromSystem());
-		assertEquals(LAST_DATA_RETENTION_EMAIL, 		candidate.getDataRetentionRenewalEmailSent().orElseThrow());
-		assertEquals(CREATED_BY, 						candidate.getCreatedBy());
-		assertEquals(CAMPAIGN_ID, 						candidate.getCampaignId().orElseThrow());
-		assertEquals(ROLE_ID, 							candidate.getRoleId().orElseThrow());
 	}
 	
 	/**
@@ -208,6 +95,7 @@ class CandidateTest {
 					.dataRetentionRenewalEmailSent(LAST_DATA_RETENTION_EMAIL)
 					.campaignId(CAMPAIGN_ID)
 					.roleId(ROLE_ID)
+					.notes(NOTES)
 				.build();
 		
 		assertEquals(ID, 								candidate.getId());
@@ -224,6 +112,7 @@ class CandidateTest {
 		assertEquals(CREATED_BY, 						candidate.getCreatedBy());
 		assertEquals(CAMPAIGN_ID, 						candidate.getCampaignId().orElseThrow());
 		assertEquals(ROLE_ID, 							candidate.getRoleId().orElseThrow());
+		assertEquals(NOTES, 							candidate.getNotes());
 		
 		Candidate clone = Candidate.builder().from(candidate).build();
 	
@@ -241,6 +130,7 @@ class CandidateTest {
 		assertEquals(CREATED_BY, 						clone.getCreatedBy());
 		assertEquals(CAMPAIGN_ID, 						clone.getCampaignId().orElseThrow());
 		assertEquals(ROLE_ID, 							clone.getRoleId().orElseThrow());
+		assertEquals(NOTES, 							clone.getNotes());
 		
 	}
 	

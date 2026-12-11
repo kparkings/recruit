@@ -26,6 +26,7 @@ public class Candidate {
 	private String 			createdBy;
 	private UUID 			campaignId;
 	private UUID 			roleId;
+	private String			notes;
 	
 	/**
 	* Constructor based upon a Builder
@@ -45,6 +46,7 @@ public class Candidate {
 		this.createdBy						= builder.createdBy;
 		this.campaignId						= builder.campaignId;
 		this.roleId							= builder.roleId;
+		this.notes							= builder.notes;
 		
 		Optional.ofNullable(builder.created).ifPresent(createdDate -> this.created = createdDate);
 		Optional.ofNullable(builder.dataRetentionRenewalEmailSent).ifPresent(emailSent -> this.dataRetentionRenewalEmailSent = emailSent);
@@ -177,6 +179,15 @@ public class Candidate {
 	}
 	
 	/**
+	* Returns any notes added by the recruiter relating to the 
+	* Candidate
+	* @return Note on the candidate
+	*/
+	public String getNotes() {
+		return this.notes;
+	}
+	
+	/**
 	* Returns a builder for the class
 	* @return Builder for the class
 	*/
@@ -203,6 +214,7 @@ public class Candidate {
 		private String 			createdBy;
 		private UUID 			campaignId;
 		private UUID 			roleId;
+		private String			notes;
 		
 		/**
 		* Populates builder with values from existing Candidate
@@ -225,6 +237,7 @@ public class Candidate {
 			this.createdBy						= candidate.createdBy;
 			this.campaignId						= candidate.campaignId;
 			this.roleId							= candidate.roleId;
+			this.notes							= candidate.notes;
 			
 			return this;
 		} 
@@ -374,6 +387,17 @@ public class Candidate {
 			this.roleId = roleId;
 			return this;
 		}
+		
+		/**
+		* Sets any notes relating to the Candidate 
+		* @param notes - Notes on the Candidate
+		* @return Builder
+		*/
+		public CandidateBuilder notes(String notes) {
+			this.notes = notes;
+			return this;
+		}
+
 		
 		/**
 		* Returns an initialized instance 

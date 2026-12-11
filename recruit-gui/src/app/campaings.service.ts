@@ -480,13 +480,42 @@ export class CampaingsService {
 				  
 		let backendUrl:string = environment.backendUrl +'campaign/'+campaignId+'/email/' + emailId+ '/read';
 
-		if(roleId) {
+		if (roleId) {
 			backendUrl = environment.backendUrl +'campaign/'+campaignId+'/role/'+roleId+'/email/'+emailId+'/read';
 		}
 		
 		return this.httpClient.put<void>(backendUrl, null, this.httpOptions);
 		
 	}
+	
+	/**
+	* Updates notes on a specific Candidate for a Campaign or Role 
+	*/
+	public updateCandidateNote(campaignId:string, roleId:string | undefined, candidateId:string, notes:string):Observable<any>{
+		
+		let command:UpdateCandidateNotes 	= new UpdateCandidateNotes(notes);
+		let backendUrl:string 				= environment.backendUrl +'campaign/'+campaignId+'/candidate/'+candidateId+'/notes/';
+
+		if (roleId) {
+			backendUrl = environment.backendUrl +'campaign/'+campaignId+'/role/'+roleId+'/candidate/'+candidateId+'/notes/';
+		}
+		
+		return this.httpClient.put<void>(backendUrl, command, this.httpOptions);
+		
+	}
+	
+}
+
+/**
+* Commnad to update the notes held on a Candidate 
+*/
+export class UpdateCandidateNotes{
+	
+	/**
+	* Constructor
+	* @param notes - Notes relating to the Candidate 
+	*/
+	constructor(public notes:string){}
 	
 }
 
@@ -733,7 +762,8 @@ export class Candidate{
 				public email:string,
 				public deletedFromSystem:boolean,
 				public hasUnreadIMmessage:boolean,
-				public group:string){}
+				public group:string,
+				public notes:string){}
 	
 }
 

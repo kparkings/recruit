@@ -23,6 +23,7 @@ public class CandidateAPIOutbound {
 	private boolean deletedFromSystem;
 	private boolean hasUnreadIMmessage;
 	private Group	group;
+	private String	notes;
 	
 	/**
 	* Constructor based upon a Builder
@@ -39,6 +40,7 @@ public class CandidateAPIOutbound {
 		this.deletedFromSystem 	= builder.deletedFromSystem;
 		this.hasUnreadIMmessage = builder.hasUnreadIMmessage;
 		this.group 				= builder.group;
+		this.notes				= builder.notes;
 	}
 	
 	/**
@@ -110,6 +112,14 @@ public class CandidateAPIOutbound {
 	}
 	
 	/**
+	* Returns any notes associated with the Candidate
+	* @return Notes on Candidate
+	*/
+	public String getNotes() {
+		return this.notes;
+	}
+	
+	/**
 	* If a Candidate has deleted their profile form the 
 	* system we need to delete their details. Their Candidate 
 	* record will be updated to remove identifying details but the 
@@ -154,6 +164,7 @@ public class CandidateAPIOutbound {
 		private boolean deletedFromSystem;
 		private boolean hasUnreadIMmessage;
 		private Group	group;
+		private String  notes;
 		
 		/**
 		* Populates the Builder with values from a Candidate 
@@ -169,6 +180,7 @@ public class CandidateAPIOutbound {
 			this.countryCode 		= candidate.getCountryCode();
 			this.jobTitle 			= candidate.getJobTitle();
 			this.email 				= candidate.getEmail();
+			this.notes				= candidate.getNotes();
 			this.deletedFromSystem 	= candidate.isDeleteFromSystem();
 			this.group				= candidateGroups.stream().filter(cg -> cg.getCandidateId().equals(candidate.getId())).findAny().map(sg -> sg.getGroup()).orElse(Group.GROUP0);
 			

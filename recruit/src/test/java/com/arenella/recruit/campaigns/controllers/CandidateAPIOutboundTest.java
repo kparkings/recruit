@@ -24,6 +24,7 @@ class CandidateAPIOutboundTest {
 	private static final String 	JOB_TITLE 				= "Java Developer";
 	private static final String 	EMAIL 					= "kparkings@gmail.com";
 	private static final boolean 	DELETED_FROM_SYSTEM 	= false;
+	private static final String		NOTES					= "some Notes";
 	
 	/**
 	* Tests Construction based upon a Builder 
@@ -41,6 +42,7 @@ class CandidateAPIOutboundTest {
 					.jobTitle(JOB_TITLE)
 					.email(EMAIL)
 					.deletedFromSystem(DELETED_FROM_SYSTEM)
+					.notes(NOTES)
 				.build();
 		
 		CandidateAPIOutbound outbound = CandidateAPIOutbound
@@ -57,6 +59,7 @@ class CandidateAPIOutboundTest {
 		assertEquals(EMAIL, 				outbound.getEmail());
 		assertEquals(DELETED_FROM_SYSTEM, 	outbound.isDeletedFromSystem());
 		assertEquals(Group.GROUP0, 			outbound.getGroup());
+		assertEquals(NOTES, 				outbound.getNotes());
 		
 	}
 	
@@ -75,6 +78,7 @@ class CandidateAPIOutboundTest {
 					.countryCode(COUNTRY_CODE)
 					.jobTitle(JOB_TITLE)
 					.email(EMAIL)
+					.notes(NOTES)
 					.deletedFromSystem(DELETED_FROM_SYSTEM)
 				.build();
 		
@@ -92,6 +96,7 @@ class CandidateAPIOutboundTest {
 		assertEquals(EMAIL, 				outbound.getEmail());
 		assertEquals(DELETED_FROM_SYSTEM, 	outbound.isDeletedFromSystem());
 		assertEquals(Group.GROUP3, 			outbound.getGroup());
+		assertEquals(NOTES, 				outbound.getNotes());
 		
 	}
 	

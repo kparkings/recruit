@@ -16,7 +16,7 @@ import tools.jackson.databind.annotation.JsonPOJOBuilder;
 public class UpdateGroupAPIInbound {
 
 	private Set<String> 	candidateIds;
-	private Group 		group;
+	private Group 			group;
 	
 	/**
 	* Constructor based upon a Builder

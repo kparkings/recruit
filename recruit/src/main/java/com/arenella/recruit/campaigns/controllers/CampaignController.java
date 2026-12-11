@@ -649,4 +649,30 @@ public class CampaignController {
 		return ResponseEntity.ok().build(); 
 	}
 	
+	/**
+	* Updates selected Campaign Candidates notes
+	* @return ResponseEntity
+	*/
+	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
+	@PutMapping(path="/campaign/{campaignId}/candidate/{candidateId}/notes/")
+	public ResponseEntity<Void> updateCampaignCandidateNotes(@RequestBody UpdateCandidateNotesAPIInbound command, @PathVariable("campaignId")UUID campaignId, @PathVariable("candidateId")String candidateId,Principal principal) {
+		
+		this.campaignService.updateCandidateNotes(campaignId, null, command.getNotes(), principal.getName());
+		
+		return ResponseEntity.ok().build(); 
+	}
+	
+	/**
+	* Updates selected Campaign Candidates notes
+	* @return ResponseEntity
+	*/
+	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
+	@PutMapping(path="/campaign/{campaignId}/role/{roleId}/candidate/{candidateId}/notes/")
+	public ResponseEntity<Void> updateRoleCandidateNotes(@RequestBody UpdateCandidateNotesAPIInbound command, @PathVariable("campaignId")UUID campaignId, @PathVariable("roleId")UUID roleId, @PathVariable("candidateId")String candidateId, Principal principal) {
+		
+		this.campaignService.updateCandidateNotes(campaignId, roleId, command.getNotes(), principal.getName());
+			
+		return ResponseEntity.ok().build(); 
+	}
+	
 }

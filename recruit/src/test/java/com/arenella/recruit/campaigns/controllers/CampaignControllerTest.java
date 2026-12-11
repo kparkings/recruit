@@ -9,7 +9,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.security.Principal;
 import java.time.LocalDateTime;
@@ -25,10 +24,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.core.io.ByteArrayResource;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.arenella.recruit.campaigns.beans.Campaign;
@@ -890,6 +887,43 @@ class CampaignControllerTest {
 		
 		assertEquals(HttpStatus.OK, response.getStatusCode());
 		
+	}
+	
+	/**
+	* Test endpoint to Update the Notes on a Candidate for a specific Campaign
+	*/
+	@Test
+	void testuUpdateCampaignCandidateNotesCampaign() {
+		
+		final String 	userId 			= "rec1";
+		final UUID 		campaignId 		= UUID.randomUUID();
+		final String 	candidateId 	= "1123";
+		final String 	notes 			= "some notes";
+		
+		when(this.mockPrincipal.getName()).thenReturn(userId);
+		
+		ResponseEntity<Void> response = controller.updateCampaignCandidateNotes(UpdateCandidateNotesAPIInbound.builder().notes(notes).build(), campaignId, candidateId, mockPrincipal);
+		
+		assertEquals(HttpStatus.OK, response.getStatusCode());
+	}
+	
+	/**
+	* Test endpoint to Update the Notes on a Candidate for a specific Role
+	*/
+	@Test
+	void testuUpdateCampaignCandidateNotesRole() {
+		
+		final String 	userId 			= "rec1";
+		final UUID 		campaignId 		= UUID.randomUUID();
+		final UUID 		roleId 			= UUID.randomUUID();
+		final String 	candidateId 	= "1123";
+		final String 	notes 			= "some notes";
+		
+		when(this.mockPrincipal.getName()).thenReturn(userId);
+		
+		ResponseEntity<Void> response = controller.updateRoleCandidateNotes(UpdateCandidateNotesAPIInbound.builder().notes(notes).build(), campaignId, roleId, candidateId, mockPrincipal);
+		
+		assertEquals(HttpStatus.OK, response.getStatusCode());
 	}
 	
 }

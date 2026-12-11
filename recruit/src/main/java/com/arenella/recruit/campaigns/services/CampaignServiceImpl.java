@@ -1014,5 +1014,11 @@ public class CampaignServiceImpl implements CampaignService{
 		//2. TODO: When email table is created we need to remove the emails
 		
 	}
+
+	@Override
+	public void updateCandidateNotes(UUID campaignId, UUID roleId, String notes, String currentUser) {
+		// TODO Auto-generated method stub
+		
+	}
 	
 }
