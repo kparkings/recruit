@@ -28,6 +28,9 @@ public class NoteEntity {
 	@Column(name="role_id")
 	private UUID 			roleId;
 	
+	@Column(name="candidate_id")
+	private String 			candidateId;
+	
 	@Column(name="created")
 	private LocalDateTime 	created;
 	
@@ -52,6 +55,7 @@ public class NoteEntity {
 		this.id 			= builder.id;
 		this.campaignId 	= builder.campaignId;
 		this.roleId 		= builder.roleId;
+		this.candidateId	= builder.candidateId;
 		this.created 		= builder.created;
 		this.title 			= builder.title;
 		this.text 			= builder.text;
@@ -82,6 +86,15 @@ public class NoteEntity {
 	*/
 	public Optional<UUID> getRoleId() {
 		return Optional.ofNullable(this.roleId);
+	}
+	
+	/**
+	* If the Note is associated with a Candidate returns 
+	* the Id of the Candidate
+	* @return Id of the Candidate
+	*/
+	public Optional<String> getCandidateId() {
+		return Optional.ofNullable(this.candidateId);
 	}
 	
 	/**
@@ -125,6 +138,7 @@ public class NoteEntity {
 		private UUID			id;
 		private UUID 			campaignId;
 		private UUID 			roleId;
+		private String			candidateId;
 		private LocalDateTime 	created;
 		private String 			title;
 		private String 			text;
@@ -157,6 +171,17 @@ public class NoteEntity {
 		*/
 		public NoteEntityBuilder roleId(UUID roleId) {
 			this.roleId = roleId;
+			return this;
+		}
+		
+		/**
+		* If the Note is associated with a specific Candidate, the Id of the
+		* Candidate
+		* @param candidateId - Id of the Candidate
+		* @return Builder
+		*/
+		public NoteEntityBuilder candidateId(String candidateId) {
+			this.candidateId = candidateId;
 			return this;
 		}
 		
@@ -212,6 +237,7 @@ public class NoteEntity {
 					.created(entity.getCreated())
 					.id(entity.getId())
 					.roleId(entity.getRoleId().orElse(null))
+					.candidateId(entity.getCandidateId().orElse(null))
 					.text(entity.getText())
 					.title(entity.getTitle().orElse(null))
 				.build();
@@ -229,6 +255,7 @@ public class NoteEntity {
 					.created(note.getCreated())
 					.id(note.getId())
 					.roleId(note.getRoleId().orElse(null))
+					.candidateId(note.getCandidateId().orElse(null))
 					.text(note.getText())
 					.title(note.getTitle().orElse(null))
 				.build();

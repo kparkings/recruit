@@ -491,18 +491,18 @@ export class CampaingsService {
 	/**
 	* Updates notes on a specific Candidate for a Campaign or Role 
 	*/
-	public updateCandidateNote(campaignId:string, roleId:string | undefined, candidateId:string, notes:string):Observable<any>{
+	//public updateCandidateNote(campaignId:string, roleId:string | undefined, candidateId:string, notes:string):Observable<any>{
 		
-		let command:UpdateCandidateNotes 	= new UpdateCandidateNotes(notes);
-		let backendUrl:string 				= environment.backendUrl +'campaign/'+campaignId+'/candidate/'+candidateId+'/notes/';
+	//	let command:UpdateCandidateNotes 	= new UpdateCandidateNotes(notes);
+	//	let backendUrl:string 				= environment.backendUrl +'campaign/'+campaignId+'/candidate/'+candidateId+'/notes/';
 
-		if (roleId) {
-			backendUrl = environment.backendUrl +'campaign/'+campaignId+'/role/'+roleId+'/candidate/'+candidateId+'/notes/';
-		}
+	//	if (roleId) {
+	//		backendUrl = environment.backendUrl +'campaign/'+campaignId+'/role/'+roleId+'/candidate/'+candidateId+'/notes/';
+	//	}
 		
-		return this.httpClient.put<void>(backendUrl, command, this.httpOptions);
+	//	return this.httpClient.put<void>(backendUrl, command, this.httpOptions);
 		
-	}
+	//}
 	
 }
 
@@ -794,6 +794,7 @@ export class Note{
 	constructor(public id:string,
 				public campaignId:string,
 				public roleId:string,
+				public candidateId:string,
 				public created:Date,
 				public title:string,
 				public text:string){}

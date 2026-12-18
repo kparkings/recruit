@@ -53,7 +53,6 @@ class CandidateEntityTest {
 					.createdBy(CREATED_BY)
 					.campaignId(CAMPAIGN_ID)
 					.roleId(ROLE_ID)
-					.notes(NOTES)
 				.build();
 		
 		assertEquals(ID, 								entity.getId());
@@ -70,7 +69,6 @@ class CandidateEntityTest {
 		assertEquals(CREATED_BY, 						entity.getCreatedBy());
 		assertEquals(CAMPAIGN_ID, 						entity.getCampaignId().orElseThrow());
 		assertEquals(ROLE_ID, 							entity.getRoleId().orElseThrow());
-		assertEquals(NOTES, 							entity.getNotes());
 		
 	}
 	
@@ -131,7 +129,6 @@ class CandidateEntityTest {
 		assertEquals(CREATED_BY, 						entity.getCreatedBy());
 		assertEquals(CAMPAIGN_ID, 						entity.getCampaignId().orElseThrow());
 		assertEquals(ROLE_ID, 							entity.getRoleId().orElseThrow());
-		assertEquals(NOTES, 							entity.getNotes());
 		
 	}
 	
@@ -157,7 +154,6 @@ class CandidateEntityTest {
 					.createdBy(CREATED_BY)
 					.campaignId(CAMPAIGN_ID)
 					.roleId(ROLE_ID)
-					.notes(NOTES)
 				.build();
 		
 		assertEquals(ID, 								entity.getId());
@@ -174,7 +170,6 @@ class CandidateEntityTest {
 		assertEquals(CREATED_BY, 						entity.getCreatedBy());
 		assertEquals(CAMPAIGN_ID, 						entity.getCampaignId().orElseThrow());
 		assertEquals(ROLE_ID, 							entity.getRoleId().orElseThrow());
-		assertEquals(NOTES, 							entity.getNotes());
 		
 		Candidate candidate = CandidateEntity.fromEntity(entity);
 		

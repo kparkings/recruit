@@ -14,6 +14,7 @@ public class Note {
 	private UUID			id;
 	private UUID 			campaignId;
 	private UUID 			roleId;
+	private String			candidateId;
 	private LocalDateTime 	created;
 	private String 			title;
 	private String 			text;
@@ -26,6 +27,7 @@ public class Note {
 		this.id 			= builder.id;
 		this.campaignId 	= builder.campaignId;
 		this.roleId 		= builder.roleId;
+		this.candidateId	= builder.candidateId;
 		this.created 		= builder.created;
 		this.title 			= builder.title;
 		this.text 			= builder.text;
@@ -56,6 +58,15 @@ public class Note {
 	*/
 	public Optional<UUID> getRoleId() {
 		return Optional.ofNullable(this.roleId);
+	}
+	
+	/**
+	* If the Note is associated with a Candidate returns 
+	* the Id of the Candidate
+	* @return Id of the Candidate
+	*/
+	public Optional<String> getCandidateId() {
+		return Optional.ofNullable(this.candidateId);
 	}
 	
 	/**
@@ -99,6 +110,7 @@ public class Note {
 		private UUID			id;
 		private UUID 			campaignId;
 		private UUID 			roleId;
+		private String			candidateId;
 		private LocalDateTime 	created;
 		private String 			title;
 		private String 			text;
@@ -114,6 +126,7 @@ public class Note {
 			this.id 			= note.id;
 			this.campaignId 	= note.campaignId;
 			this.roleId 		= note.roleId;
+			this.candidateId	= note.candidateId;
 			this.created		= note.created;
 			this.title 			= note.title;
 			this.text 			= note.text;
@@ -149,6 +162,17 @@ public class Note {
 		*/
 		public NoteBuilder roleId(UUID roleId) {
 			this.roleId = roleId;
+			return this;
+		}
+		
+		/**
+		* If the Note is associated with a specific Candidate, the Id of the
+		* Candidate
+		* @param candidateId - Id of the Candidate
+		* @return Builder
+		*/
+		public NoteBuilder candidateId(String candidateId) {
+			this.candidateId = candidateId;
 			return this;
 		}
 		

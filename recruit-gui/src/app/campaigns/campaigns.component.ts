@@ -127,6 +127,19 @@ export class CampaignsComponent {
 		return 0;
 	}
 	
+	
+	/**
+	* Returns the Notes for the selcted Role 
+	*/
+	public getRoleLevelNotes():Array<Note>{
+		
+		if (this.role == undefined){
+			return new Array<Note>();
+		}
+		
+		return this.role.notes?.filter(n => n.candidateId == undefined);
+	}
+	
 	/**
 	* When a new Role is selected an event is emmited. This is the 
 	* handler for that emitted event 
@@ -178,11 +191,35 @@ export class CampaignsComponent {
 	}
 	
 	/**
+	* Based on the selected Campaigin Role returns the Note for the selected
+	* Candidate. Remember a Candidate can appear in multiple Campaigins and Roles 
+	*/
+	public getCandidateNote(candidateId:string):Note | undefined {
+		
+		let note:Note|undefined;
+				
+		if (this.role) {
+			note = this.role.notes?.filter(n => n.candidateId == candidateId)[0];
+		} else {
+			note = this.campaign?.notes?.filter(n => n.roleId == undefined && n.candidateId == candidateId)[0];
+		}
+		
+		return note;
+				
+	}
+	
+	/**
 	* Shows the CandidateNote  box 
 	*/
 	public showCandidateNote(candidate:SelectableCandidate):void {
 		this.candidateToUpdateForNotes = candidate; 
-		this.candidateNoteForm.get("notes")?.value;
+		
+		let note:Note|undefined = this.getCandidateNote(candidate.candidate.id);
+		
+		if (note != undefined) {
+			this.candidateNoteForm.get("notes")?.setValue(note.text);
+		}
+		
 		this.addCandidateNoteBox.nativeElement.showModal();
 
 	}
@@ -534,7 +571,7 @@ export class CampaignsComponent {
 		
 		
 		if (this.campaign) {
-			return this.campaign?.notes.filter(n => n.roleId == undefined);	
+			return this.campaign?.notes.filter(n => n.roleId == undefined && n.candidateId == undefined);	
 		}
 		
 		return new Array<Note>();
@@ -957,24 +994,30 @@ export class CampaignsComponent {
 	*/
 	public updateCandidateNote():void{
 		
-		if (this.campaign == undefined) {
-			return;
-		}
+		//if (this.campaign == undefined) {
+		//	return;
+		//}
 				
-		let roleId = undefined;
+		//let roleId = undefined;
 				
-		if (this.role) {
-			roleId = this.role.id;
-		}
+		//if (this.role) {
+		//	roleId = this.role.id;
+		//}
 		
 		if (this.candidateToUpdateForNotes == undefined) {
 			return;
 		}
 				
-		let notes = this.candidateNoteForm.get("notes")?.value;
+		let text = this.candidateNoteForm.get("notes")?.value;
 		
+		let note:Note | undefined = this.getCandidateNote(this.candidateToUpdateForNotes.candidate.id);
 		
-		this.campaignService.updateCandidateNote(this.campaign.id, roleId, this.candidateToUpdateForNotes.candidate.id, notes).subscribe(res => {
+		if(note == undefined){
+			return;
+		}
+		
+		this.campaignService.updateNote(note.id, 'note', text).subscribe(res => {
+			this.selectionBox.refreshCampaign();
 			this.addCandidateNoteBox.nativeElement.close();
 		});
 		

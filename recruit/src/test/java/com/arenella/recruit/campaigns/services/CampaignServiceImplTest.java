@@ -9,6 +9,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -793,7 +794,7 @@ class CampaignServiceImplTest {
 		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
 		
 		RuntimeException ex = assertThrows(RuntimeException.class, () -> {
-			this.service.addNoteToCampaign(campaignId, null, "title", "text", loggedInUserId);
+			this.service.addNoteToCampaign(campaignId, null, null, "title", "text", loggedInUserId);
 		});
 		
 		assertEquals(CampaignAuthUtility.ERR_MSG_ADD_CAMPAIGN_FEATURE_UNAVAILABLE, ex.getMessage());
@@ -813,7 +814,7 @@ class CampaignServiceImplTest {
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.empty());
 		
 		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
-			this.service.addNoteToCampaign(campaignId, null, "title", "text", loggedInUserId);
+			this.service.addNoteToCampaign(campaignId, null, null, "title", "text", loggedInUserId);
 		});
 		
 		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
@@ -839,7 +840,7 @@ class CampaignServiceImplTest {
 		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
 		
 		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
-			this.service.addNoteToCampaign(campaignId, null, "title", "text", loggedInUserId);
+			this.service.addNoteToCampaign(campaignId, null, null, "title", "text", loggedInUserId);
 		});
 		
 		assertEquals(CampaignAuthUtility.ERR_MSG_NO_ADMIN_RIGHTS, ex.getMessage());
@@ -869,7 +870,7 @@ class CampaignServiceImplTest {
 		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
 		doNothing().when(this.mockCampaignDao).saveCampaign(argCaptCampaign.capture());
 		
-		this.service.addNoteToCampaign(campaignId, null, title, text, loggedInUserId);
+		this.service.addNoteToCampaign(campaignId, null, null, title, text, loggedInUserId);
 		
 		verify(this.mockCampaignDao).saveCampaign(any(Campaign.class));
 		
@@ -905,7 +906,7 @@ class CampaignServiceImplTest {
 		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
 		doNothing().when(this.mockCampaignDao).saveCampaign(argCaptCampaign.capture());
 		
-		this.service.addNoteToCampaign(campaignId, null, title, text, loggedInUserId);
+		this.service.addNoteToCampaign(campaignId, null, null, title, text, loggedInUserId);
 		
 		verify(this.mockCampaignDao).saveCampaign(any(Campaign.class));
 		
@@ -938,7 +939,7 @@ class CampaignServiceImplTest {
 		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
 		
 		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
-			this.service.addNoteToCampaign(campaignId, null, "title", "text", loggedInUserId);
+			this.service.addNoteToCampaign(campaignId, null, null, "title", "text", loggedInUserId);
 		});
 		
 		assertEquals(CampaignAuthUtility.ERR_MSG_NO_ADMIN_RIGHTS, ex.getMessage());
@@ -973,7 +974,7 @@ class CampaignServiceImplTest {
 		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
 		doNothing().when(this.mockCampaignDao).saveCampaign(argCaptCampaign.capture());
 		
-		this.service.addNoteToCampaign(campaignId, roleId, title, text, loggedInUserId);
+		this.service.addNoteToCampaign(campaignId, roleId, null, title, text, loggedInUserId);
 		
 		verify(this.mockCampaignDao).saveCampaign(any(Campaign.class));
 		
@@ -1014,7 +1015,7 @@ class CampaignServiceImplTest {
 		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
 		doNothing().when(this.mockCampaignDao).saveCampaign(argCaptCampaign.capture());
 		
-		this.service.addNoteToCampaign(campaignId, roleId, title, text, loggedInUserId);
+		this.service.addNoteToCampaign(campaignId, roleId, null, title, text, loggedInUserId);
 		
 		verify(this.mockCampaignDao).saveCampaign(any(Campaign.class));
 		
@@ -1024,6 +1025,69 @@ class CampaignServiceImplTest {
 		assertEquals(text, 			savedNote.getText());
 		assertEquals(roleId, 		savedNote.getRoleId().orElseThrow());
 		assertEquals(campaignId, 	savedNote.getCampaignId());
+		
+	}
+	
+	/**
+	* Tests case where attempt is made to add a Note to a Campaign 
+	* at candidate level but the Candidate does not exist in the Campaign
+	*/
+	@Test
+	void testAddNoteToCampaignCandidateNotAtCampaignLevelUnknownCandidate() {
+		
+		final UUID		campaignId				= UUID.randomUUID();
+		final String 	candidateId				= "can1";
+		final String 	loggedInUserId 			= "rec2";
+		final Contact 	loggedInUserContact 	= new Contact("rec2", "bilbo", "baggins", "bibo@bag.nl", SubscriptionType.PAID);
+		final String 	title					= "title";
+		final String 	text					= "some text";
+		final Campaign	campaign				= Campaign
+				.builder()
+					.participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.ADMIN).build())
+				.build();
+		
+		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
+		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
+		
+		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
+			this.service.addNoteToCampaign(campaignId, null, candidateId, title, text, loggedInUserId);
+		});
+		
+		assertEquals(CampaignServiceImpl.ERR_MSG_CANDIDATE_NOT_PRESENT, ex.getMessage());
+		
+	}
+	
+	/**
+	* Tests case where attempt is made to add a Note to a Role 
+	* at candidate level but the Candidate does not exist in the Role
+	*/
+	@Test
+	void testAddNoteToCampaignCandidateNoteAtRoleLevelUnknownCandidate() {
+		
+		final UUID		campaignId				= UUID.randomUUID();
+		final UUID		roleId					= UUID.randomUUID();
+		final String 	candidateId				= "can1";
+		final String 	loggedInUserId 			= "rec2";
+		final Contact 	loggedInUserContact 	= new Contact("rec2", "bilbo", "baggins", "bibo@bag.nl", SubscriptionType.PAID);
+		final String 	title					= "title";
+		final String 	text					= "some text";
+		final Campaign	campaign				= Campaign
+				.builder()
+					.role(Role
+						.builder()
+							.id(roleId)
+							.participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.ADMIN).build())
+						.build())
+				.build();
+		
+		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
+		when(this.mockContactDao.fetchContact(loggedInUserId)).thenReturn(Optional.of(loggedInUserContact));
+		
+		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
+			this.service.addNoteToCampaign(campaignId, roleId, candidateId, title, text, loggedInUserId);
+		});
+		
+		assertEquals(CampaignServiceImpl.ERR_MSG_CANDIDATE_NOT_PRESENT, ex.getMessage());
 		
 	}
 	
@@ -3547,10 +3611,11 @@ class CampaignServiceImplTest {
 		final String 	candidateId 			= "123";
 		final String 	loggedInUserId 			= "rec2";
 		final Contact 	loggedInUserContact 	= new Contact("rec2", "bilbo", "baggins", "bibo@bag.nl", SubscriptionType.PAID);
-		final Candidate	candidate				= Candidate.builder().build();
+		final Candidate	candidate				= Candidate.builder().id(candidateId).build();
 		
 		Campaign campaign = Campaign
 				.builder()
+				.candidate(candidate)
 				.participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.EDIT).build())
 				.build();
 		
@@ -3560,7 +3625,7 @@ class CampaignServiceImplTest {
 		
 		this.service.addCandidateToCampaign(campaignId, null, candidateId, loggedInUserId);
 		
-		verify(this.mockCampaignDao).saveCampaign(any(Campaign.class));
+		verify(this.mockCampaignDao, times(2)).saveCampaign(any(Campaign.class));
 		
 	}
 	
@@ -3575,8 +3640,8 @@ class CampaignServiceImplTest {
 		final String 	candidateId 			= "123";
 		final String 	loggedInUserId 			= "rec2";
 		final Contact 	loggedInUserContact 	= new Contact("rec2", "bilbo", "baggins", "bibo@bag.nl", SubscriptionType.PAID);
-		final Candidate	candidate				= Candidate.builder().build();
-		final Role		role					= Role.builder().id(roleId).participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.VIEW).build()).build();
+		final Candidate	candidate				= Candidate.builder().id(candidateId).build();
+		final Role		role					= Role.builder().id(roleId).candidate(candidate).participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.VIEW).build()).build();
 		
 		
 		Campaign campaign = Campaign
@@ -3607,8 +3672,8 @@ class CampaignServiceImplTest {
 		final String 	candidateId 			= "123";
 		final String 	loggedInUserId 			= "rec2";
 		final Contact 	loggedInUserContact 	= new Contact("rec2", "bilbo", "baggins", "bibo@bag.nl", SubscriptionType.PAID);
-		final Candidate	candidate				= Candidate.builder().build();
-		final Role		role					= Role.builder().id(roleId).participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.EDIT).build()).build();
+		final Candidate	candidate				= Candidate.builder().id(candidateId).build();
+		final Role		role					= Role.builder().id(roleId).candidate(candidate).participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.EDIT).build()).build();
 		
 		
 		Campaign campaign = Campaign
@@ -4340,11 +4405,14 @@ class CampaignServiceImplTest {
 		
 		final UUID 		campaignId 				= UUID.randomUUID();
 		final String 	loggedInUserId 			= "rec2";
+		final String	candidateId				= UUID.randomUUID().toString();
 		final Contact 	loggedInUserContact 	= new Contact("rec2", "bilbo", "baggins", "bibo@bag.nl", SubscriptionType.PAID);
-		final Candidate	candidate				= Candidate.builder().build();
+		final Candidate	candidate				= Candidate.builder().id(candidateId).build();
 		
 		Campaign campaign = Campaign
 				.builder()
+				.id(campaignId)
+				.candidate(candidate)
 				.participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.EDIT).build())
 				.build();
 		
@@ -4354,7 +4422,7 @@ class CampaignServiceImplTest {
 		this.service.addExternalCandidateToCampaiginOrRole(campaignId, null, candidate, loggedInUserId);
 		
 		verify(this.mockCandidateDao).saveCandidate(any(Candidate.class));
-		verify(this.mockCampaignDao).saveCampaign(any(Campaign.class));
+		verify(this.mockCampaignDao, times(2)).saveCampaign(any(Campaign.class));
 		
 		verify(this.mockCandidateGroupDao).saveGrouping(any());
 		
@@ -4368,12 +4436,12 @@ class CampaignServiceImplTest {
 		
 		final UUID 		campaignId 				= UUID.randomUUID();
 		final UUID 		roleId 					= UUID.randomUUID();
+		final String	candidateId				= UUID.randomUUID().toString();
 		final String 	loggedInUserId 			= "rec2";
 		final Contact 	loggedInUserContact 	= new Contact("rec2", "bilbo", "baggins", "bibo@bag.nl", SubscriptionType.PAID);
-		final Candidate	candidate				= Candidate.builder().build();
-		final Role		role					= Role.builder().id(roleId).participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.VIEW).build()).build();
-		
-		
+		final Candidate	candidate				= Candidate.builder().id(candidateId).build();
+		final Role		role					= Role.builder().candidate(candidate).id(roleId).participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.VIEW).build()).build();
+	
 		Campaign campaign = Campaign
 				.builder()
 				.participation(Participation.builder().contactId(loggedInUserId).type(ParticipantType.EDIT).build())
@@ -4386,7 +4454,7 @@ class CampaignServiceImplTest {
 		
 		this.service.addExternalCandidateToCampaiginOrRole(campaignId, roleId, candidate, loggedInUserId);
 		
-		verify(this.mockCandidateDao).saveCandidate(any(Candidate.class));
+		verify(this.mockCandidateDao).saveCandidate(any());
 		verify(this.mockRoleDao).saveRole(any(Role.class), any(UUID.class));
 		
 		verify(this.mockCandidateGroupDao).saveGrouping(any());

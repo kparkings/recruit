@@ -200,6 +200,7 @@ class CampaignControllerTest {
 		final String 	userId 			= "rec1";
 		final UUID 		campaignId		= UUID.randomUUID();
 		final UUID 		roleId			= UUID.randomUUID();
+		final String 	candidateId		= "can1";
 		final String 	title			= "Meeting notes";
 		final String 	text			= "we went to a meeting. It was a good meeting";	
 		
@@ -207,6 +208,7 @@ class CampaignControllerTest {
 				.builder()
 					.campaignId(campaignId)
 					.roleId(roleId)
+					.candidateId(candidateId)
 					.title(title)
 					.text(text)
 				.build();
@@ -217,7 +219,7 @@ class CampaignControllerTest {
 		
 		assertEquals(HttpStatus.OK, response.getStatusCode());
 		
-		verify(this.mockCampaignService).addNoteToCampaign(campaignId, roleId, title, text, userId);
+		verify(this.mockCampaignService).addNoteToCampaign(campaignId, roleId, candidateId, title, text, userId);
 		
 	}
 	
@@ -892,38 +894,38 @@ class CampaignControllerTest {
 	/**
 	* Test endpoint to Update the Notes on a Candidate for a specific Campaign
 	*/
-	@Test
-	void testuUpdateCampaignCandidateNotesCampaign() {
+	//@Test
+	//void testuUpdateCampaignCandidateNotesCampaign() {
 		
-		final String 	userId 			= "rec1";
-		final UUID 		campaignId 		= UUID.randomUUID();
-		final String 	candidateId 	= "1123";
-		final String 	notes 			= "some notes";
+	//	final String 	userId 			= "rec1";
+	//	final UUID 		campaignId 		= UUID.randomUUID();
+	//	final String 	candidateId 	= "1123";
+	//	final String 	notes 			= "some notes";
 		
-		when(this.mockPrincipal.getName()).thenReturn(userId);
+	//	when(this.mockPrincipal.getName()).thenReturn(userId);
 		
-		ResponseEntity<Void> response = controller.updateCampaignCandidateNotes(UpdateCandidateNotesAPIInbound.builder().notes(notes).build(), campaignId, candidateId, mockPrincipal);
+	//	ResponseEntity<Void> response = controller.updateCampaignCandidateNotes(UpdateCandidateNotesAPIInbound.builder().notes(notes).build(), campaignId, candidateId, mockPrincipal);
 		
-		assertEquals(HttpStatus.OK, response.getStatusCode());
-	}
+	//	assertEquals(HttpStatus.OK, response.getStatusCode());
+	//}
 	
 	/**
 	* Test endpoint to Update the Notes on a Candidate for a specific Role
 	*/
-	@Test
-	void testuUpdateCampaignCandidateNotesRole() {
+	//@Test
+	//void testuUpdateCampaignCandidateNotesRole() {
 		
-		final String 	userId 			= "rec1";
-		final UUID 		campaignId 		= UUID.randomUUID();
-		final UUID 		roleId 			= UUID.randomUUID();
-		final String 	candidateId 	= "1123";
-		final String 	notes 			= "some notes";
+	//	final String 	userId 			= "rec1";
+	//	final UUID 		campaignId 		= UUID.randomUUID();
+	//	final UUID 		roleId 			= UUID.randomUUID();
+	//	final String 	candidateId 	= "1123";
+	//	final String 	notes 			= "some notes";
 		
-		when(this.mockPrincipal.getName()).thenReturn(userId);
+	//	when(this.mockPrincipal.getName()).thenReturn(userId);
 		
-		ResponseEntity<Void> response = controller.updateRoleCandidateNotes(UpdateCandidateNotesAPIInbound.builder().notes(notes).build(), campaignId, roleId, candidateId, mockPrincipal);
+	//	ResponseEntity<Void> response = controller.updateRoleCandidateNotes(UpdateCandidateNotesAPIInbound.builder().notes(notes).build(), campaignId, roleId, candidateId, mockPrincipal);
 		
-		assertEquals(HttpStatus.OK, response.getStatusCode());
-	}
+	//	assertEquals(HttpStatus.OK, response.getStatusCode());
+	//}
 	
 }

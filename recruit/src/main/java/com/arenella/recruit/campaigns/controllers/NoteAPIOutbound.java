@@ -14,6 +14,7 @@ public class NoteAPIOutbound {
 	private UUID			id;
 	private UUID			campaignId;
 	private UUID			roleId;
+	private String			candidateId;
 	private LocalDateTime 	created;
 	private String 			title;
 	private String 			text;
@@ -26,6 +27,7 @@ public class NoteAPIOutbound {
 		this.id 			= builder.id;
 		this.campaignId		= builder.campaignId;
 		this.roleId			= builder.roleId;
+		this.candidateId	= builder.candidateId;
 		this.created 		= builder.created;
 		this.title 			= builder.title;
 		this.text 			= builder.text;
@@ -48,6 +50,7 @@ public class NoteAPIOutbound {
 	public UUID getCampaignId() {
 		return this.campaignId;
 	}
+	
 	/**
 	* Returns the Id of the Role the Note is associated
 	* with if this is a Role level note
@@ -56,6 +59,16 @@ public class NoteAPIOutbound {
 	public Optional<UUID> getRoleId() {
 		return Optional.ofNullable(this.roleId);
 	}
+	
+	/**
+	* Returns the Id of the Candidaye the Note is associated
+	* with if this is a Candidate level note
+	* @return id of the Role
+	*/
+	public Optional<String> getCandidateId() {
+		return Optional.ofNullable(this.candidateId);
+	}
+	
 	/**
 	* Returns when the Note was created
 	* @return Date/Time of creation
@@ -97,6 +110,7 @@ public class NoteAPIOutbound {
 		private UUID			id;
 		private UUID			campaignId;
 		private UUID			roleId;
+		private String			candidateId;
 		private LocalDateTime 	created;
 		private String 			title;
 		private String 			text;
@@ -109,11 +123,12 @@ public class NoteAPIOutbound {
 		*/
 		public NoteAPIOutboundBuilder from(Note note) {
 			
-			this.id 		= note.getId();
-			this.campaignId = note.getCampaignId();
-			this.roleId		= note.getRoleId().orElse(null);
-			this.created 	= note.getCreated();
-			this.text 		= note.getText();
+			this.id 			= note.getId();
+			this.campaignId 	= note.getCampaignId();
+			this.roleId			= note.getRoleId().orElse(null);
+			this.candidateId	= note.getCandidateId().orElse(null);
+			this.created 		= note.getCreated();
+			this.text 			= note.getText();
 			
 			note.getTitle().ifPresent(noteTitle -> this.title = noteTitle);
 			
@@ -148,6 +163,16 @@ public class NoteAPIOutbound {
 		*/
 		public NoteAPIOutboundBuilder roleId(UUID roleId) {
 			this.roleId = roleId;
+			return this;
+		}
+		
+		/**
+		* Sets the Unique Id of the Candidate the Note is associated with a Candidate
+		* @param id - Id of the Role
+		* @return Builder
+		*/
+		public NoteAPIOutboundBuilder roleId(String candidateId) {
+			this.candidateId = candidateId;
 			return this;
 		}
 		

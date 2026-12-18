@@ -67,11 +67,12 @@ public interface CampaignService {
 	* Adds a new Note to the Campaign
 	* @param campaignId		- Id of the Campaign to add the Note to
 	* @param roleId			- If Role level Note, the Id of the Role
+	* @oaram candidateId	- If Candidate level, the Id of the Candidate
 	* @param title			- If present the title of the Note
 	* @param text			- Note text body
 	* @param currentUserId 	- Id of the authenticated User
 	*/
-	void addNoteToCampaign(UUID campaignId, UUID roleId, String title, String text, String currentUserId);
+	void addNoteToCampaign(UUID campaignId, UUID roleId, String candidateId, String title, String text, String currentUserId);
 
 	/**
 	* Updates an existing Note
@@ -303,9 +304,10 @@ public interface CampaignService {
 	* Updates the Notes for a specific Candidate for a specific Campaign or Role
 	* @param campaignId 	- Id of the Campaign the Candidate is associated with
 	* @param roleId     	- If Role level the Id of the Role the Candidate is associated with
+	* @param candidateId	- Id of the Candidate the Note belongs to
 	* @param notes			- Notes relating to the Candidate
 	* @param currentUser	- Id of authenticated User
 	*/
-	void updateCandidateNotes(UUID campaignId, UUID roleId, String notes, String currentUser);
+	void updateCandidateNotes(UUID campaignId, UUID roleId, String candidateId, String notes, String currentUser);
 	
 } 

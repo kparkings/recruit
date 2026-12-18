@@ -3582,16 +3582,17 @@ databaseChangeLog:
                   constraints:
                     nullable: false
   - changeSet:
-      id: addColumn-campaign-candidate-notes
+      id: addColumn-candidate-notes
       author: kevin
       changes:
         - addColumn:
-            tableName: candidates
+            tableName: notes
             schemaName: campaigns
             columns:
             - column:
-                name: notes
+                name: candidate_id
                 type: varchar
                 constraints:
                   nullable: true
+
                     

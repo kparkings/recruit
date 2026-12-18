@@ -72,6 +72,8 @@ public class CampaignServiceImpl implements CampaignService{
 	public static final String ERR_MSG_UNASSOCIATED_CANDIDATE_ROLE	 		= "Cant send message to External User not associated with the Role";
 	public static final String UNKNOWN_LISTING 								= "Unknown Listing";
 	public static final String NOT_OWNER_LISTING 							= "User is not owner of Listing";
+	public static final String ERR_MSG_CANDIDATE_NOT_PRESENT				= "Candidate does not exist at this location";
+	
 	
 	private final CampaignDao 						campaignDao;
 	private final ContactEntityDao 					contactDao;
@@ -288,12 +290,28 @@ public class CampaignServiceImpl implements CampaignService{
 	* Refer to the CampaignService interface for details 
 	*/
 	@Override
-	public void addNoteToCampaign(UUID campaignId, UUID roleId, String title, String text, String currentUserId) {
+	public void addNoteToCampaign(UUID campaignId, UUID roleId, String candidateId, String title, String text, String currentUserId) {
 		
 		Campaign campaign = this.campaignDao.fetchCampaign(campaignId).orElseThrow(()-> new IllegalArgumentException(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN));
 		
 		this.campaignAuthUtil.fetchAndValidateContactForCurrentUser(currentUserId);
 		this.campaignAuthUtil.checkLoggedInUserIsAdminOrEditForCampaignOrRole(campaign, roleId, currentUserId);
+	
+		Optional.ofNullable(candidateId).ifPresent(_ -> {
+		
+			Optional.ofNullable(roleId).ifPresent(r -> {
+				campaign.getRoles().stream().filter(role -> role.getId().equals(r)).findAny().ifPresent(role -> {
+					if (role.getCandidates().stream().filter(candidate -> candidate.getId().equals(candidateId)).findAny().isEmpty()) {
+						throw new IllegalArgumentException(ERR_MSG_CANDIDATE_NOT_PRESENT);
+					}
+				});
+			});
+			
+			if (Optional.ofNullable(roleId).isEmpty() && campaign.getCandidates().stream().filter(candidate -> candidate.getId().equals(candidateId)).findAny().isEmpty()) {
+				throw new IllegalArgumentException(ERR_MSG_CANDIDATE_NOT_PRESENT);
+			}
+			
+		});
 		
 		this.campaignDao.saveCampaign(Campaign
 				.builder()
@@ -304,6 +322,7 @@ public class CampaignServiceImpl implements CampaignService{
 							.created(LocalDateTime.now())
 							.id(UUID.randomUUID())
 							.roleId(roleId)
+							.candidateId(candidateId)
 							.text(text)
 							.title(title)
 						.build())
@@ -603,6 +622,9 @@ public class CampaignServiceImpl implements CampaignService{
 			this.candidateGroupDao.saveGrouping(CandidateGroup.builder().id(UUID.randomUUID()).campaignId(campaignId).roleId(roleId).candidateId(candidateId).group(Group.GROUP0).build());
 		}
 		
+		//6. Add Note for Candidate
+		this.addNoteToCampaign(campaignId, roleId, candidateId, "note", "", currentUser);
+		
 	}
 	
 	/**
@@ -701,7 +723,6 @@ public class CampaignServiceImpl implements CampaignService{
 		
 		candidate = Candidate.builder()
 				.from(candidate)
-				.id(UUID.randomUUID().toString())
 				.type(Type.EXTERNAL)
 				.campaignId(campaignId)
 				.roleId(roleId)
@@ -735,6 +756,9 @@ public class CampaignServiceImpl implements CampaignService{
 			this.roleDao.saveRole(Role.builder().from(role).candidate(candidate).build(), campaignId);
 			this.candidateGroupDao.saveGrouping(CandidateGroup.builder().id(UUID.randomUUID()).campaignId(campaignId).roleId(roleId).candidateId(candidate.getId()).group(Group.GROUP0).build());
 		}
+		
+		//6. Add Note for Candidate
+		this.addNoteToCampaign(campaignId, roleId, candidate.getId(), "note", "", currentUser);
 		
 	}
 	
@@ -1016,9 +1040,39 @@ public class CampaignServiceImpl implements CampaignService{
 	}
 
 	@Override
-	public void updateCandidateNotes(UUID campaignId, UUID roleId, String notes, String currentUser) {
+	public void updateCandidateNotes(UUID campaignId, UUID roleId, String candidateId, String notes,
+			String currentUser) {
 		// TODO Auto-generated method stub
 		
 	}
+
+	//@Override
+	//public void updateCandidateNotes(UUID campaignId, UUID roleId, String candidateId, String notes, String currentUser) {
+		
+	//	Campaign 	campaign;
+		
+	//	//0. Check user has access to Campaigns
+	//	this.campaignAuthUtil.fetchAndValidateContactForCurrentUser(currentUser);
+		
+	//	// 1. Check campaign exists
+	//	campaign = this.campaignDao.fetchCampaign(campaignId).orElseThrow(() -> new IllegalArgumentException(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN));
+		
+	//	// 2. Check Role exists if Role level		
+	//	if (Optional.ofNullable(roleId).isPresent()) {
+	//		this.roleDao.fetchRoleById(roleId).orElseThrow(()-> new IllegalArgumentException(CampaignAuthUtility.ERR_MSG_UNKNOWN_ROLE));
+	//	}
+
+	//	// 4. Check is admin or edit participant 
+	//	this.campaignAuthUtil.checkLoggedInUserIsAdminOrEditForCampaignOrRole(campaign, roleId, currentUser);
+		
+	//	if (Optional.ofNullable(roleId).isEmpty()) {
+	//		campaign.getCandidates().stream().filter(c -> c.getId().equals(candidateId)).findAny().ifPresent(c -> {
+				
+				
+	//		});
+	//	}
+		
+		
+	//}
 	
 }

@@ -198,39 +198,6 @@ public class CampaignController {
 	}
 	
 	/**
-	* Adds a Note to the Campaign or Role level
-	* @param note			- Details of the Note
-	* @param currentUser	- Currently authenticated User
-	* @return ResponseEntity
-	*/
-	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
-	@PostMapping(path="campaign/note")
-	public ResponseEntity<Void> addNote(@RequestBody AddNoteAPIInbound note, Principal currentUser){
-		this.campaignService.addNoteToCampaign(note.getCampaignId(), note.getRoleId().orElse(null), note.getTitle().orElse(null), note.getText(), currentUser.getName());
-		return new ResponseEntity<>(HttpStatus.OK);
-	}
-	
-	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
-	@PutMapping(path="campaign/note/{noteId}")
-	public ResponseEntity<Void> updateNote(@PathVariable("noteId")UUID noteId, @RequestBody UpdateNoteAPIInbound note, Principal currentUser){
-		this.campaignService.updateNote(noteId, note.getTitle().orElse(null), note.getText(), currentUser.getName());
-		return new ResponseEntity<>(HttpStatus.OK);
-	}
-	
-	/**
-	* Deletes an existing Note
-	* @param noteId			- Id of the Note to delete
-	* @param currentUser	- Currently authenticated User
-	* @return
-	*/
-	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
-	@DeleteMapping(path="campaign/note/{noteId}")
-	public ResponseEntity<Void> deleteNote(@PathVariable("noteId") UUID noteId, Principal currentUser){
-		this.campaignService.deleteNote(noteId, currentUser.getName());
-		return new ResponseEntity<>(HttpStatus.OK);
-	}
-	
-	/**
 	* Adds an Appointment to the Campaign or Role level
 	* @param appointment - Details of the Appointment
 	* @param currentUser - Currently authenticated User
@@ -402,6 +369,7 @@ public class CampaignController {
 				.email(externalCandidate.getEmail())
 				.jobTitle(externalCandidate.getJobTitle())
 				.countryCode(externalCandidate.getCountryCode())
+				.id(UUID.randomUUID().toString())
 				.build();
 		
 		this.campaignService.addExternalCandidateToCampaiginOrRole(campaignId, null, candidate, principal.getName());
@@ -427,6 +395,7 @@ public class CampaignController {
 				.email(externalCandidate.getEmail())
 				.jobTitle(externalCandidate.getJobTitle())
 				.countryCode(externalCandidate.getCountryCode())
+				.id(UUID.randomUUID().toString())
 				.build();
 		
 		this.campaignService.addExternalCandidateToCampaiginOrRole(campaignId, roleId, candidate, principal.getName());
@@ -649,30 +618,80 @@ public class CampaignController {
 		return ResponseEntity.ok().build(); 
 	}
 	
+	
+	
+	
+	
+	
+	//TOTO: [KP] 2. When candidate is deleted we need to delete its note
+	//TODO: [KP] 3. In FE We need Candidate to have not with an Id.
+	//TODO: [KP] 4. Need to remove Documents from full Campaign
+	//TODO: [KP] 5. Need endpoint to retrieve documents
+	//TODO: [KP] 6. Need to associate Documents at candidate level so we can add a CV for an external candidate ( BE = Genric document solution FE = CV (document) )
+	
+	
+	
+	
+	
 	/**
-	* Updates selected Campaign Candidates notes
+	* Adds a Note to the Campaign or Role level
+	* @param note			- Details of the Note
+	* @param currentUser	- Currently authenticated User
 	* @return ResponseEntity
 	*/
 	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
-	@PutMapping(path="/campaign/{campaignId}/candidate/{candidateId}/notes/")
-	public ResponseEntity<Void> updateCampaignCandidateNotes(@RequestBody UpdateCandidateNotesAPIInbound command, @PathVariable("campaignId")UUID campaignId, @PathVariable("candidateId")String candidateId,Principal principal) {
-		
-		this.campaignService.updateCandidateNotes(campaignId, null, command.getNotes(), principal.getName());
-		
-		return ResponseEntity.ok().build(); 
+	@PostMapping(path="campaign/note")
+	public ResponseEntity<Void> addNote(@RequestBody AddNoteAPIInbound note, Principal currentUser){
+		this.campaignService.addNoteToCampaign(note.getCampaignId(), note.getRoleId().orElse(null), null, note.getTitle().orElse(null), note.getText(), currentUser.getName());
+		return new ResponseEntity<>(HttpStatus.OK);
 	}
+	
+	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
+	@PutMapping(path="campaign/note/{noteId}")
+	public ResponseEntity<Void> updateNote(@PathVariable("noteId")UUID noteId, @RequestBody UpdateNoteAPIInbound note, Principal currentUser){
+		this.campaignService.updateNote(noteId, note.getTitle().orElse(null), note.getText(), currentUser.getName());
+		return new ResponseEntity<>(HttpStatus.OK);
+	}
+	
+	/**
+	* Deletes an existing Note
+	* @param noteId			- Id of the Note to delete
+	* @param currentUser	- Currently authenticated User
+	* @return
+	*/
+	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
+	@DeleteMapping(path="campaign/note/{noteId}")
+	public ResponseEntity<Void> deleteNote(@PathVariable("noteId") UUID noteId, Principal currentUser){
+		this.campaignService.deleteNote(noteId, currentUser.getName());
+		return new ResponseEntity<>(HttpStatus.OK);
+	}
+	
+	
 	
 	/**
 	* Updates selected Campaign Candidates notes
 	* @return ResponseEntity
 	*/
-	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
-	@PutMapping(path="/campaign/{campaignId}/role/{roleId}/candidate/{candidateId}/notes/")
-	public ResponseEntity<Void> updateRoleCandidateNotes(@RequestBody UpdateCandidateNotesAPIInbound command, @PathVariable("campaignId")UUID campaignId, @PathVariable("roleId")UUID roleId, @PathVariable("candidateId")String candidateId, Principal principal) {
+	//@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
+	//@PutMapping(path="/campaign/{campaignId}/candidate/{candidateId}/notes/")
+	//public ResponseEntity<Void> updateCampaignCandidateNotes(@RequestBody UpdateCandidateNotesAPIInbound command, @PathVariable("campaignId")UUID campaignId, @PathVariable("candidateId")String candidateId,Principal principal) {
 		
-		this.campaignService.updateCandidateNotes(campaignId, roleId, command.getNotes(), principal.getName());
+	//	this.campaignService.updateCandidateNotes(campaignId, null, candidateIdm command.getNotes(), principal.getName());
+		
+	//	return ResponseEntity.ok().build(); 
+	//}
+	
+	/**
+	* Updates selected Campaign Candidates notes
+	* @return ResponseEntity
+	*/
+	//@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
+	//@PutMapping(path="/campaign/{campaignId}/role/{roleId}/candidate/{candidateId}/notes/")
+	//public ResponseEntity<Void> updateRoleCandidateNotes(@RequestBody UpdateCandidateNotesAPIInbound command, @PathVariable("campaignId")UUID campaignId, @PathVariable("roleId")UUID roleId, @PathVariable("candidateId")String candidateId, Principal principal) {
+		
+	//	this.campaignService.updateCandidateNotes(campaignId, roleId, candidateId, command.getNotes(), principal.getName());
 			
-		return ResponseEntity.ok().build(); 
-	}
+	//	return ResponseEntity.ok().build(); 
+	//}
 	
 }

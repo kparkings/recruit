@@ -295,7 +295,7 @@
             </div>
             <div style="width:100%;clear:both;">
               <div style="cursor:pointer;" (click)="toggleShowNotes()">
-                <h5 style="float:left;"><span class="campaigin-section-hdr">{{'campaign-notes' | translate}}</span>  [{{role.notes.length}}]</h5>
+                <h5 style="float:left;"><span class="campaigin-section-hdr">{{'campaign-notes' | translate}}</span>  [{{getRoleLevelNotes().length}}]</h5>
                 @if (showNotes) {
                   <mat-icon class="campaign-arrow" >arrow_drop_up</mat-icon>
                 }
@@ -306,7 +306,7 @@
               @if (showNotes) {
                 <div style="clear:both;margin-top:20px;">
                   <table style="width:100%;">
-                    @for (note of role.notes; track note) {
+                    @for (note of getRoleLevelNotes(); track note) {
                       <tr  style="cursor:pointer"  (click)="showNote(note)">
                         <td style="width:50px;"><mat-icon>assignment</mat-icon></td>
                         <td>{{note.title}}</td>
@@ -750,7 +750,7 @@
                     <table style="margin-top:20px;margin-bottom:20px;width:650px;">
                       <tr>
                         <td>
-                          <textarea formControlName="text" style="width:100%; height:290px;"></textarea>
+                          <textarea formControlName="notes" style="width:100%; height:290px;"></textarea>
                         </td>
                       </tr>
                     </table>
