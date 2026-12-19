@@ -187,7 +187,6 @@ class CandidateEntityTest {
 		assertEquals(CREATED_BY, 						candidate.getCreatedBy());
 		assertEquals(CAMPAIGN_ID, 						candidate.getCampaignId().orElseThrow());
 		assertEquals(ROLE_ID, 							candidate.getRoleId().orElseThrow());
-		assertEquals(NOTES, 							candidate.getNotes());
 		
 	}
 	

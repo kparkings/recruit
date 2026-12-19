@@ -89,8 +89,8 @@ public class DocumentEntityTest {
 		assertEquals(ROLE_ID, 		document.getRoleId().get());
 		assertEquals(TITLE, 		document.getTitle());
 		assertEquals(TYPE, 			document.getType());
-		assertEquals(BYTES, 		document.getBytes());
 		assertEquals(CREATED, 		document.getCreated());
+		assertEquals(0, 			entity.getBytes().length);
 	}
 	
 	/**
@@ -120,6 +120,34 @@ public class DocumentEntityTest {
 		assertEquals(BYTES, 		entity.getBytes());
 		assertEquals(CREATED, 		entity.getCreated());
 		
+	}
+	
+	/**
+	* Tests conversion from Entity to Domain representation
+	*/
+	@Test
+	void testFromEntityIncludeBytes() {
+		
+		DocumentEntity entity = DocumentEntity
+				.builder()
+					.documentId(DOCUMENT_ID)
+					.campaignId(CAMPAIGN_ID)
+					.roleId(ROLE_ID)
+					.title(TITLE)
+					.type(TYPE)
+					.bytes(BYTES)
+					.created(CREATED)
+				.build();
+		
+		Document document = DocumentEntity.fromEntityIncludeBytes(entity);
+		
+		assertEquals(DOCUMENT_ID, 	document.getDocumentId());
+		assertEquals(CAMPAIGN_ID, 	document.getCampaignId());
+		assertEquals(ROLE_ID, 		document.getRoleId().get());
+		assertEquals(TITLE, 		document.getTitle());
+		assertEquals(TYPE, 			document.getType());
+		assertEquals(BYTES, 		document.getBytes());
+		assertEquals(CREATED, 		document.getCreated());
 	}
 	
 }

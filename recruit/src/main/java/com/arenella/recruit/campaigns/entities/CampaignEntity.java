@@ -69,7 +69,7 @@ public class CampaignEntity {
 	@OneToMany(mappedBy = "campaignId", cascade = CascadeType.ALL, orphanRemoval=true, fetch=FetchType.EAGER)
 	private Set<AppointmentEntity> 	appointments	= new LinkedHashSet<>();
 	
-	@OneToMany(mappedBy = "campaignId", cascade = CascadeType.ALL, orphanRemoval=true, fetch=FetchType.EAGER)
+	@OneToMany(mappedBy = "campaignId", cascade = CascadeType.ALL, orphanRemoval=true, fetch=FetchType.LAZY)
 	private Set<DocumentEntity> 		documents		= new LinkedHashSet<>();
 	
 	/**
@@ -515,7 +515,7 @@ public class CampaignEntity {
 					.candidates(campaign.getCandidates().stream().map(CandidateEntity::fromEntity).collect(Collectors.toSet()))
 					.created(campaign.getCreated())
 					.description(campaign.getDescription())
-					.documents(campaign.getDocuments().stream().map(DocumentEntity::fromEntity).collect(Collectors.toSet()))
+					.documents(campaign.getDocuments().stream().map(DocumentEntity::fromEntityIncludeBytes).collect(Collectors.toSet()))
 					.id(campaign.getId())
 					.logo(logo.get())
 					.name(campaign.getName())

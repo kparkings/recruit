@@ -243,10 +243,30 @@ public class DocumentEntity {
 	
 	/**
 	* Converts from Entity to Domain representation of a Document
+	*  !! Does not include Bytes. Use this when you need metadata !!
 	* @param entity - To convert
 	* @return converted
 	*/
 	public static Document fromEntity(DocumentEntity entity) {
+		return Document
+				.builder()
+				//	.bytes(entity.getBytes())
+					.campaignId(entity.getCampaignId())
+					.created(entity.getCreated())
+					.documentId(entity.getDocumentId())
+					.roleId(entity.getRoleId().orElse(null))
+					.title(entity.getTitle())
+					.type(entity.getType())
+				.build();
+	}
+	
+	/**
+	* Converts from Entity to Domain representation of a Document
+	*  !! Include Bytes. Use when you need actual document not just metadata !!
+	* @param entity - To convert
+	* @return converted
+	*/
+	public static Document fromEntityIncludeBytes(DocumentEntity entity) {
 		return Document
 				.builder()
 					.bytes(entity.getBytes())

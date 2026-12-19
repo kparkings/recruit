@@ -34,6 +34,7 @@ import com.arenella.recruit.campaigns.beans.Candidate;
 import com.arenella.recruit.campaigns.beans.CandidateGroup;
 import com.arenella.recruit.campaigns.beans.Contact;
 import com.arenella.recruit.campaigns.beans.Document;
+import com.arenella.recruit.campaigns.beans.Document.DocumentType;
 import com.arenella.recruit.campaigns.beans.IMNotification;
 import com.arenella.recruit.campaigns.beans.Role;
 import com.arenella.recruit.campaigns.services.CampaignContactService;
@@ -355,12 +356,13 @@ public class CampaignController {
 	/**
 	* Adds an External Candidate to a Campaign
 	* @param campaignId 		- Id of Campaign to add the Candidate to
+	* @param curriculumFile		- External candidates CV
 	* @param externalCandidate 	- Contains details of the Candidate
 	* @return
 	*/
 	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
-	@PostMapping(path="campaign/{campaignId}")
-	public ResponseEntity<Void> addExternalCandidateToCampaign(@PathVariable("campaignId")UUID campaignId, @RequestBody NewExternalCandidateAPIInbound externalCandidate, Principal principal){
+	@PostMapping(path="campaign/{campaignId}",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ResponseEntity<Void> addExternalCandidateToCampaign(@PathVariable("campaignId")UUID campaignId, @RequestPart("externalCandidate") NewExternalCandidateAPIInbound externalCandidate, @RequestPart("documentFile") Optional<MultipartFile> curriculumFile, Principal principal) throws Exception{
 		
 		Candidate candidate = Candidate
 				.builder()
@@ -373,6 +375,13 @@ public class CampaignController {
 				.build();
 		
 		this.campaignService.addExternalCandidateToCampaiginOrRole(campaignId, null, candidate, principal.getName());
+		curriculumFile.ifPresent(_ -> {
+			try {
+				this.campaignService.addDocument(campaignId, null, "extcandidateCV", DocumentType.PDF, curriculumFile.get().getBytes(), principal.getName());
+			}catch(Exception e) {
+				throw new RuntimeException("Issue with file");
+			}
+		});
 		
 		return new ResponseEntity<>(HttpStatus.CREATED);	
 	}
@@ -381,12 +390,13 @@ public class CampaignController {
 	* Adds an External Candidate to a Role
 	* @param campaignId 		- Id of Campaign to add the Candidate to
 	* @param roleId 			- Id of Role to add the Candidate to
+	* @param curriculumFile		- External candidates CV
 	* @param externalCandidate 	- Contains details of the Candidate
 	* @return
 	*/
 	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
-	@PostMapping(path="campaign/{campaignId}/role/{roleId}")
-	public ResponseEntity<Void> addExternalCandidateToRole(@PathVariable("campaignId")UUID campaignId , @PathVariable("roleId") UUID roleId,@RequestBody NewExternalCandidateAPIInbound externalCandidate, Principal principal){
+	@PostMapping(path="campaign/{campaignId}/role/{roleId}",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	public ResponseEntity<Void> addExternalCandidateToRole(@PathVariable("campaignId")UUID campaignId , @PathVariable("roleId") UUID roleId,@RequestPart("externalCandidate") NewExternalCandidateAPIInbound externalCandidate, @RequestPart("documentFile") Optional<MultipartFile> curriculumFile, Principal principal) throws Exception{
 		
 		Candidate candidate = Candidate
 				.builder()
@@ -399,6 +409,14 @@ public class CampaignController {
 				.build();
 		
 		this.campaignService.addExternalCandidateToCampaiginOrRole(campaignId, roleId, candidate, principal.getName());
+		
+		curriculumFile.ifPresent(_ -> {
+			try {
+				this.campaignService.addDocument(campaignId, roleId, "extcandidateCV", DocumentType.PDF, curriculumFile.get().getBytes(), principal.getName());
+			}catch(Exception e) {
+				throw new RuntimeException("Issue with file");
+			}
+		});
 		
 		return new ResponseEntity<>(HttpStatus.CREATED);
 	}

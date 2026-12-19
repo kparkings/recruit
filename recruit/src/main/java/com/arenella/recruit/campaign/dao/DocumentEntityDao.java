@@ -21,7 +21,7 @@ public interface DocumentEntityDao extends ListCrudRepository<DocumentEntity, UU
 	* @return If present the Document
 	*/
 	default Optional<Document> fetchDocumentById(UUID documentId) {
-		return this.findById(documentId).map(DocumentEntity::fromEntity);
+		return this.findById(documentId).map(DocumentEntity::fromEntityIncludeBytes);
 	}
 	
 	/**
@@ -31,5 +31,7 @@ public interface DocumentEntityDao extends ListCrudRepository<DocumentEntity, UU
 	default void saveDocument(Document document) {
 		this.save(DocumentEntity.toEntity(document));
 	}
+	
+	
 	
 }

@@ -226,7 +226,7 @@
     }
     @if (isAuthenticated() && !isRecruiterNoSubscription() && !hasUnpaidSubscription()) {
       <li  class="li-arenella-nav li-arenella-nav-icon {{menuItemMobileCss}} non-mobile-only-element" (click)="openChat()">
-        <a class="dropdown-item dropdown-item-icon unread-chats-{{hasUnreadMessages()}}" title="Instant Messanger">
+        <a class="dropdown-item dropdown-item-icon unread-chats-{{hasUnreadMessages()}}" title="Instant Messenger">
           <span class="chat-icon material-icons">chat</span>
         </a>
       </li>

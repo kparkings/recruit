@@ -45,6 +45,7 @@ export class CampaignsComponent {
 	public showCandidates:boolean 						= false;
 	public editNote:boolean								=false;
 	public uploadedDocument:File | undefined;
+	public uploadedExternalCandidateCV:File | undefined;
 	public showInlineCVView:boolean 					= false;
 	public wrappedCandidates:Array<SelectableCandidate> = new Array<SelectableCandidate>();
 	public countries:Array<SupportedCountry> 			= new Array<SupportedCountry>();
@@ -227,7 +228,12 @@ export class CampaignsComponent {
 	/**
 	* Shows the addNote  box 
 	*/
-	public showDocument(document:Document):void {
+	public showDocument(document:Document |undefined):void {
+		
+		if (document == undefined) {
+			return;
+		}
+		
 		this.document = document;
 		let url = environment.backendUrl + 'campaign/document/'+document.id; 
 		this.trustedResourceUrl = this.sanitizer.bypassSecurityTrustResourceUrl(url);
@@ -329,14 +335,15 @@ export class CampaignsComponent {
 		let countryCode:string	= this.newExternalCandidateForm.get("countryCode")?.value;
 		let jobTitle:string		= this.newExternalCandidateForm.get("jobTitle")?.value;
 		let email:string		= this.newExternalCandidateForm.get("email")?.value;
+		let curriculumDocument  = this.uploadedExternalCandidateCV;
 										
 		if (this.role == undefined) {
-			this.campaignService.addExternalCandidateToCampaign(this.campaign.id,firstName,surname,countryCode,jobTitle, email).subscribe(res => {
+			this.campaignService.addExternalCandidateToCampaign(this.campaign.id,firstName,surname,countryCode,jobTitle, email, curriculumDocument).subscribe(res => {
 				this.closeAddExternalCandidateModal();
 				this.selectionBox.refreshCampaign();
 			});
 		} else {
-			this.campaignService.addExternalCandidateToRole(this.campaign.id,this.role?.id,firstName,surname,countryCode,jobTitle,email).subscribe(res => {
+			this.campaignService.addExternalCandidateToRole(this.campaign.id,this.role?.id,firstName,surname,countryCode,jobTitle,email, curriculumDocument).subscribe(res => {
 				this.closeAddExternalCandidateModal();	
 				this.selectionBox.refreshCampaign();		
 			});
@@ -500,6 +507,7 @@ export class CampaignsComponent {
 	*/
 	public showAddExternalCandidateBox():void{
 		this.errMshActive = false;
+		this.uploadedExternalCandidateCV = undefined;
 		this.newExternalCandidateForm = new UntypedFormGroup({
 				firstName: new UntypedFormControl(),
 				surname: new UntypedFormControl(),
@@ -643,6 +651,20 @@ export class CampaignsComponent {
 		}
 	
 		this.uploadedDocument = event.target.files[0];
+		
+	}
+	
+	/**
+	* Uploads the file for the External Candidate CV Document and stores 
+	* it ready to be sent to the backend
+	*/
+	public uploadExternalCandidateCVocumentFile(event:any):void{
+
+		if (event.target.files.length <= 0) {
+			return;
+		}
+	
+		this.uploadedExternalCandidateCV = event.target.files[0];
 		
 	}
 	
@@ -951,6 +973,26 @@ export class CampaignsComponent {
 		}
 		
 		return this.currentEmail.attachments[0];
+		
+	}
+	
+	public getExternalCandidateCV(candidateId:string):Document | undefined{
+		
+		if (this.role == undefined) {
+			if(this.campaign?.documents.filter(d => d.candidateId == candidateId).length == 1) {
+				return this.campaign.documents.filter(d => d.candidateId == candidateId)[0];
+			} else {
+				return undefined;
+			}
+		} else {
+			if(this.role?.documents.filter(d => d.candidateId == candidateId).length == 1) {
+				return this.role.documents.filter(d => d.candidateId == candidateId)[0];
+			} else {
+				return undefined;
+			}
+		}
+		
+		
 		
 	}
 	

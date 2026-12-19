@@ -76,6 +76,11 @@
                         }
                         @if (candidate.candidate.type == 'EXTERNAL' && candidate.candidate.deletedFromSystem == false) {
                           <div style="float:right" class="chat-icon material-icons public-chat-option" (click)="showExternalCandidateMessageBox(candidate.candidate)">email</div>
+                          
+                          @if(getExternalCandidateCV(candidate.candidate.id) != undefined){
+                          	<div style="float:right;color:blue" (click)="showDocument(getExternalCandidateCV(candidate.candidate.id))"><mat-icon>assignment</mat-icon></div>
+                          }
+                          	
                         }
                       </td>
                     </tr>
@@ -151,7 +156,7 @@
         </div>
         <div style="width:100%;clear:both;">
           <div style="cursor:pointer;" (click)="toggleShowDocuments()">
-            <h5 style="float:left;"><span class="campaigin-section-hdr">{{'campaign-documents' | translate}}</span>  [{{campaign.documents.length}}]</h5>
+            <h5 style="float:left;"><span class="campaigin-section-hdr">{{'campaign-documents' | translate}}</span>  [{{campaign.documents.filter(d => d.candidateId == undefined).length}}]</h5>
             @if (showDocuments) {
               <mat-icon class="campaign-arrow" >arrow_drop_up</mat-icon>
             }
@@ -162,7 +167,7 @@
           @if (showDocuments) {
             <div style="clear:both;margin-top:20px;">
               <table style="width:100%;">
-                @for (document of campaign.documents; track document) {
+                @for (document of campaign.documents.filter(d => d.candidateId == undefined); track document) {
                   <tr  style="cursor:pointer"  (click)="showDocument(document)">
                     <td style="width:50px;"><mat-icon>assignment</mat-icon></td>
                     <td>{{document.title}}</td>
@@ -246,6 +251,9 @@
                           }
                           @if (candidate.candidate.type == 'EXTERNAL' && candidate.candidate.deletedFromSystem == false) {
                             <div style="float:right" class="chat-icon material-icons public-chat-option" (click)="showExternalCandidateMessageBox(candidate.candidate)">email</div>
+                         	@if(getExternalCandidateCV(candidate.candidate.id)){
+                         		<div style="float:right;color:blue" (click)="showDocument(getExternalCandidateCV(candidate.candidate.id))"><mat-icon>assignment</mat-icon></div>
+                         	}
                           }
                         </td>
                       </tr>
@@ -320,7 +328,7 @@
             </div>
             <div style="width:100%;clear:both;">
               <div style="cursor:pointer;" (click)="toggleShowDocuments()">
-                <h5 style="float:left;"><span class="campaigin-section-hdr">{{'campaign-documents' | translate}}</span>  [{{role.documents.length}}]</h5>
+                <h5 style="float:left;"><span class="campaigin-section-hdr">{{'campaign-documents' | translate}}</span>  [{{role.documents.filter(d => d.candidateId == undefined).length}}]</h5>
                 @if (showDocuments) {
                   <mat-icon class="campaign-arrow" >arrow_drop_up</mat-icon>
                 }
@@ -331,7 +339,7 @@
               @if (showDocuments) {
                 <div style="clear:both;margin-top:20px;">
                   <table style="width:100%;">
-                    @for (document of role.documents; track document) {
+                    @for (document of role.documents.filter(d => d.candidateId == undefined); track document) {
                       <tr  style="cursor:pointer"  (click)="showDocument(document)">
                         <td style="width:50px;"><mat-icon>assignment</mat-icon></td>
                         <td>{{document.title}}</td>
@@ -626,6 +634,12 @@
                   <tr>
                     <th>{{'EMAIL' | translate}}</th>
                     <td><input type="text" value="" formControlName="email"/></td>
+                  </tr>
+                   <tr>
+                    <th>{{'CV' | translate}} pdf max 1mb</th>
+                    <td>
+                    	<input class="email-input" type="file" accept=".pdf" (change)="uploadExternalCandidateCVocumentFile($event)">
+                    </td>
                   </tr>
                 </table>
               </form>

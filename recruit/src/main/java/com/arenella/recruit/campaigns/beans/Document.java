@@ -14,6 +14,7 @@ public class Document {
 	private UUID 			documentId; 
 	private UUID 			campaignId;
 	private UUID 			roleId;
+	private String			candidateId;
 	private String 			title; 
 	private DocumentType 	type; 
 	private byte[] 			bytes;
@@ -27,6 +28,7 @@ public class Document {
 		this.documentId 	= builder.documentId; 
 		this.campaignId 	= builder.campaignId;
 		this.roleId 		= builder.roleId;
+		this.candidateId	= builder.candidateId;	
 		this.title 			= builder.title; 
 		this.type 			= builder.type; 
 		this.bytes 			= builder.bytes;
@@ -57,6 +59,15 @@ public class Document {
 	*/
 	public Optional<UUID> getRoleId() {
 		return Optional.ofNullable(this.roleId);
+	}
+	
+	/**
+	* If the Document is at the Candidate level returns the Id 
+	* of the Candidate
+	* @return candidate Id
+	*/
+	public Optional<String> getCandidateId() {
+		return Optional.ofNullable(this.candidateId);
 	}
 	
 	/**
@@ -107,6 +118,7 @@ public class Document {
 		private UUID 			documentId; 
 		private UUID 			campaignId;
 		private UUID 			roleId;
+		private String			candidateId;
 		private String 			title; 
 		private DocumentType 	type; 
 		private byte[] 			bytes;
@@ -140,6 +152,17 @@ public class Document {
 		*/
 		public DocumentBuilder roleId(UUID roleId) {
 			this.roleId = roleId;
+			return this;
+		}
+		
+		/**
+		* If Document is associated with a Candidate, sets the Id of the 
+		* Candidate
+		* @param candidateId - Id of the Candidate
+		* @return Builder
+		*/
+		public DocumentBuilder candidateId(String candidateId) {
+			this.candidateId = candidateId;
 			return this;
 		}
 		

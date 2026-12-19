@@ -184,7 +184,7 @@ public class RoleAPIOutbound {
 			this.candidates.addAll(role.getCandidates().stream().map(c -> CandidateAPIOutbound.builder().from(c, imNotifications, true, candidateGroups).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.notes.addAll(role.getNotes().stream().map(n -> NoteAPIOutbound.builder().from(n).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.appointments.addAll(role.getAppointments().stream().map(a -> AppointmentAPIOutbound.builder().from(a).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
-			this.documents.addAll(role.getDocuments().stream().map(d -> new DocumentAPIOutbound(d.getDocumentId(), d.getTitle(), d.getType(), d.getCreated())).collect(Collectors.toCollection(LinkedHashSet::new)));
+			this.documents.addAll(role.getDocuments().stream().map(d -> DocumentAPIOutbound.builder().from(d).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.emails.addAll(campaignEmails.stream().filter(e -> e.getRoleId().isPresent() && e.getRoleId().get().equals(this.id)).map(e -> CampaignEmailAPIOutbound.builder().from(e).build()).collect(Collectors.toSet()));
 			
 			return this;

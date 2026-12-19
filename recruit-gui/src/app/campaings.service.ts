@@ -362,13 +362,24 @@ export class CampaingsService {
 								surname:string,
 								countryCode:string,
 								jobTitle:string,
-								email:string): Observable<any>{
+								email:string,
+								documentFile:File | undefined): Observable<any>{
 		
 		const backendUrl:string = environment.backendUrl +'campaign/'+campaignId;
 
 		let command:CreateExternalCandidateCommand = new CreateExternalCandidateCommand(firstName, surname, countryCode, jobTitle, email);
 		
-		return this.httpClient.post<any>(backendUrl,command, {headers: new HttpHeaders({ }), withCredentials: true});	
+		
+		let fd = new FormData();
+		
+		if (documentFile != undefined) {
+			console.log("AA " + JSON.stringify(documentFile))
+			fd.append('documentFile', documentFile);
+		}
+		
+		fd.append("externalCandidate", new Blob([JSON.stringify(command)], { type: 'application/json' }));
+		
+		return this.httpClient.post<any>(backendUrl,fd, {headers: new HttpHeaders({ }), withCredentials: true});	
 		
 	}
 	
@@ -388,13 +399,23 @@ export class CampaingsService {
 								surname:string,
 								countryCode:string,
 								jobTitle:string,
-								email:string): Observable<any>{
+								email:string,
+								documentFile:File | undefined): Observable<any>{
 		
 		const backendUrl:string = environment.backendUrl +'campaign/'+campaignId + '/role/' + roleId;
 
 		let command:CreateExternalCandidateCommand = new CreateExternalCandidateCommand(firstName, surname, countryCode, jobTitle, email);
 		
-		return this.httpClient.post<any>(backendUrl, command, {headers: new HttpHeaders({ }), withCredentials: true});	
+		let fd = new FormData();
+				
+				if (documentFile != undefined) {
+					console.log("BB " + JSON.stringify(documentFile))
+					fd.append('documentFile', documentFile);
+				}
+				
+				fd.append("externalCandidate", new Blob([JSON.stringify(command)], { type: 'application/json' }));
+		
+		return this.httpClient.post<any>(backendUrl, fd, {headers: new HttpHeaders({ }), withCredentials: true});	
 		
 	}
 	
@@ -719,7 +740,7 @@ export class Document{
 	/**
 	* Constructor 
 	*/
-	constructor(public id:string, public title:string, public type:string, public created:Date){}
+	constructor(public id:string, public title:string, public type:string, public candidateId:string | undefined, public created:Date){}
 	
 }
 

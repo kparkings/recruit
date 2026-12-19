@@ -200,7 +200,6 @@ class CampaignControllerTest {
 		final String 	userId 			= "rec1";
 		final UUID 		campaignId		= UUID.randomUUID();
 		final UUID 		roleId			= UUID.randomUUID();
-		final String 	candidateId		= "can1";
 		final String 	title			= "Meeting notes";
 		final String 	text			= "we went to a meeting. It was a good meeting";	
 		
@@ -208,7 +207,6 @@ class CampaignControllerTest {
 				.builder()
 					.campaignId(campaignId)
 					.roleId(roleId)
-					.candidateId(candidateId)
 					.title(title)
 					.text(text)
 				.build();
@@ -219,7 +217,7 @@ class CampaignControllerTest {
 		
 		assertEquals(HttpStatus.OK, response.getStatusCode());
 		
-		verify(this.mockCampaignService).addNoteToCampaign(campaignId, roleId, candidateId, title, text, userId);
+		verify(this.mockCampaignService).addNoteToCampaign(campaignId, roleId, null, title, text, userId);
 		
 	}
 	
@@ -579,7 +577,7 @@ class CampaignControllerTest {
 	* Tests the Endpoint for adding an External Candidate to a Campaign 
 	*/
 	@Test
-	void testAddExternalCandidateToCampaign() {
+	void testAddExternalCandidateToCampaign() throws Exception{
 		
 		final UUID 		campaignId 		= UUID.randomUUID();
 		final String 	userId 			= "rec1";
@@ -593,8 +591,8 @@ class CampaignControllerTest {
 				.build();
 		
 		when(this.mockPrincipal.getName()).thenReturn(userId);
-		
-		ResponseEntity<Void> response = this.controller.addExternalCandidateToCampaign(campaignId, candidate,  mockPrincipal);
+	
+		ResponseEntity<Void> response = this.controller.addExternalCandidateToCampaign(campaignId, candidate, Optional.empty(),  mockPrincipal);
 		
 		assertEquals(HttpStatus.CREATED, response.getStatusCode());
 		
@@ -604,7 +602,7 @@ class CampaignControllerTest {
 	* Tests the Endpoint for adding an External Candidate to a Campaign 
 	*/
 	@Test
-	void testAddExternalCandidateToRole() {
+	void testAddExternalCandidateToRole() throws Exception{
 		
 		final UUID 		campaignId 		= UUID.randomUUID();
 		final UUID 		roleId 			= UUID.randomUUID();
@@ -620,7 +618,7 @@ class CampaignControllerTest {
 		
 		when(this.mockPrincipal.getName()).thenReturn(userId);
 		
-		ResponseEntity<Void> response = this.controller.addExternalCandidateToRole(campaignId, roleId, candidate, mockPrincipal);
+		ResponseEntity<Void> response = this.controller.addExternalCandidateToRole(campaignId, roleId, candidate, Optional.empty(), mockPrincipal);
 		
 		assertEquals(HttpStatus.CREATED, response.getStatusCode());
 		
