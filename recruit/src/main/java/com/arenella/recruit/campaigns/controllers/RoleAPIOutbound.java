@@ -181,7 +181,8 @@ public class RoleAPIOutbound {
 				this.hasUnreadNotifications = !campaignEmails.stream().filter(e -> !e.getRoleId().isEmpty() && e.getRoleId().get().equals(role.getId()) && !e.isReadByAtLeastOneUser()).collect(Collectors.toSet()).isEmpty();
 			}
 			
-			this.candidates.addAll(role.getCandidates().stream().map(c -> CandidateAPIOutbound.builder().from(c, imNotifications, true, candidateGroups).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
+			Set<CandidateGroup> candidateGroupsForRole = candidateGroups.stream().filter(cg -> cg.getRoleId().isPresent() && cg.getRoleId().get().equals(role.getId())).collect(Collectors.toSet());
+			this.candidates.addAll(role.getCandidates().stream().map(c -> CandidateAPIOutbound.builder().from(c, imNotifications, true, candidateGroupsForRole).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.notes.addAll(role.getNotes().stream().map(n -> NoteAPIOutbound.builder().from(n).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.appointments.addAll(role.getAppointments().stream().map(a -> AppointmentAPIOutbound.builder().from(a).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.documents.addAll(role.getDocuments().stream().map(d -> DocumentAPIOutbound.builder().from(d).build()).collect(Collectors.toCollection(LinkedHashSet::new)));

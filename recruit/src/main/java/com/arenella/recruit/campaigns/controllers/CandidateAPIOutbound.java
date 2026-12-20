@@ -1,6 +1,7 @@
 package com.arenella.recruit.campaigns.controllers;
 
 import java.util.Set;
+import java.util.UUID;
 
 import com.arenella.recruit.campaigns.beans.Candidate;
 import com.arenella.recruit.campaigns.beans.IMNotification;
@@ -182,7 +183,8 @@ public class CandidateAPIOutbound {
 			this.email 				= candidate.getEmail();
 			this.notes				= candidate.getNotes();
 			this.deletedFromSystem 	= candidate.isDeleteFromSystem();
-			this.group				= candidateGroups.stream().filter(cg -> cg.getCandidateId().equals(candidate.getId())).findAny().map(sg -> sg.getGroup()).orElse(Group.GROUP0);
+	
+			this.group			= candidateGroups.stream().filter(cg -> cg.getCandidateId().equals(candidate.getId()) && candidate.getRoleId().isEmpty()).findAny().map(sg -> sg.getGroup()).orElse(Group.GROUP0);
 			
 			imNotifications.stream().filter(notification -> !isRoleLevelCandidate && notification.getRoleId().isEmpty() && notification.getCandidateId().equals(candidate.getId())).findAny().ifPresent(_ -> 
 				this.hasUnreadIMmessage = true

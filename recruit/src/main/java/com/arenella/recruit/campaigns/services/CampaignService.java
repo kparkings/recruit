@@ -126,12 +126,13 @@ public interface CampaignService {
 	* Adds a Document to a Campaign
 	* @param campaignId		- Id to associate the Document with
 	* @param roleId			- If Role level document the Id of the Role to associate the Document with
+	* @param candidateId	- If Candidate level document the Id of the Candidate to associate the Document with
 	* @param title			- Title of the Document
 	* @param type			- Type of the Document
 	* @param bytes			- Bytes of the actual Document
 	* @param currentUser	- Id of the authenticated User		
 	*/
-	void addDocument(UUID campaignId, UUID roleId, String title, DocumentType type, byte[] bytes, String currentUser);
+	void addDocument(UUID campaignId, UUID roleId, String candidateId, String title, DocumentType type, byte[] bytes, String currentUser);
 
 	/**
 	* Deletes the Document with the given Id

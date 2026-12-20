@@ -525,4 +525,34 @@ public class CampaignEntity {
 				.build();
 	}
 	
+	/**
+	* Converts from Domain to Entity representation
+	* @return Entity representation
+	*/
+	public static Campaign fromEntityReadOnly(CampaignEntity campaign) {
+		
+		AtomicReference<CampaignLogo> logo = new AtomicReference<>(null);
+		
+		campaign.getLogoBytes().ifPresent(b -> 
+			campaign.getLogoFormat().ifPresent(f -> 
+				logo.set(new CampaignLogo(b,f))
+			)
+		);
+		
+		return Campaign
+				.builder()
+					.appointments(campaign.getAppointments().stream().map(AppointmentEntity::fromEntity).collect(Collectors.toSet()))
+					.candidates(campaign.getCandidates().stream().map(CandidateEntity::fromEntity).collect(Collectors.toSet()))
+					.created(campaign.getCreated())
+					.description(campaign.getDescription())
+					.documents(campaign.getDocuments().stream().map(DocumentEntity::fromEntity).collect(Collectors.toSet()))
+					.id(campaign.getId())
+					.logo(logo.get())
+					.name(campaign.getName())
+					.notes(campaign.getNotes().stream().map(NoteEntity::fromEntity).collect(Collectors.toSet()))
+					.participants(campaign.getParticipations().stream().map(ParticipationEntity::fromEntity).collect(Collectors.toSet()))
+					.roles(campaign.getRoles().stream().map(RoleEntity::fromEntityReadOnly).collect(Collectors.toSet()))
+				.build();
+	}
+	
 }

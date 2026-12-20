@@ -48,6 +48,10 @@ public interface CampaignDao extends ListCrudRepository<CampaignEntity, UUID>{
 		return this.findById(campaignId).map(CampaignEntity::fromEntity);
 	}
 	
+	default Optional<Campaign> fetchCampaignReadOnly(UUID campaignId) {
+		return this.findById(campaignId).map(CampaignEntity::fromEntityReadOnly);
+	}
+	
 	/**
 	* Saves a Campaign
 	* @param campaign - Campaign to be persisted

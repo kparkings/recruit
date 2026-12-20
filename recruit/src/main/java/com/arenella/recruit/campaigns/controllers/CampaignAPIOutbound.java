@@ -209,7 +209,7 @@ public class CampaignAPIOutbound {
 			this.emails.addAll(campaignEmails.stream().filter(e -> e.getRoleId().isEmpty()).map(e -> CampaignEmailAPIOutbound.builder().from(e).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			
 			this.roles.addAll(campaign.getRoles().stream().map(r -> RoleAPIOutbound.builder().from(r, contacts, imNotifications, candidateGroups, campaignEmails).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
-			this.candidates.addAll(campaign.getCandidates().stream().map(c -> CandidateAPIOutbound.builder().from(c, imNotifications, false, candidateGroups).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
+			this.candidates.addAll(campaign.getCandidates().stream().map(c -> CandidateAPIOutbound.builder().from(c, imNotifications, false, candidateGroups.stream().filter(cg -> cg.getRoleId().isEmpty()).collect(Collectors.toSet())).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.notes.addAll(campaign.getNotes().stream().map(n -> NoteAPIOutbound.builder().from(n).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.appointments.addAll(campaign.getAppointments().stream().map(a -> AppointmentAPIOutbound.builder().from(a).build()).collect(Collectors.toCollection(LinkedHashSet::new)));
 			this.documents.addAll(campaign.getDocuments().stream().map(d -> DocumentAPIOutbound.builder().from(d).build()).collect(Collectors.toCollection(LinkedHashSet::new)));

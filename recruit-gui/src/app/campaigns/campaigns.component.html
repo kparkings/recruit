@@ -78,7 +78,7 @@
                           <div style="float:right" class="chat-icon material-icons public-chat-option" (click)="showExternalCandidateMessageBox(candidate.candidate)">email</div>
                           
                           @if(getExternalCandidateCV(candidate.candidate.id) != undefined){
-                          	<div style="float:right;color:blue" (click)="showDocument(getExternalCandidateCV(candidate.candidate.id))"><mat-icon>assignment</mat-icon></div>
+                          	<div style="float:right;margin-right:10px;color:blue" (click)="showDocument(getExternalCandidateCV(candidate.candidate.id))"><mat-icon>assignment</mat-icon></div>
                           }
                           	
                         }
@@ -252,7 +252,7 @@
                           @if (candidate.candidate.type == 'EXTERNAL' && candidate.candidate.deletedFromSystem == false) {
                             <div style="float:right" class="chat-icon material-icons public-chat-option" (click)="showExternalCandidateMessageBox(candidate.candidate)">email</div>
                          	@if(getExternalCandidateCV(candidate.candidate.id)){
-                         		<div style="float:right;color:blue" (click)="showDocument(getExternalCandidateCV(candidate.candidate.id))"><mat-icon>assignment</mat-icon></div>
+                         		<div style="float:right;margin-right:10px;color:blue" (click)="showDocument(getExternalCandidateCV(candidate.candidate.id))"><mat-icon>assignment</mat-icon></div>
                          	}
                           }
                         </td>

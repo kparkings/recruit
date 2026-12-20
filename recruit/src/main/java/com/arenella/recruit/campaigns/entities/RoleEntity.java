@@ -57,7 +57,7 @@ public class RoleEntity {
 	@OneToMany(mappedBy = "roleId", cascade = CascadeType.ALL, orphanRemoval=true, fetch=FetchType.EAGER)
 	private Set<AppointmentEntity> 		appointments	= new LinkedHashSet<>();
 	
-	@OneToMany(mappedBy = "roleId", cascade = CascadeType.ALL, orphanRemoval=true, fetch=FetchType.EAGER)
+	@OneToMany(mappedBy = "roleId", cascade = CascadeType.ALL, orphanRemoval=true, fetch=FetchType.LAZY)
 	private Set<DocumentEntity> 		documents		= new LinkedHashSet<>();
 	
 	/**
@@ -407,9 +407,31 @@ public class RoleEntity {
 				.participants(entity.getParticipations().stream().map(ParticipationEntity::fromEntity).collect(Collectors.toSet()))
 				.notes(entity.getNotes().stream().map(NoteEntity::fromEntity).collect(Collectors.toSet()))
 				.appointments(entity.getAppointments().stream().map(AppointmentEntity::fromEntity).collect(Collectors.toSet()))
+				.documents(entity.getDocuments().stream().map(DocumentEntity::fromEntityIncludeBytes).collect(Collectors.toSet()))
+				.build();
+	}
+	
+	/**
+	* Converts from Entity to Domain representation
+	* @param entity - To be converted
+	* @return converted
+	*/
+	public static Role fromEntityReadOnly(RoleEntity entity) {
+		return Role
+				.builder()
+				.id(entity.getId())
+				.campaignId(entity.getCampaignId())
+				.name(entity.getName())
+				.description(entity.getDescription())
+				.created(entity.getCreated())
+				.candidates(entity.getCandidates().stream().map(CandidateEntity::fromEntity).collect(Collectors.toSet()))
+				.participants(entity.getParticipations().stream().map(ParticipationEntity::fromEntity).collect(Collectors.toSet()))
+				.notes(entity.getNotes().stream().map(NoteEntity::fromEntity).collect(Collectors.toSet()))
+				.appointments(entity.getAppointments().stream().map(AppointmentEntity::fromEntity).collect(Collectors.toSet()))
 				.documents(entity.getDocuments().stream().map(DocumentEntity::fromEntity).collect(Collectors.toSet()))
 				.build();
 	}
+	
 	
 	/**
 	* Converts from Domain to Entity representation

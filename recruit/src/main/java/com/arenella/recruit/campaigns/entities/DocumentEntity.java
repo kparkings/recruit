@@ -29,6 +29,9 @@ public class DocumentEntity {
 	@Column(name="role_id")
 	private UUID 			roleId;
 	
+	@Column(name="candidate_id")
+	private String			candidateId;
+	
 	@Column(name="title")
 	private String 			title;
 	
@@ -56,6 +59,7 @@ public class DocumentEntity {
 		this.documentId 	= builder.documentId; 
 		this.campaignId 	= builder.campaignId;
 		this.roleId 		= builder.roleId;
+		this.candidateId	= builder.candidateId;
 		this.title 			= builder.title; 
 		this.type 			= builder.type; 
 		this.bytes 			= builder.bytes;
@@ -86,6 +90,15 @@ public class DocumentEntity {
 	*/
 	public Optional<UUID> getRoleId() {
 		return Optional.ofNullable(this.roleId);
+	}
+	
+	/**
+	* If the Document is at the Candidate level returns the Id 
+	* of the Candidate
+	* @return Role Id
+	*/
+	public Optional<String> getCandidateId() {
+		return Optional.ofNullable(this.candidateId);
 	}
 	
 	/**
@@ -136,6 +149,7 @@ public class DocumentEntity {
 		private UUID 			documentId; 
 		private UUID 			campaignId;
 		private UUID 			roleId;
+		private String			candidateId;
 		private String 			title; 
 		private DocumentType 	type; 
 		private byte[] 			bytes;
@@ -169,6 +183,17 @@ public class DocumentEntity {
 		*/
 		public DocumentEntityBuilder roleId(UUID roleId) {
 			this.roleId = roleId;
+			return this;
+		}
+		
+		/**
+		* If Document is associated with a Candidate, sets the Id of the 
+		* Candidate
+		* @param candidateId - Id of the Role
+		* @return Builder
+		*/
+		public DocumentEntityBuilder candidateId(String candidateId) {
+			this.candidateId = candidateId;
 			return this;
 		}
 		
@@ -233,6 +258,7 @@ public class DocumentEntity {
 				.builder()
 					.bytes(document.getBytes())
 					.campaignId(document.getCampaignId())
+					.candidateId(document.getCandidateId().orElse(null))
 					.created(document.getCreated())
 					.documentId(document.getDocumentId())
 					.roleId(document.getRoleId().orElse(null))
@@ -250,11 +276,11 @@ public class DocumentEntity {
 	public static Document fromEntity(DocumentEntity entity) {
 		return Document
 				.builder()
-				//	.bytes(entity.getBytes())
 					.campaignId(entity.getCampaignId())
+					.roleId(entity.getRoleId().orElse(null))
+					.candidateId(entity.getCandidateId().orElse(null))
 					.created(entity.getCreated())
 					.documentId(entity.getDocumentId())
-					.roleId(entity.getRoleId().orElse(null))
 					.title(entity.getTitle())
 					.type(entity.getType())
 				.build();
@@ -271,9 +297,10 @@ public class DocumentEntity {
 				.builder()
 					.bytes(entity.getBytes())
 					.campaignId(entity.getCampaignId())
+					.roleId(entity.getRoleId().orElse(null))
+					.candidateId(entity.getCandidateId().orElse(null))
 					.created(entity.getCreated())
 					.documentId(entity.getDocumentId())
-					.roleId(entity.getRoleId().orElse(null))
 					.title(entity.getTitle())
 					.type(entity.getType())
 				.build();

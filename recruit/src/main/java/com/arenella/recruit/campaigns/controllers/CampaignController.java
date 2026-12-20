@@ -260,7 +260,7 @@ public class CampaignController {
 	@PreAuthorize("hasRole('ROLE_ADMIN') or hasRole('ROLE_RECRUITER')")
 	@PostMapping(path="campaign/document",consumes = {MediaType.MULTIPART_FORM_DATA_VALUE})
 	public ResponseEntity<Void> addDocument(@RequestPart("document") AddDocumentAPIInbound document, @RequestPart("documentFile")MultipartFile documentFile, Principal principal) throws IOException{
-		this.campaignService.addDocument(document.getCampaignId(), document.getRoleId().orElse(null), document.getTitle(), document.getType(), documentFile.getBytes(), principal.getName());
+		this.campaignService.addDocument(document.getCampaignId(), document.getRoleId().orElse(null), null, document.getTitle(), document.getType(), documentFile.getBytes(), principal.getName());
 		return new ResponseEntity<>(HttpStatus.OK);	
 	}
 	
@@ -377,7 +377,7 @@ public class CampaignController {
 		this.campaignService.addExternalCandidateToCampaiginOrRole(campaignId, null, candidate, principal.getName());
 		curriculumFile.ifPresent(_ -> {
 			try {
-				this.campaignService.addDocument(campaignId, null, "extcandidateCV", DocumentType.PDF, curriculumFile.get().getBytes(), principal.getName());
+				this.campaignService.addDocument(campaignId, null, candidate.getId(), "extcandidateCV", DocumentType.PDF, curriculumFile.get().getBytes(), principal.getName());
 			}catch(Exception e) {
 				throw new RuntimeException("Issue with file");
 			}
@@ -412,7 +412,7 @@ public class CampaignController {
 		
 		curriculumFile.ifPresent(_ -> {
 			try {
-				this.campaignService.addDocument(campaignId, roleId, "extcandidateCV", DocumentType.PDF, curriculumFile.get().getBytes(), principal.getName());
+				this.campaignService.addDocument(campaignId, roleId, candidate.getId(), "extcandidateCV", DocumentType.PDF, curriculumFile.get().getBytes(), principal.getName());
 			}catch(Exception e) {
 				throw new RuntimeException("Issue with file");
 			}

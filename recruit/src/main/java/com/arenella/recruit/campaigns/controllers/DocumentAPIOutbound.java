@@ -1,6 +1,7 @@
 package com.arenella.recruit.campaigns.controllers;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.UUID;
 
 import com.arenella.recruit.campaigns.beans.Document;
@@ -13,6 +14,9 @@ import com.arenella.recruit.campaigns.beans.Document.DocumentType;
 public class DocumentAPIOutbound {
 
 	private UUID 			id;
+	private UUID			campaignId;
+	private UUID			roleId;
+	private String			candidateId;
 	private String 			title;
 	private DocumentType 	type;
 	private LocalDateTime 	created;
@@ -22,10 +26,13 @@ public class DocumentAPIOutbound {
 	* @param builder - Contains the initialization values
 	*/
 	public DocumentAPIOutbound(DocumentAPIOutboundBuilder builder) {
-		this.id 		= builder.id;
-		this.title 		= builder.title;
-		this.type 		= builder.type;
-		this.created 	= builder.created;
+		this.id 			= builder.id;
+		this.campaignId 	= builder.campaignId;
+		this.roleId			= builder.roleId;
+		this.candidateId	= builder.candidateId;
+		this.title 			= builder.title;
+		this.type 			= builder.type;
+		this.created 		= builder.created;
 	}
 	
 	/**
@@ -34,6 +41,33 @@ public class DocumentAPIOutbound {
 	*/
 	public UUID getId() {
 		return this.id;
+	}
+	
+	/**
+	* Returns the Id of the Campaign the Document is 
+	* associated with 
+	* @return Id of the Campaign
+	*/
+	public UUID getCampaignId() {
+		return this.campaignId;
+	}
+	
+	/**
+	* If Role level Document returns the Id of the Role 
+	* the Document is associated with 
+	* @return Id of the Role
+	*/
+	public Optional<UUID> getRoleId() {
+		return Optional.ofNullable(this.roleId);
+	}
+	
+	/**
+	* If Candidate level Document returns the Id of the Candidate 
+	* the Document is associated with 
+	* @return Id of the Role
+	*/
+	public Optional<String> getCandidateId() {
+		return Optional.ofNullable(this.candidateId);
 	}
 	
 	/**
@@ -74,6 +108,9 @@ public class DocumentAPIOutbound {
 	public static class DocumentAPIOutboundBuilder {
 	
 		private UUID 			id;
+		private UUID 			campaignId;
+		private UUID			roleId;
+		private String			candidateId;
 		private String 			title;
 		private DocumentType 	type;
 		private LocalDateTime 	created;
@@ -84,10 +121,13 @@ public class DocumentAPIOutbound {
 		* @return Builder
 		*/
 		DocumentAPIOutboundBuilder from(Document document) {
-			this.id 		= document.getDocumentId();
-			this.title 		= document.getTitle();
-			this.type 		= document.getType();
-			this.created 	= document.getCreated();
+			this.id 			= document.getDocumentId();
+			this.campaignId 	= document.getCampaignId();
+			this.roleId			= document.getRoleId().orElse(null);
+			this.candidateId	= document.getCandidateId().orElse(null);
+			this.title 			= document.getTitle();
+			this.type 			= document.getType();
+			this.created 		= document.getCreated();
 			return this;
 		}
 		

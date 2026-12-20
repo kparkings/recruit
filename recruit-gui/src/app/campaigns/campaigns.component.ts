@@ -886,6 +886,7 @@ export class CampaignsComponent {
 	* @param candidates - Candidates to be wrapped
 	*/
 	public getWrappedCandidates(candidates:Array<Candidate>):void{
+		
 		this.wrappedCandidates = candidates.map(c => new SelectableCandidate(c));
 		
 		this.wrappedCandidates.sort((one:SelectableCandidate, two:SelectableCandidate) => this.isGreater(one,two));
@@ -899,8 +900,8 @@ export class CampaignsComponent {
 		
 		//let oneVal:string = one.candidate.firstName+one.candidate.surname;
 		//let twoVal:string = two.candidate.firstName+two.candidate.surname;
-		let oneVal:string = one.candidate.group;
-		let twoVal:string = two.candidate.group;
+		let oneVal:string = one.candidate.group + '-' + one.candidate.firstName+one.candidate.surname;
+		let twoVal:string = two.candidate.group + '-' + two.candidate.firstName+two.candidate.surname;
 						
 		
 		if(oneVal > twoVal){

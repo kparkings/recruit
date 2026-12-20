@@ -19,6 +19,7 @@ public class DocumentEntityTest {
 	public static final UUID 			DOCUMENT_ID 		= UUID.randomUUID(); 
 	public static final UUID 			CAMPAIGN_ID 		= UUID.randomUUID();
 	public static final UUID 			ROLE_ID 			= UUID.randomUUID();
+	public static final String 			CANDIDATE_ID 		= "can1";
 	public static final String 			TITLE 				= "A title"; 
 	public static final DocumentType 	TYPE 				= DocumentType.DOC; 
 	public static final byte[] 			BYTES 				= new byte[] {};
@@ -35,6 +36,7 @@ public class DocumentEntityTest {
 					.documentId(DOCUMENT_ID)
 					.campaignId(CAMPAIGN_ID)
 					.roleId(ROLE_ID)
+					.candidateId(CANDIDATE_ID)
 					.title(TITLE)
 					.type(TYPE)
 					.bytes(BYTES)
@@ -44,6 +46,7 @@ public class DocumentEntityTest {
 		assertEquals(DOCUMENT_ID, 	document.getDocumentId());
 		assertEquals(CAMPAIGN_ID, 	document.getCampaignId());
 		assertEquals(ROLE_ID, 		document.getRoleId().get());
+		assertEquals(CANDIDATE_ID, 	document.getCandidateId().get());
 		assertEquals(TITLE, 		document.getTitle());
 		assertEquals(TYPE, 			document.getType());
 		assertEquals(BYTES, 		document.getBytes());
@@ -76,6 +79,7 @@ public class DocumentEntityTest {
 					.documentId(DOCUMENT_ID)
 					.campaignId(CAMPAIGN_ID)
 					.roleId(ROLE_ID)
+					.candidateId(CANDIDATE_ID)
 					.title(TITLE)
 					.type(TYPE)
 					.bytes(BYTES)
@@ -87,6 +91,7 @@ public class DocumentEntityTest {
 		assertEquals(DOCUMENT_ID, 	document.getDocumentId());
 		assertEquals(CAMPAIGN_ID, 	document.getCampaignId());
 		assertEquals(ROLE_ID, 		document.getRoleId().get());
+		assertEquals(CANDIDATE_ID, 	document.getCandidateId().get());
 		assertEquals(TITLE, 		document.getTitle());
 		assertEquals(TYPE, 			document.getType());
 		assertEquals(CREATED, 		document.getCreated());
@@ -104,6 +109,7 @@ public class DocumentEntityTest {
 					.documentId(DOCUMENT_ID)
 					.campaignId(CAMPAIGN_ID)
 					.roleId(ROLE_ID)
+					.candidateId(CANDIDATE_ID)
 					.title(TITLE)
 					.type(TYPE)
 					.bytes(BYTES)
@@ -115,6 +121,7 @@ public class DocumentEntityTest {
 		assertEquals(DOCUMENT_ID, 	entity.getDocumentId());
 		assertEquals(CAMPAIGN_ID, 	entity.getCampaignId());
 		assertEquals(ROLE_ID, 		entity.getRoleId().get());
+		assertEquals(CANDIDATE_ID, 		entity.getCandidateId().get());
 		assertEquals(TITLE, 		entity.getTitle());
 		assertEquals(TYPE, 			entity.getType());
 		assertEquals(BYTES, 		entity.getBytes());
@@ -133,6 +140,7 @@ public class DocumentEntityTest {
 					.documentId(DOCUMENT_ID)
 					.campaignId(CAMPAIGN_ID)
 					.roleId(ROLE_ID)
+					.candidateId(CANDIDATE_ID)
 					.title(TITLE)
 					.type(TYPE)
 					.bytes(BYTES)
@@ -144,6 +152,7 @@ public class DocumentEntityTest {
 		assertEquals(DOCUMENT_ID, 	document.getDocumentId());
 		assertEquals(CAMPAIGN_ID, 	document.getCampaignId());
 		assertEquals(ROLE_ID, 		document.getRoleId().get());
+		assertEquals(CANDIDATE_ID, 	document.getCandidateId().get());
 		assertEquals(TITLE, 		document.getTitle());
 		assertEquals(TYPE, 			document.getType());
 		assertEquals(BYTES, 		document.getBytes());

@@ -3594,5 +3594,17 @@ databaseChangeLog:
                 type: varchar
                 constraints:
                   nullable: true
-
+  - changeSet:
+      id: addColumn-candidate-documents
+      author: kevin
+      changes:
+        - addColumn:
+            tableName: documents
+            schemaName: campaigns
+            columns:
+            - column:
+                name: candidate_id
+                type: varchar
+                constraints:
+                  nullable: true
                     

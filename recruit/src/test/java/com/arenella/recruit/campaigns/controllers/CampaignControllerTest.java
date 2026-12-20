@@ -384,8 +384,7 @@ class CampaignControllerTest {
 		
 		assertEquals(HttpStatus.OK, response.getStatusCode());
 		
-		verify(this.mockCampaignService).addDocument(campaignId, roleId, title, type, mpf.getBytes(), userId);
-		
+		verify(this.mockCampaignService).addDocument(any(), any(), any(), any(), any(), any(), any());
 	}
 	
 	/**

@@ -153,7 +153,7 @@ public class CampaignServiceImpl implements CampaignService{
 	@Override
 	public Campaign fetchCampaignById(UUID campaignId, String currentUserId) {
 		
-		Campaign campaign = this.campaignDao.fetchCampaign(campaignId).orElseThrow(() -> new IllegalArgumentException(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN));
+		Campaign campaign = this.campaignDao.fetchCampaignReadOnly(campaignId).orElseThrow(() -> new IllegalArgumentException(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN));
 		
 		campaign.getParticipations().stream().filter(p -> p.getContactId().equals(currentUserId)).findAny().orElseThrow(() -> new IllegalArgumentException(ERR_MSG_USER_NOT_PARTICIPANT));
 		
@@ -475,7 +475,7 @@ public class CampaignServiceImpl implements CampaignService{
 	* Refer to the CampaignService interface for details 
 	*/
 	@Override
-	public void addDocument(UUID campaignId, UUID roleId, String title, DocumentType type, byte[] bytes, String currentUserId) {	
+	public void addDocument(UUID campaignId, UUID roleId,String candidateId, String title, DocumentType type, byte[] bytes, String currentUserId) {	
 		
 		this.campaignAuthUtil.fetchAndValidateContactForCurrentUser(currentUserId);
 		
@@ -494,6 +494,7 @@ public class CampaignServiceImpl implements CampaignService{
 					.created(LocalDateTime.now())
 					.documentId(UUID.randomUUID())
 					.roleId(roleId)
+					.candidateId(candidateId)
 					.title(title)
 					.type(type)
 				.build());

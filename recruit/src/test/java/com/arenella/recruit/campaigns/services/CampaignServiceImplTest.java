@@ -144,7 +144,7 @@ class CampaignServiceImplTest {
 		final UUID 		campaignId 		= UUID.randomUUID();
 		final String 	currentUserId 	= "recrutier99";
 		
-		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.empty());
+		when(this.mockCampaignDao.fetchCampaignReadOnly(campaignId)).thenReturn(Optional.empty());
 		
 		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
 			this.service.fetchCampaignById(campaignId, currentUserId);
@@ -169,7 +169,7 @@ class CampaignServiceImplTest {
 				.participation(Participation.builder().contactId("Another user").build())
 				.build();
 		
-		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
+		when(this.mockCampaignDao.fetchCampaignReadOnly(campaignId)).thenReturn(Optional.of(campaign));
 		
 		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
 			this.service.fetchCampaignById(campaignId, currentUserId);
@@ -195,7 +195,7 @@ class CampaignServiceImplTest {
 					.participation(Participation.builder().contactId(currentUserId).build())
 				.build();
 		
-		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
+		when(this.mockCampaignDao.fetchCampaignReadOnly(campaignId)).thenReturn(Optional.of(campaign));
 		
 		Campaign result = this.service.fetchCampaignById(campaignId, currentUserId);
 		
@@ -224,7 +224,7 @@ class CampaignServiceImplTest {
 					.role(Role.builder().id(role3Id).participation(Participation.builder().contactId(currentUserId).type(ParticipantType.VIEW).build()).build())
 				.build();
 		
-		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
+		when(this.mockCampaignDao.fetchCampaignReadOnly(campaignId)).thenReturn(Optional.of(campaign));
 		
 		Campaign result = this.service.fetchCampaignById(campaignId, currentUserId);
 		
@@ -1227,7 +1227,7 @@ class CampaignServiceImplTest {
 		when(this.mockContactDao.fetchContact(currentUserId)).thenReturn(Optional.of(currentUser));
 		
 		RuntimeException ex = assertThrows(RuntimeException.class, ()-> {
-			this.service.addDocument(campaignId, roleId, title, type, bytes, currentUserId);
+			this.service.addDocument(campaignId, roleId, null, title, type, bytes, currentUserId);
 		});
 		
 		assertEquals(CampaignAuthUtility.ERR_MSG_ADD_CAMPAIGN_FEATURE_UNAVAILABLE, ex.getMessage());
@@ -2646,7 +2646,7 @@ class CampaignServiceImplTest {
 		when(this.mockContactDao.fetchContact(currentUserId)).thenReturn(Optional.of(currentUser));
 		
 		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, ()-> {
-			this.service.addDocument(campaignId, roleId, title, type, bytes, currentUserId);
+			this.service.addDocument(campaignId, roleId, null, title, type, bytes, currentUserId);
 		});
 		
 		assertEquals(CampaignAuthUtility.ERR_MSG_UNKNOWN_CAMPAIGN, ex.getMessage());
@@ -2672,7 +2672,7 @@ class CampaignServiceImplTest {
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		
 		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, ()-> {
-			this.service.addDocument(campaignId, null, title, type, bytes, currentUserId);
+			this.service.addDocument(campaignId, null, null, title, type, bytes, currentUserId);
 		});
 		
 		assertEquals(CampaignAuthUtility.ERR_MSG_NO_ADMIN_RIGHTS, ex.getMessage());
@@ -2701,7 +2701,7 @@ class CampaignServiceImplTest {
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		
 		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, ()-> {
-			this.service.addDocument(campaignId, roleId, title, type, bytes, currentUserId);
+			this.service.addDocument(campaignId, roleId, null, title, type, bytes, currentUserId);
 		});
 		
 		assertEquals(CampaignAuthUtility.ERR_MSG_NO_ADMIN_RIGHTS, ex.getMessage());
@@ -2728,7 +2728,7 @@ class CampaignServiceImplTest {
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		when(this.mockFileSecurityParser.isSafe(any())).thenReturn(true);
 		
-		this.service.addDocument(campaignId, null, title, type, bytes, currentUserId);
+		this.service.addDocument(campaignId, null, null, title, type, bytes, currentUserId);
 		
 		verify(this.mockDocumentDao).saveDocument(any(Document.class));
 		
@@ -2753,7 +2753,7 @@ class CampaignServiceImplTest {
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		when(this.mockFileSecurityParser.isSafe(any())).thenReturn(true);
 		
-		this.service.addDocument(campaignId, null, title, type, bytes, currentUserId);
+		this.service.addDocument(campaignId, null, null, title, type, bytes, currentUserId);
 		
 		verify(this.mockDocumentDao).saveDocument(any(Document.class));
 		
@@ -2781,7 +2781,7 @@ class CampaignServiceImplTest {
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		when(this.mockFileSecurityParser.isSafe(any())).thenReturn(true);
 		
-		this.service.addDocument(campaignId, roleId, title, type, bytes, currentUserId);
+		this.service.addDocument(campaignId, roleId, null, title, type, bytes, currentUserId);
 		
 		verify(this.mockDocumentDao).saveDocument(any(Document.class));
 		
@@ -2808,7 +2808,7 @@ class CampaignServiceImplTest {
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		when(this.mockFileSecurityParser.isSafe(any())).thenReturn(true);
 		
-		this.service.addDocument(campaignId, roleId, title, type, bytes, currentUserId);
+		this.service.addDocument(campaignId, roleId, null, title, type, bytes, currentUserId);
 		
 		verify(this.mockDocumentDao).saveDocument(any(Document.class));
 		
@@ -2836,7 +2836,7 @@ class CampaignServiceImplTest {
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		when(this.mockFileSecurityParser.isSafe(any())).thenReturn(true);
 		
-		this.service.addDocument(campaignId, roleId, title, type, bytes, currentUserId);
+		this.service.addDocument(campaignId, roleId, null, title, type, bytes, currentUserId);
 		
 		verify(this.mockDocumentDao).saveDocument(any(Document.class));
 		
@@ -2864,7 +2864,7 @@ class CampaignServiceImplTest {
 		when(this.mockCampaignDao.fetchCampaign(campaignId)).thenReturn(Optional.of(campaign));
 		when(this.mockFileSecurityParser.isSafe(any())).thenReturn(true);
 		
-		this.service.addDocument(campaignId, roleId, title, type, bytes, currentUserId);
+		this.service.addDocument(campaignId, roleId, null, title, type, bytes, currentUserId);
 		
 		verify(this.mockDocumentDao).saveDocument(any(Document.class));
 		
@@ -2892,7 +2892,7 @@ class CampaignServiceImplTest {
 		when(this.mockFileSecurityParser.isSafe(any())).thenReturn(false);
 		
 		IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, ()-> 
-			this.service.addDocument(campaignId, roleId, title, type, bytes, currentUserId)
+			this.service.addDocument(campaignId, roleId, null, title, type, bytes, currentUserId)
 		);
 		
 		assertEquals(CampaignServiceImpl.ERR_MSG_UNSUPPORTED_DOC_TYPE, ex.getMessage());

@@ -15,10 +15,13 @@ import com.arenella.recruit.campaigns.beans.Document.DocumentType;
 */
 class DocumentAPIOutboundTest {
 
-	private static final UUID 				ID = UUID.randomUUID();
-	private static final String 			TITLE = "a title";
-	private static final DocumentType 		TYPE = DocumentType.PDF;
-	private static final LocalDateTime 		CREATED = LocalDateTime.of(2026, 12,19, 19,8,0);
+	private static final UUID 				ID 				= UUID.randomUUID();
+	private static final UUID 				CAMPAIGN_ID 	= UUID.randomUUID();
+	private static final UUID 				ROLE_ID 		= UUID.randomUUID();
+	private static final String 			CANDIDATE_ID 	= "can1";
+	private static final String 			TITLE 			= "a title";
+	private static final DocumentType 		TYPE 			= DocumentType.PDF;
+	private static final LocalDateTime 		CREATED 		= LocalDateTime.of(2026, 12,19, 19,8,0);
 
 	/**
 	* Tests construction via a Builder 
@@ -29,6 +32,9 @@ class DocumentAPIOutboundTest {
 		Document document = Document
 				.builder()
 					.documentId(ID)
+					.campaignId(CAMPAIGN_ID)
+					.roleId(ROLE_ID)
+					.candidateId(CANDIDATE_ID)
 					.title(TITLE)
 					.type(TYPE)
 					.created(CREATED)
@@ -39,10 +45,13 @@ class DocumentAPIOutboundTest {
 					.from(document)
 				.build();
 		
-		assertEquals(ID, 		outbound.getId());
-		assertEquals(TITLE, 	outbound.getTitle());
-		assertEquals(TYPE, 		outbound.getType());
-		assertEquals(CREATED, 	outbound.getCreated());
+		assertEquals(ID, 			outbound.getId());
+		assertEquals(CAMPAIGN_ID, 	outbound.getCampaignId());
+		assertEquals(ROLE_ID, 		outbound.getRoleId().orElse(null));
+		assertEquals(CANDIDATE_ID, 	outbound.getCandidateId().orElse(null));
+		assertEquals(TITLE, 		outbound.getTitle());
+		assertEquals(TYPE, 			outbound.getType());
+		assertEquals(CREATED, 		outbound.getCreated());
 		
 	}
 	
